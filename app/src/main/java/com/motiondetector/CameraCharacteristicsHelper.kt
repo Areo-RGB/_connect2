@@ -195,22 +195,9 @@ class CameraCharacteristicsHelper(private val context: Context) {
     }
 
     private fun getOptimalResolutionFromList(resolutions: Array<Size>): Size? {
-        // Let camera decide optimal resolution for motion detection
-        // Sort resolutions by area (descending) and pick the largest suitable one
-        // but cap at 1920x1080 for performance reasons
-        val maxResolution = 1920
-        val maxArea = maxResolution * maxResolution
-
-        val suitableResolutions = resolutions.filter { resolution ->
-            resolution.width <= maxResolution &&
-            resolution.height <= maxResolution &&
-            resolution.width * resolution.height <= maxArea
-        }
-
-        // Return the highest resolution that meets our criteria
-        // or the first available if none meet criteria
-        return suitableResolutions.maxByOrNull { it.width * it.height }
-            ?: resolutions.firstOrNull()
+        // Select the lowest resolution for optimal performance in motion detection
+        // This minimizes CPU usage and processing time
+        return resolutions.minByOrNull { it.width * it.height }
     }
 
     /**

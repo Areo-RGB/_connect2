@@ -45,7 +45,12 @@ android {
 
     buildFeatures {
         viewBinding = true
-        // Enable for faster builds during development
+        buildConfig = true
+    }
+
+    // Enable incremental dexing for faster builds
+    dexOptions {
+        preDexLibraries = true
     }
 
     // Optimizations for development builds

@@ -35,6 +35,7 @@ class CameraPreview @JvmOverloads constructor(
     private var callback: PreviewCallback? = null
     private var aspectRatio: Int = RATIO_16_9
     private var isAvailable = false
+    private var cameraAspectRatio: Float? = null  // Actual camera aspect ratio
 
     init {
         surfaceTextureListener = this
@@ -49,6 +50,14 @@ class CameraPreview @JvmOverloads constructor(
         requestLayout()
     }
 
+    /**
+     * Set the actual camera resolution to prevent distortion
+     */
+    fun setCameraResolution(width: Int, height: Int) {
+        cameraAspectRatio = width.toFloat() / height.toFloat()
+        requestLayout()
+    }
+
     override fun onMeasure(widthMeasureSpec: Int, heightMeasureSpec: Int) {
         super.onMeasure(widthMeasureSpec, heightMeasureSpec)
 
@@ -59,35 +68,27 @@ class CameraPreview @JvmOverloads constructor(
             return
         }
 
-        val targetRatio = when (aspectRatio) {
-            RATIO_4_3 -> RATIO_4_3_VALUE
-            RATIO_16_9 -> RATIO_16_9_VALUE
-            else -> RATIO_16_9_VALUE
+        // Use actual camera aspect ratio if available, otherwise use preset ratio
+        val targetRatio: Float = cameraAspectRatio ?: when (aspectRatio) {
+            RATIO_4_3 -> RATIO_4_3_VALUE.toFloat()
+            RATIO_16_9 -> RATIO_16_9_VALUE.toFloat()
+            else -> RATIO_16_9_VALUE.toFloat()
         }
 
         val viewRatio = width.toFloat() / height.toFloat()
-        val excessHorizontalSpace = width - (height * targetRatio).toInt()
-        val excessVerticalSpace = height - (width / targetRatio).toInt()
 
         val finalWidth: Int
         val finalHeight: Int
 
-        when {
-            excessHorizontalSpace > 0 -> {
-                // View is too wide - reduce width
-                finalWidth = (height * targetRatio).toInt()
-                finalHeight = height
-            }
-            excessVerticalSpace > 0 -> {
-                // View is too tall - reduce height
-                finalWidth = width
-                finalHeight = (width / targetRatio).toInt()
-            }
-            else -> {
-                // View dimensions match the ratio
-                finalWidth = width
-                finalHeight = height
-            }
+        // Fit the preview inside the available space without distortion
+        if (viewRatio > targetRatio) {
+            // View is too wide - fit to height
+            finalHeight = height
+            finalWidth = (height.toFloat() * targetRatio).toInt()
+        } else {
+            // View is too tall - fit to width
+            finalWidth = width
+            finalHeight = (width.toFloat() / targetRatio).toInt()
         }
 
         setMeasuredDimension(finalWidth, finalHeight)

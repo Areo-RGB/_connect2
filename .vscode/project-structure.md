@@ -135,6 +135,7 @@ This file maintains an up-to-date list of project files and structure.
   - 📄 `.idea\copilot.data.migration.ask2agent.xml` (Unknown)
   - 📄 `.idea\copilot.data.migration.edit.xml` (Unknown)
   - 📄 `.idea\deploymentTargetSelector.xml` (Unknown)
+  - 📄 `.idea\deviceManager.xml` (Unknown)
   - 📄 `.idea\gradle.xml` (Unknown)
   - 📄 `.idea\migrations.xml` (Unknown)
   - 📄 `.idea\misc.xml` (Unknown)
@@ -161,6 +162,12 @@ This file maintains an up-to-date list of project files and structure.
         - 📁 `app\build\generated\res\resValues/`
           - 📁 `app\build\generated\res\resValues\debug/`
           - 📁 `app\build\generated\res\resValues\release/`
+      - 📁 `app\build\generated\source/`
+        - 📁 `app\build\generated\source\buildConfig/`
+          - 📁 `app\build\generated\source\buildConfig\debug/`
+            - 📁 `app\build\generated\source\buildConfig\debug\com/`
+              - 📁 `app\build\generated\source\buildConfig\debug\com\motiondetector/`
+                - 📄 `app\build\generated\source\buildConfig\debug\com\motiondetector\BuildConfig.java` (Java)
       - 📁 `app\build\generated\updated_navigation_xml/`
         - 📁 `app\build\generated\updated_navigation_xml\debug/`
     - 📁 `app\build\intermediates/`
@@ -1062,6 +1069,7 @@ This file maintains an up-to-date list of project files and structure.
               - 📁 `app\build\intermediates\javac\debug\classes\com\motiondetector/`
                 - 📁 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding/`
                   - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ActivityMainBinding.class` (Unknown)
+                - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\BuildConfig.class` (Unknown)
           - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac/`
             - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac\classes/`
               - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac\classes\com/`
@@ -1900,10 +1908,10 @@ This file maintains an up-to-date list of project files and structure.
 - 📄 `build-and-run.bat` (Unknown)
 - 📄 `build-and-run.sh` (Unknown)
 - 📄 `build.gradle.kts` (Unknown)
-- 📄 `CLAUDE.md` (Markdown)
 - 📄 `gradle.properties` (Unknown)
 - 📄 `gradlew` (Unknown)
 - 📄 `gradlew.bat` (Unknown)
+- 📄 `HOT_RELOAD_GUIDE.md` (Markdown)
 - 📄 `local.properties` (Unknown)
 - 📄 `package.json` (JSON)
 - 📄 `plan.md` (Markdown)
@@ -1914,4 +1922,4 @@ This file maintains an up-to-date list of project files and structure.
 - 📄 `SETUP.md` (Markdown)
 
 ---
-Last updated: 2025-11-15T16:22:44.038Z
+Last updated: 2025-11-15T16:44:08.553Z

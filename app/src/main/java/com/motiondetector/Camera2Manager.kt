@@ -76,6 +76,9 @@ class Camera2Manager(
 
     fun setTextureView(textureView: TextureView) {
         this.textureView = textureView
+        // Set camera resolution if already configured
+        val preview = textureView as? CameraPreview
+        preview?.setCameraResolution(currentResolution.width, currentResolution.height)
     }
 
     fun setTargetFps(fps: Int) {
@@ -282,6 +285,10 @@ class Camera2Manager(
                 val characteristicsHelper = CameraCharacteristicsHelper(context)
                 currentResolution = characteristicsHelper.getOptimalResolution(currentCameraId!!, outputSizes)
                     ?: outputSizes.first()
+
+                // Update preview with actual camera resolution to prevent distortion
+                val preview = textureView as? CameraPreview
+                preview?.setCameraResolution(currentResolution.width, currentResolution.height)
 
                 callback?.onResolutionChanged("${currentResolution.width}x${currentResolution.height}")
             }
