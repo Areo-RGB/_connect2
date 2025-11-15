@@ -11,8 +11,8 @@ import kotlin.math.abs
  * Motion detector using simple frame difference algorithm
  */
 class MotionDetector(
-    private val sensitivity: Int = 30,  // Difference threshold (0-255)
-    private val motionThreshold: Double = 0.05  // Percentage of pixels that need to change
+    private var sensitivity: Int = 30,  // Difference threshold (0-255)
+    private var motionThreshold: Double = 0.05  // Percentage of pixels that need to change
 ) {
     private var previousFrame: ByteArray? = null
     private var frameWidth: Int = 0
@@ -80,5 +80,21 @@ class MotionDetector(
      */
     fun reset() {
         previousFrame = null
+    }
+
+    /**
+     * Update sensitivity threshold
+     * @param newSensitivity New sensitivity value (0-255)
+     */
+    fun updateSensitivity(newSensitivity: Int) {
+        sensitivity = newSensitivity.coerceIn(0, 255)
+    }
+
+    /**
+     * Update motion threshold
+     * @param newThreshold New threshold as percentage (0.0-1.0)
+     */
+    fun updateMotionThreshold(newThreshold: Float) {
+        motionThreshold = newThreshold.toDouble().coerceIn(0.0, 1.0)
     }
 }

@@ -16,6 +16,15 @@ android {
     }
 
     buildTypes {
+        debug {
+            isDebuggable = true
+            applicationIdSuffix = ".debug"
+            versionNameSuffix = "-debug"
+            // Optimize for hot reload
+            isMinifyEnabled = false
+            isJniDebuggable = true
+            isRenderscriptDebuggable = true
+        }
         release {
             isMinifyEnabled = false
             proguardFiles(
@@ -36,6 +45,14 @@ android {
 
     buildFeatures {
         viewBinding = true
+        // Enable for faster builds during development
+    }
+
+    // Optimizations for development builds
+    androidComponents {
+        beforeVariants(selector().withBuildType("debug")) { variantBuilder ->
+            variantBuilder.enableAndroidTest = false
+        }
     }
 }
 

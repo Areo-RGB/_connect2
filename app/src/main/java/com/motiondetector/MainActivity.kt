@@ -3,7 +3,10 @@ package com.motiondetector
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.os.Handler
+import android.os.Looper
 import android.widget.Button
+import android.widget.SeekBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -20,16 +23,30 @@ class MainActivity : AppCompatActivity() {
     private lateinit var previewView: PreviewView
     private lateinit var motionStatus: TextView
     private lateinit var timerText: TextView
-    private lateinit var sensitivityText: TextView
+    private lateinit var sensitivityValueText: TextView
+    private lateinit var fpsValueText: TextView
+    private lateinit var currentFpsText: TextView
+    private lateinit var thresholdValueText: TextView
     private lateinit var startStopButton: Button
+    private lateinit var sensitivitySlider: SeekBar
+    private lateinit var fpsSlider: SeekBar
+    private lateinit var thresholdSlider: SeekBar
 
     private lateinit var cameraExecutor: ExecutorService
     private lateinit var motionDetector: MotionDetector
     private lateinit var timerManager: TimerManager
+    private lateinit var mainHandler: Handler
 
     private var camera: Camera? = null
     private var imageAnalysis: ImageAnalysis? = null
     private var isDetectionActive = false
+
+    // FPS limiting variables
+    private var targetFps = 15
+    private var lastFrameTime = 0L
+    private var frameInterval = 1000L / 15 // Default for 15 FPS
+    private var actualFpsCounter = 0
+    private var lastFpsUpdateTime = 0L
 
     companion object {
         private const val REQUEST_CODE_PERMISSIONS = 10
@@ -44,16 +61,63 @@ class MainActivity : AppCompatActivity() {
         previewView = findViewById(R.id.previewView)
         motionStatus = findViewById(R.id.motionStatus)
         timerText = findViewById(R.id.timerText)
-        sensitivityText = findViewById(R.id.sensitivityText)
+        sensitivityValueText = findViewById(R.id.sensitivityValueText)
+        fpsValueText = findViewById(R.id.fpsValueText)
+        currentFpsText = findViewById(R.id.currentFpsText)
+        thresholdValueText = findViewById(R.id.thresholdValueText)
         startStopButton = findViewById(R.id.startStopButton)
+        sensitivitySlider = findViewById(R.id.sensitivitySlider)
+        fpsSlider = findViewById(R.id.fpsSlider)
+        thresholdSlider = findViewById(R.id.thresholdSlider)
 
-        // Initialize camera executor
+        // Initialize camera executor and main handler
         cameraExecutor = Executors.newSingleThreadExecutor()
+        mainHandler = Handler(Looper.getMainLooper())
 
         // Set up start/stop button
         startStopButton.setOnClickListener {
             toggleDetection()
         }
+
+        // Set up sensitivity slider
+        sensitivitySlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                sensitivityValueText.text = "Sensitivity: $progress"
+                if (fromUser) {
+                    motionDetector.updateSensitivity(progress)
+                }
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+
+        // Set up FPS slider
+        fpsSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                if (progress == 0) return // Avoid division by zero
+                targetFps = progress
+                frameInterval = 1000L / progress
+                fpsValueText.text = "Target FPS: $progress"
+                if (fromUser) {
+                    updateImageAnalysisFps()
+                }
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+
+        // Set up threshold slider
+        thresholdSlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                val threshold = progress / 100f
+                thresholdValueText.text = "Threshold: ${progress}%"
+                if (fromUser) {
+                    motionDetector.updateMotionThreshold(threshold)
+                }
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
 
         // Initialize motion detector
         motionDetector = MotionDetector(
@@ -154,6 +218,28 @@ class MainActivity : AppCompatActivity() {
 
     private fun processFrame(imageProxy: ImageProxy) {
         try {
+            val currentTime = System.currentTimeMillis()
+
+            // FPS limiting - only process frames at the target rate
+            if (currentTime - lastFrameTime < frameInterval) {
+                imageProxy.close()
+                return
+            }
+
+            lastFrameTime = currentTime
+            actualFpsCounter++
+
+            // Update FPS display every second
+            if (currentTime - lastFpsUpdateTime >= 1000) {
+                val actualFps = actualFpsCounter
+                actualFpsCounter = 0
+                lastFpsUpdateTime = currentTime
+
+                mainHandler.post {
+                    currentFpsText.text = "Current FPS: $actualFps"
+                }
+            }
+
             // Only process motion if detection is active
             if (!isDetectionActive) {
                 imageProxy.close()
@@ -189,6 +275,13 @@ class MainActivity : AppCompatActivity() {
             }
         } finally {
             imageProxy.close()
+        }
+    }
+
+    private fun updateImageAnalysisFps() {
+        // Restart camera with new FPS settings
+        if (camera != null) {
+            startCamera()
         }
     }
 
