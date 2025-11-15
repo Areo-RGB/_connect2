@@ -1,0 +1,483 @@
+package com.motiondetector
+
+import android.Manifest
+import android.content.Intent
+import android.content.pm.PackageManager
+import android.os.Bundle
+import android.widget.Toast
+import androidx.activity.result.contract.ActivityResultContracts
+import androidx.appcompat.app.AppCompatActivity
+import androidx.core.content.ContextCompat
+import androidx.recyclerview.widget.LinearLayoutManager
+import androidx.lifecycle.lifecycleScope
+import io.github.jan.supabase.exceptions.HttpRequestException
+import com.motiondetector.databinding.ActivityLobbyBinding
+import com.motiondetector.lobby.DeviceRole
+import com.motiondetector.lobby.DeviceIdProvider
+import com.motiondetector.lobby.LaunchDetectorPayload
+import com.motiondetector.lobby.LobbyRepository
+import com.motiondetector.lobby.LobbySessionManager
+import com.motiondetector.lobby.LobbySession
+import com.motiondetector.lobby.ParticipantRoleAdapter
+import com.motiondetector.lobby.SyncMode
+import com.motiondetector.lobby.TimingEventPayload
+import com.motiondetector.lobby.TimingEventType
+import com.motiondetector.lobby.TimingTransport
+import com.motiondetector.lobby.TimingEventRequestPayload
+import com.motiondetector.network.LanInfoProvider
+import com.motiondetector.network.LanSocketClient
+import com.motiondetector.network.LanSocketServer
+import com.motiondetector.network.LanMessageCodec
+import com.motiondetector.network.LanMessageType
+import kotlinx.coroutines.CompletableDeferred
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.flow.collect
+
+class LobbyActivity : AppCompatActivity() {
+
+    private lateinit var binding: ActivityLobbyBinding
+    private val lobbyRepository = LobbyRepository()
+    private lateinit var lanInfoProvider: LanInfoProvider
+    private var lanSocketServer: LanSocketServer? = null
+    private var lanSocketClient: LanSocketClient? = null
+    private var currentSession: LobbySession? = null
+    private var isHost = false
+    private val deviceId by lazy { DeviceIdProvider.getDeviceId(this) }
+    private lateinit var participantAdapter: ParticipantRoleAdapter
+    private var currentSyncMode = SyncMode.LAN
+    private val timingController = object : LobbySessionManager.TimingController {
+        override val deviceId: String
+            get() = this@LobbyActivity.deviceId
+
+        override fun currentRole(): DeviceRole? = lobbyRepository.roleForDevice(deviceId)
+
+        override fun isHost(): Boolean = lobbyRepository.isHost()
+
+        override fun requestTimingEvent(eventType: TimingEventType) {
+            lifecycleScope.launch { handleTimingRequest(eventType) }
+        }
+    }
+
+    private var permissionCompleter: CompletableDeferred<Boolean>? = null
+    private val permissionLauncher = registerForActivityResult(ActivityResultContracts.RequestPermission()) { granted ->
+        permissionCompleter?.complete(granted)
+        permissionCompleter = null
+        if (!granted) {
+            Toast.makeText(this, "Location permission is required to read Wi-Fi details", Toast.LENGTH_LONG).show()
+        }
+    }
+
+    override fun onCreate(savedInstanceState: Bundle?) {
+        super.onCreate(savedInstanceState)
+        binding = ActivityLobbyBinding.inflate(layoutInflater)
+        setContentView(binding.root)
+
+        lanInfoProvider = LanInfoProvider(this)
+        binding.syncModeGroup.isEnabled = false
+        setupParticipantList()
+        setupSyncModeToggle()
+        setupTimingButtons()
+        LobbySessionManager.timingController = timingController
+
+        binding.openDetectorButton.setOnClickListener {
+            startActivity(Intent(this, MainActivity::class.java))
+            lifecycleScope.launch { notifyPeersDetectorLaunch() }
+        }
+        binding.hostLobbyButton.setOnClickListener {
+            lifecycleScope.launch { handleHostFlow() }
+        }
+        binding.joinLobbyButton.setOnClickListener {
+            lifecycleScope.launch { handleJoinFlow() }
+        }
+
+        updateNetworkLabels()
+        observeRepositoryFlows()
+    }
+
+    override fun onDestroy() {
+        super.onDestroy()
+        if (LobbySessionManager.timingController === timingController) {
+            LobbySessionManager.timingController = null
+        }
+        lobbyRepository.close()
+        lanSocketServer?.stop()
+        lanSocketClient?.disconnect()
+    }
+
+    private suspend fun handleHostFlow() {
+        if (!ensureLocationPermission()) return
+
+        val hostIp = lanInfoProvider.getLocalIpAddress()
+        if (hostIp.isNullOrBlank()) {
+            toast("Connect to the mobile router Wi-Fi before hosting.")
+            return
+        }
+
+        val session = try {
+            lobbyRepository.createLobby(
+                hostDeviceId = deviceId,
+                hostIp = hostIp,
+                lanPort = LAN_PORT
+            )
+        } catch (error: Exception) {
+            val friendly = when (error) {
+                is HttpRequestException -> "Supabase unreachable. Connect to the internet for discovery."
+                else -> "Failed to create lobby: ${error.message ?: error::class.java.simpleName}"
+            }
+            appendLog(friendly)
+            toast(friendly)
+            return
+        }
+        currentSession = session
+        isHost = true
+        binding.syncModeGroup.isEnabled = true
+        binding.sessionCodeText.text = "Session Code: ${session.sessionCode}"
+        appendLog("Lobby ${session.sessionCode} created. Share the 4-digit code.")
+        if (currentSyncMode == SyncMode.LAN) {
+            startLanServer()
+        } else {
+            stopLanServer()
+        }
+    }
+
+    private suspend fun handleJoinFlow() {
+        if (!ensureLocationPermission()) return
+        val code = binding.joinCodeInput.text?.toString()?.trim()
+        if (code.isNullOrBlank() || code.length != 4) {
+            toast("Enter the 4-digit lobby code.")
+            return
+        }
+
+        val session = lobbyRepository.joinLobby(
+            sessionCode = code,
+            deviceId = deviceId,
+            localIp = lanInfoProvider.getLocalIpAddress()
+        )
+        currentSession = session
+        isHost = false
+        binding.syncModeGroup.isEnabled = false
+        binding.sessionCodeText.text = "Session Code: ${session.sessionCode}"
+        appendLog("Joined lobby ${session.sessionCode}. Waiting for host LAN details...")
+    }
+
+    private fun startLanServer() {
+        if (lanSocketServer != null || currentSyncMode != SyncMode.LAN) return
+        val server = LanSocketServer(LAN_PORT)
+        lanSocketServer = server
+        server.start { message -> handleLanMessage(message) }
+        binding.lanStatusText.text = "LAN server at ${lanInfoProvider.getLocalIpAddress() ?: "--"}:$LAN_PORT"
+        lifecycleScope.launch {
+            server.clientCount.collect { count ->
+                binding.clientCountText.text = "Connected clients: $count"
+            }
+        }
+    }
+
+    private fun stopLanServer() {
+        lanSocketServer?.stop()
+        lanSocketServer = null
+        binding.lanStatusText.text = "LAN disabled (Supabase mode)"
+    }
+
+    private fun connectLanClient(hostIp: String, port: Int) {
+        if (lanSocketClient != null || currentSyncMode != SyncMode.LAN) return
+        val client = LanSocketClient(port)
+        lanSocketClient = client
+
+        lifecycleScope.launch {
+            appendLog("Connecting to host at $hostIp:$port via LAN...")
+            runCatching {
+                client.connect(hostIp) { message -> handleLanMessage(message) }
+            }.onSuccess {
+                binding.lanStatusText.text = "LAN connected to $hostIp:$port"
+                appendLog("LAN connection established")
+                lifecycleScope.launch {
+                    lobbyRepository.notifyLanReady(
+                        deviceId = deviceId,
+                        ip = lanInfoProvider.getLocalIpAddress()
+                    )
+                }
+            }.onFailure {
+                appendLog("LAN connection failed: ${it.message}")
+            }
+        }
+    }
+
+    private fun observeRepositoryFlows() {
+        lifecycleScope.launch {
+            lobbyRepository.statusMessages.collect { appendLog(it.message) }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.clientJoins.collect { payload ->
+                if (lobbyRepository.isHost()) {
+                    appendLog("Client ${payload.deviceId} requested to join.")
+                    if (currentSyncMode == SyncMode.LAN) {
+                        lobbyRepository.announceHostOffer(
+                            hostDeviceId = deviceId,
+                            hostIp = lanInfoProvider.getLocalIpAddress(),
+                            port = LAN_PORT
+                        )
+                    }
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.hostOffers.collect { offer ->
+                if (!lobbyRepository.isHost() && offer.hostLocalIp != null && currentSyncMode == SyncMode.LAN) {
+                    appendLog("Host LAN endpoint ${offer.hostLocalIp}:${offer.port}")
+                    connectLanClient(offer.hostLocalIp, offer.port)
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.lanReady.collect { payload ->
+                appendLog("Device ${payload.deviceId} connected over LAN (${payload.localIp ?: "unknown"})")
+            }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.participants.collect { participants ->
+                participantAdapter.submitList(participants)
+                val myRole = participants.firstOrNull { it.deviceId == deviceId }?.role
+                val roleLabel = myRole?.name ?: "Unassigned"
+                binding.assignedRoleText.text = "This device role: $roleLabel"
+                updateTimingButtonsState(myRole)
+            }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.timingEvents.collect { payload ->
+                appendLog("Timing ${payload.eventType.name.lowercase()} from ${payload.deviceId} via ${payload.transport}")
+            }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.timingRequests.collect { payload ->
+                if (lobbyRepository.isHost()) {
+                    appendLog("Processing timing request ${payload.eventType.name.lowercase()} from ${payload.deviceId}")
+                    triggerTimingEvent(payload.eventType, bypassRoleCheck = true)
+                }
+            }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.launchRequests.collect { payload ->
+                if (payload.deviceId == deviceId) return@collect
+                appendLog("Host requested opening Motion Detector. Launching now.")
+                startActivity(Intent(this@LobbyActivity, MainActivity::class.java))
+            }
+        }
+
+        lifecycleScope.launch {
+            lobbyRepository.syncMode.collect { mode ->
+                currentSyncMode = mode
+                applySyncModeUi(mode)
+            }
+        }
+    }
+
+    private suspend fun ensureLocationPermission(): Boolean {
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.ACCESS_FINE_LOCATION) == PackageManager.PERMISSION_GRANTED) {
+            return true
+        }
+        val deferred = CompletableDeferred<Boolean>()
+        permissionCompleter?.cancel()
+        permissionCompleter = deferred
+        permissionLauncher.launch(Manifest.permission.ACCESS_FINE_LOCATION)
+        return deferred.await()
+    }
+
+    private fun updateNetworkLabels() {
+        val ip = lanInfoProvider.getLocalIpAddress()
+        binding.networkStatusText.text = if (ip.isNullOrEmpty()) {
+            "Network: Not connected"
+        } else {
+            "Network: Connected to router"
+        }
+        binding.localIpText.text = "Local IP: ${ip ?: "--"}"
+    }
+
+    private fun setupParticipantList() {
+        participantAdapter = ParticipantRoleAdapter(
+            context = this,
+            isHostProvider = { lobbyRepository.isHost() }
+        ) { deviceId, role ->
+            lifecycleScope.launch { lobbyRepository.assignRole(deviceId, role) }
+        }
+        binding.participantList.layoutManager = LinearLayoutManager(this)
+        binding.participantList.adapter = participantAdapter
+    }
+
+    private fun setupSyncModeToggle() {
+        binding.syncModeGroup.setOnCheckedChangeListener { _, checkedId ->
+            if (!lobbyRepository.isHost()) {
+                binding.lanModeButton.isChecked = currentSyncMode == SyncMode.LAN
+                binding.supabaseModeButton.isChecked = currentSyncMode == SyncMode.SUPABASE
+                return@setOnCheckedChangeListener
+            }
+            val mode = if (checkedId == binding.lanModeButton.id) SyncMode.LAN else SyncMode.SUPABASE
+            lifecycleScope.launch { lobbyRepository.setSyncMode(mode) }
+        }
+        binding.lanModeButton.isChecked = true
+    }
+
+    private fun updateTimingButtonsState(role: DeviceRole?) {
+        binding.triggerStartButton.isEnabled = role == DeviceRole.START
+        binding.triggerSplitButton.isEnabled = role == DeviceRole.SPLIT
+        binding.triggerFinishButton.isEnabled = role == DeviceRole.FINISH
+    }
+
+    private fun applySyncModeUi(mode: SyncMode) {
+        when (mode) {
+            SyncMode.LAN -> binding.lanModeButton.isChecked = true
+            SyncMode.SUPABASE -> binding.supabaseModeButton.isChecked = true
+        }
+        if (!lobbyRepository.isHost()) {
+            binding.syncModeGroup.isEnabled = false
+            if (mode == SyncMode.SUPABASE) {
+                lanSocketClient?.disconnect()
+                lanSocketClient = null
+                binding.lanStatusText.text = "LAN disabled (Supabase mode)"
+            }
+            return
+        }
+        binding.syncModeGroup.isEnabled = true
+        if (mode == SyncMode.LAN) {
+            startLanServer()
+        } else {
+            stopLanServer()
+        }
+    }
+
+    private fun handleLanMessage(message: String) {
+        val envelope = LanMessageCodec.decode(message) ?: return
+        when (envelope.type) {
+            LanMessageType.TIMING_EVENT -> {
+                envelope.timing?.let {
+                    lifecycleScope.launch { lobbyRepository.consumeLanTimingEvent(it) }
+                }
+            }
+            LanMessageType.LAUNCH_DETECTOR -> {
+                envelope.launch?.let {
+                    lifecycleScope.launch { lobbyRepository.emitLaunchRequest(it) }
+                }
+            }
+            LanMessageType.TIMING_REQUEST -> {
+                envelope.timingRequest?.let { payload ->
+                    lifecycleScope.launch {
+                        lobbyRepository.emitTimingRequest(payload)
+                        if (lobbyRepository.isHost()) {
+                            triggerTimingEvent(payload.eventType, bypassRoleCheck = true)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private fun setupTimingButtons() {
+        binding.triggerStartButton.setOnClickListener { triggerTimingEvent(TimingEventType.START) }
+        binding.triggerSplitButton.setOnClickListener { triggerTimingEvent(TimingEventType.SPLIT) }
+        binding.triggerFinishButton.setOnClickListener { triggerTimingEvent(TimingEventType.FINISH) }
+    }
+
+    private fun triggerTimingEvent(eventType: TimingEventType, bypassRoleCheck: Boolean = false) {
+        val assignedRole = lobbyRepository.roleForDevice(deviceId)
+        if (!bypassRoleCheck) {
+            if (assignedRole == null || assignedRole.name != eventType.name) {
+                toast("Assign the ${eventType.name.lowercase()} role to this device first.")
+                return
+            }
+        }
+        lifecycleScope.launch {
+            val transport = if (currentSyncMode == SyncMode.SUPABASE) {
+                TimingTransport.SUPABASE
+            } else {
+                TimingTransport.LAN
+            }
+            val payload = lobbyRepository.submitTimingEvent(eventType, deviceId, transport)
+            if (transport == TimingTransport.LAN) {
+                sendLanTimingPayload(payload)
+            }
+        }
+    }
+
+    private suspend fun sendLanTimingPayload(payload: TimingEventPayload) {
+        val serialized = LanMessageCodec.encodeTimingEvent(payload)
+        if (lobbyRepository.isHost()) {
+            lanSocketServer?.broadcast(serialized)
+        } else {
+            lanSocketClient?.send(serialized)
+        }
+    }
+
+    private suspend fun sendLanTimingRequest(payload: TimingEventRequestPayload) {
+        val serialized = LanMessageCodec.encodeTimingRequest(payload)
+        if (lanSocketClient == null) {
+            appendLog("Unable to send LAN timing request. Not connected to host.")
+            return
+        }
+        lanSocketClient?.send(serialized)
+    }
+
+    private suspend fun handleTimingRequest(eventType: TimingEventType) {
+        if (lobbyRepository.isHost()) {
+            triggerTimingEvent(eventType)
+            return
+        }
+        val payload = TimingEventRequestPayload(
+            deviceId = deviceId,
+            eventType = eventType,
+            localTimestamp = System.currentTimeMillis()
+        )
+        if (currentSyncMode == SyncMode.SUPABASE) {
+            lobbyRepository.broadcastTimingRequest(payload)
+        } else {
+            sendLanTimingRequest(payload)
+        }
+    }
+
+    private suspend fun sendLanLaunchPayload(payload: LaunchDetectorPayload) {
+        val serialized = LanMessageCodec.encodeLaunchRequest(payload)
+        if (lobbyRepository.isHost()) {
+            lanSocketServer?.broadcast(serialized)
+        } else {
+            lanSocketClient?.send(serialized)
+        }
+    }
+
+    private suspend fun notifyPeersDetectorLaunch() {
+        if (!lobbyRepository.isHost()) return
+        appendLog("Requesting connected devices to open Motion Detector.")
+        val payload = LaunchDetectorPayload(deviceId = deviceId)
+        if (currentSyncMode == SyncMode.SUPABASE) {
+            lobbyRepository.broadcastLaunchRequest(payload)
+        } else {
+            lobbyRepository.emitLaunchRequest(payload)
+            sendLanLaunchPayload(payload)
+        }
+    }
+
+    private fun appendLog(message: String) {
+        val existing = binding.statusLogText.text?.toString().orEmpty()
+        binding.statusLogText.text = buildString {
+            append(message)
+            if (existing.isNotBlank()) {
+                appendLine()
+                append(existing)
+            }
+        }
+    }
+
+    private fun toast(message: String) {
+        Toast.makeText(this, message, Toast.LENGTH_SHORT).show()
+    }
+
+    companion object {
+        private const val LAN_PORT = 9898
+    }
+}
+

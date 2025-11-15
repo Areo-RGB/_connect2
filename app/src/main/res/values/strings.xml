@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="role_unassigned">Unassigned</string>
+    <string name="role_start">Start</string>
+    <string name="role_split">Split</string>
+    <string name="role_finish">Finish</string>
+    <string name="lan_ready_label">LAN ready</string>
+    <string name="lan_waiting_label">Awaiting LAN</string>
+</resources>
+

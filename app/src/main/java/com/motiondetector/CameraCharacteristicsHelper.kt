@@ -160,6 +160,40 @@ class CameraCharacteristicsHelper(private val context: Context) {
     }
 
     /**
+     * Gets the maximum FPS for a specific resolution
+     * Different resolutions support different max FPS ranges
+     */
+    fun getMaxFpsForResolution(cameraId: String, resolution: Size): Int {
+        return try {
+            val characteristics = cameraManager.getCameraCharacteristics(cameraId)
+            val streamConfigurationMap = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+                ?: return 30
+
+            // Get minimum frame duration for this resolution
+            // Smaller duration = higher FPS
+            val minFrameDuration = streamConfigurationMap.getOutputMinFrameDuration(
+                ImageFormat.YUV_420_888,
+                resolution
+            )
+
+            if (minFrameDuration == 0L) {
+                // No restriction, use general max FPS
+                return getMaxFps(cameraId)
+            }
+
+            // Convert nanoseconds to FPS: FPS = 1,000,000,000 / minFrameDuration
+            val maxFps = (1_000_000_000.0 / minFrameDuration).toInt()
+
+            // Clamp to reasonable range
+            maxFps.coerceIn(1, 240)
+
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to get max FPS for resolution $resolution on $cameraId", e)
+            30
+        }
+    }
+
+    /**
      * Gets the optimal resolution for motion detection
      */
     fun getOptimalResolution(cameraId: String): Size? {

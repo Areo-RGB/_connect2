@@ -107,6 +107,59 @@ motionDetector = MotionDetector(
 )
 ```
 
+## Supabase-powered Lobby Handshake
+
+The app now starts in `LobbyActivity`, which handles peer discovery for up to five phones before switching traffic to the local Wi-Fi router. Discovery relies on [supabase-kt Realtime](https://github.com/supabase-community/supabase-kt#realtime) and requires a Supabase project.
+
+### 1. Configure credentials
+Create `local.properties` entries (kept out of Git):
+
+```
+supabase.url=https://<project>.supabase.co
+supabase.anon.key=<anon-key>
+```
+
+These values are injected into `BuildConfig` via Gradle and consumed by `SupabaseClientProvider`.
+
+### 2. Host flow
+1. Connect the designated host phone to the mobile router Wi-Fi (no internet required after discovery).
+2. Launch the app → **Act as Host**.
+3. Share the 4-digit code shown under “Session Code”.
+4. The host broadcasts LAN details to each joining client through Supabase Realtime, then starts a TCP server on port `9898`.
+
+### 3. Client flow
+1. Connect to the same router.
+2. Enter the 4-digit session ID → **Join Lobby**.
+3. The client subscribes to the Supabase channel, receives the host’s LAN IP/port via `lan_offer`, and automatically opens a LAN socket to the host for subsequent communication.
+
+### 4. Switching to LAN
+Once the LAN socket succeeds, both sides log a “LAN connection established” message. Realtime stays available for fallbacks, but normal data exchange now rides the local network only unless you explicitly choose Supabase mode.
+
+### Role Assignment & Timing Sync
+
+The lobby now supports sprint-style timing with three dedicated roles:
+
+- `START` – triggers the initial gate
+- `SPLIT` – optional mid-course check
+- `FINISH` – captures the final timestamp
+
+**Host workflow**
+
+1. After a device joins, it appears in the *Role assignments* list.
+2. Use the role dropdown beside each device to assign `START`, `SPLIT`, or `FINISH`. Assignments stream to every client over Supabase Realtime and are persisted in the `participants.role` column.
+3. Pick the sync transport via the **Sync mode** toggle:
+   - **Local LAN** (default) keeps timing traffic on the router after discovery.
+   - **Supabase Realtime** broadcasts start/split/finish messages through Supabase so you can operate without the LAN socket.
+4. Tap **Trigger Start/Split/Finish** on the device that owns the relevant role to emit a timing event. Events are written to the `timing_events` table together with the chosen transport (`LAN` or `SUPABASE`).
+
+**Client devices**
+
+- See their assigned role and whether the LAN handshake is complete.
+- Trigger buttons only enable when the device has the matching role, preventing accidental submissions.
+- Switching to Supabase mode automatically disconnects the LAN socket and relies exclusively on Realtime broadcasts so all timestamps stay in sync.
+
+Use the **Open Motion Detector** button to access the original camera screen once pairing and role assignment succeed.
+
 ## License
 
 Open source - feel free to use and modify.

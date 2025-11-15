@@ -1,6 +1,7 @@
 package com.motiondetector
 
 import android.Manifest
+import android.content.Intent
 import android.content.pm.PackageManager
 import android.graphics.SurfaceTexture
 import android.os.Bundle
@@ -22,6 +23,9 @@ import androidx.core.content.ContextCompat
 import android.hardware.camera2.CameraCharacteristics
 import android.widget.LinearLayout
 import android.util.Size
+import com.motiondetector.lobby.DeviceRole
+import com.motiondetector.lobby.LobbySessionManager
+import com.motiondetector.lobby.TimingEventType
 
 class MainActivity : AppCompatActivity() {
 
@@ -34,11 +38,15 @@ class MainActivity : AppCompatActivity() {
     private lateinit var fpsOverlayText: TextView
     private lateinit var resolutionOverlayText: TextView
     private lateinit var thresholdValueText: TextView
+    private lateinit var delayValueText: TextView
     private lateinit var startStopButton: Button
+    private lateinit var openLobbyButton: Button
     private lateinit var sensitivitySlider: SeekBar
     private lateinit var fpsSlider: SeekBar
     private lateinit var thresholdSlider: SeekBar
+    private lateinit var delaySlider: SeekBar
     private lateinit var cameraSelectorSpinner: Spinner
+    private lateinit var resolutionSelectorSpinner: Spinner
 
     // Tripwire UI Views
     private lateinit var tripwireView: View
@@ -60,6 +68,8 @@ class MainActivity : AppCompatActivity() {
     private var selectedCameraLensFacing = CameraCharacteristics.LENS_FACING_BACK
     private var maxHardwareFps = 30
     private var currentResolution = ""
+    private var availableResolutions: List<Size> = emptyList()
+    private var selectedResolutionIndex = 0
 
     // FPS limiting
     private var targetFps = 15
@@ -67,6 +77,11 @@ class MainActivity : AppCompatActivity() {
     private var frameInterval = 1000L / 15
     private var actualFpsCounter = 0
     private var lastFpsUpdateTime = 0L
+    private var minDetectionDelayMs = 500L
+    private var lastDetectionTimestamp = 0L
+    private var startEventSent = false
+    private var splitEventSent = false
+    private var finishEventSent = false
 
     // Tripwire state
     private var tripwirePosition: Float = 0.5f // 50%
@@ -206,11 +221,15 @@ class MainActivity : AppCompatActivity() {
         fpsOverlayText = findViewById(R.id.fpsOverlayText)
         resolutionOverlayText = findViewById(R.id.resolutionOverlayText)
         thresholdValueText = findViewById(R.id.thresholdValueText)
+        delayValueText = findViewById(R.id.delayValueText)
         startStopButton = findViewById(R.id.startStopButton)
+        openLobbyButton = findViewById(R.id.openLobbyButton)
         sensitivitySlider = findViewById(R.id.sensitivitySlider)
         fpsSlider = findViewById(R.id.fpsSlider)
         thresholdSlider = findViewById(R.id.thresholdSlider)
+        delaySlider = findViewById(R.id.delaySlider)
         cameraSelectorSpinner = findViewById(R.id.cameraSelector)
+        resolutionSelectorSpinner = findViewById(R.id.resolutionSelector)
 
         // Tripwire views
         tripwireView = findViewById(R.id.tripwireView)
@@ -224,6 +243,11 @@ class MainActivity : AppCompatActivity() {
         // Set up start/stop button
         startStopButton.setOnClickListener {
             toggleDetection()
+        }
+
+        openLobbyButton.setOnClickListener {
+            startActivity(Intent(this@MainActivity, LobbyActivity::class.java))
+            finish()
         }
 
         // Set up tripwire position slider
@@ -290,6 +314,16 @@ class MainActivity : AppCompatActivity() {
                 if (fromUser) {
                     motionDetector.updateMotionThreshold(threshold)
                 }
+            }
+            override fun onStartTrackingTouch(seekBar: SeekBar?) {}
+            override fun onStopTrackingTouch(seekBar: SeekBar?) {}
+        })
+
+        delayValueText.text = "Delay: ${minDetectionDelayMs} ms"
+        delaySlider.setOnSeekBarChangeListener(object : SeekBar.OnSeekBarChangeListener {
+            override fun onProgressChanged(seekBar: SeekBar?, progress: Int, fromUser: Boolean) {
+                minDetectionDelayMs = progress.toLong()
+                delayValueText.text = "Delay: ${progress} ms"
             }
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
             override fun onStopTrackingTouch(seekBar: SeekBar?) {}
@@ -417,6 +451,10 @@ class MainActivity : AppCompatActivity() {
             timerManager.reset()
             timerStarted = false
             firstMotionDetected = false
+             lastDetectionTimestamp = 0L
+            startEventSent = false
+            splitEventSent = false
+            finishEventSent = false
             motionStatus.text = "Waiting for first motion..."
             motionStatus.setTextColor(
                 ContextCompat.getColor(this, android.R.color.white)
@@ -427,6 +465,10 @@ class MainActivity : AppCompatActivity() {
             timerManager.reset()
             timerStarted = false
             firstMotionDetected = false
+            lastDetectionTimestamp = 0L
+            startEventSent = false
+            splitEventSent = false
+            finishEventSent = false
             motionStatus.text = "Detection stopped"
             motionStatus.setTextColor(
                 ContextCompat.getColor(this, android.R.color.darker_gray)
@@ -457,12 +499,34 @@ class MainActivity : AppCompatActivity() {
 
         // Convert byte array to ImageProxy compatible format for MotionDetector
         // For now, we'll need to modify MotionDetector to accept byte arrays directly
-        val motionDetected = motionDetector.detectMotionFromByteArray(data, width, height)
+        var motionDetected = motionDetector.detectMotionFromByteArray(data, width, height)
+        if (motionDetected) {
+            val elapsed = currentTime - lastDetectionTimestamp
+            if (lastDetectionTimestamp != 0L && elapsed < minDetectionDelayMs) {
+                motionDetected = false
+            } else {
+                lastDetectionTimestamp = currentTime
+            }
+        }
 
+        val controller = LobbySessionManager.timingController
+        val role = controller?.currentRole()
+        if (controller == null || role == null) {
+            handleStandaloneMotion(motionDetected)
+        } else {
+            handleDistributedMotion(motionDetected, role)
+        }
+    }
+
+    private fun updateImageAnalysisFps() {
+        // FPS is now handled directly by Camera2Manager
+        // This method is kept for compatibility
+    }
+
+    private fun handleStandaloneMotion(motionDetected: Boolean) {
         runOnUiThread {
             if (motionDetected) {
                 if (!timerStarted) {
-                    // First motion detection - start timer
                     timerManager.start()
                     timerStarted = true
                     firstMotionDetected = true
@@ -471,7 +535,6 @@ class MainActivity : AppCompatActivity() {
                         ContextCompat.getColor(this, android.R.color.holo_green_light)
                     )
                 } else if (firstMotionDetected) {
-                    // Second motion detection - stop timer
                     timerManager.stop()
                     timerStarted = false
                     firstMotionDetected = false
@@ -481,7 +544,6 @@ class MainActivity : AppCompatActivity() {
                     )
                 }
             } else {
-                // No motion detected
                 if (!timerStarted) {
                     if (firstMotionDetected) {
                         motionStatus.text = "Waiting for second motion..."
@@ -504,9 +566,68 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun updateImageAnalysisFps() {
-        // FPS is now handled directly by Camera2Manager
-        // This method is kept for compatibility
+    private fun handleDistributedMotion(motionDetected: Boolean, role: DeviceRole) {
+        if (!isDetectionActive) return
+
+        updateDistributedStatus(role)
+
+        if (!motionDetected) return
+
+        when (role) {
+            DeviceRole.START -> {
+                if (!startEventSent) {
+                    startEventSent = true
+                    if (!timerStarted) {
+                        timerManager.start()
+                        timerStarted = true
+                    }
+                    LobbySessionManager.requestTimingEvent(TimingEventType.START)
+                }
+            }
+            DeviceRole.SPLIT -> {
+                if (!splitEventSent) {
+                    splitEventSent = true
+                    LobbySessionManager.requestTimingEvent(TimingEventType.SPLIT)
+                }
+            }
+            DeviceRole.FINISH -> {
+                if (!finishEventSent) {
+                    finishEventSent = true
+                    if (timerStarted) {
+                        timerManager.stop()
+                        timerStarted = false
+                    }
+                    LobbySessionManager.requestTimingEvent(TimingEventType.FINISH)
+                }
+            }
+        }
+
+        updateDistributedStatus(role)
+    }
+
+    private fun updateDistributedStatus(role: DeviceRole) {
+        runOnUiThread {
+            val (status, color) = when (role) {
+                DeviceRole.START -> {
+                    if (startEventSent) {
+                        if (timerStarted) "Start signal sent - timer running" to android.R.color.holo_green_light
+                        else "Start signal sent" to android.R.color.holo_green_light
+                    } else {
+                        "Start role armed..." to android.R.color.white
+                    }
+                }
+                DeviceRole.SPLIT -> {
+                    if (splitEventSent) "Split signal sent" to android.R.color.holo_orange_light
+                    else "Split role armed..." to android.R.color.white
+                }
+                DeviceRole.FINISH -> {
+                    if (finishEventSent) "Finish signal sent" to android.R.color.holo_red_light
+                    else "Finish role armed..." to android.R.color.white
+                }
+            }
+            motionStatus.text = status
+            motionStatus.setTextColor(ContextCompat.getColor(this, color))
+        }
     }
 
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {

@@ -271,11 +271,6 @@ class Camera2Manager(
         try {
             val characteristics = cameraManager.getCameraCharacteristics(currentCameraId!!)
 
-            // Get supported FPS ranges
-            val fpsRanges = characteristics.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)
-            maxHardwareFps = fpsRanges?.maxOfOrNull { it.upper } ?: 30
-            callback?.onFpsCapabilitiesChanged(maxHardwareFps)
-
             // Get supported resolutions
             val outputSizes = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
                 ?.getOutputSizes(android.graphics.ImageFormat.YUV_420_888)
@@ -291,6 +286,11 @@ class Camera2Manager(
                 preview?.setCameraResolution(currentResolution.width, currentResolution.height)
 
                 callback?.onResolutionChanged("${currentResolution.width}x${currentResolution.height}")
+
+                // Get max FPS for the selected resolution (resolution-specific)
+                maxHardwareFps = characteristicsHelper.getMaxFpsForResolution(currentCameraId!!, currentResolution)
+                callback?.onFpsCapabilitiesChanged(maxHardwareFps)
+                Log.d(TAG, "Max FPS for resolution ${currentResolution.width}x${currentResolution.height}: $maxHardwareFps")
             }
 
         } catch (e: CameraAccessException) {
