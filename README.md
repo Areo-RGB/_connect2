@@ -5,6 +5,7 @@ An Android native application built with Kotlin that uses the camera to detect m
 ## Features
 
 - **Real-time Motion Detection**: Uses simple frame difference algorithm to detect movement
+- **Start/Stop Control**: Manual button to start and stop motion detection
 - **Automatic Timer**: Starts counting automatically when motion is detected
 - **Camera Preview**: Live camera feed display
 - **Runtime Permissions**: Handles camera permissions properly
@@ -88,10 +89,12 @@ The app requires the following permission:
 
 1. App launches and requests camera permission
 2. Camera preview starts showing live feed
-3. Motion detector continuously analyzes frames
-4. When motion is detected, timer starts automatically
-5. Timer continues running even after motion stops
-6. Status updates show current state (waiting/detected/running)
+3. Tap **"Start Detection"** button to begin motion detection
+4. Motion detector analyzes frames when active
+5. When motion is detected, timer starts automatically
+6. Timer continues running even after motion stops
+7. Tap **"Stop Detection"** button to stop detection and reset timer
+8. Status updates show current state (stopped/waiting/detected/running)
 
 ## Configuration
 

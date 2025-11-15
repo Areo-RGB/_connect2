@@ -3,6 +3,7 @@ package com.motiondetector
 import android.Manifest
 import android.content.pm.PackageManager
 import android.os.Bundle
+import android.widget.Button
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
@@ -20,6 +21,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var motionStatus: TextView
     private lateinit var timerText: TextView
     private lateinit var sensitivityText: TextView
+    private lateinit var startStopButton: Button
 
     private lateinit var cameraExecutor: ExecutorService
     private lateinit var motionDetector: MotionDetector
@@ -27,6 +29,7 @@ class MainActivity : AppCompatActivity() {
 
     private var camera: Camera? = null
     private var imageAnalysis: ImageAnalysis? = null
+    private var isDetectionActive = false
 
     companion object {
         private const val REQUEST_CODE_PERMISSIONS = 10
@@ -42,9 +45,15 @@ class MainActivity : AppCompatActivity() {
         motionStatus = findViewById(R.id.motionStatus)
         timerText = findViewById(R.id.timerText)
         sensitivityText = findViewById(R.id.sensitivityText)
+        startStopButton = findViewById(R.id.startStopButton)
 
         // Initialize camera executor
         cameraExecutor = Executors.newSingleThreadExecutor()
+
+        // Set up start/stop button
+        startStopButton.setOnClickListener {
+            toggleDetection()
+        }
 
         // Initialize motion detector
         motionDetector = MotionDetector(
@@ -121,8 +130,36 @@ class MainActivity : AppCompatActivity() {
         }, ContextCompat.getMainExecutor(this))
     }
 
+    private fun toggleDetection() {
+        isDetectionActive = !isDetectionActive
+
+        if (isDetectionActive) {
+            // Start detection
+            startStopButton.text = "Stop Detection"
+            motionDetector.reset()
+            motionStatus.text = "Waiting for motion..."
+            motionStatus.setTextColor(
+                ContextCompat.getColor(this, android.R.color.white)
+            )
+        } else {
+            // Stop detection
+            startStopButton.text = "Start Detection"
+            timerManager.reset()
+            motionStatus.text = "Detection stopped"
+            motionStatus.setTextColor(
+                ContextCompat.getColor(this, android.R.color.darker_gray)
+            )
+        }
+    }
+
     private fun processFrame(imageProxy: ImageProxy) {
         try {
+            // Only process motion if detection is active
+            if (!isDetectionActive) {
+                imageProxy.close()
+                return
+            }
+
             val motionDetected = motionDetector.detectMotion(imageProxy)
 
             runOnUiThread {
