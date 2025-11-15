@@ -30,6 +30,9 @@ import com.motiondetector.network.LanSocketClient
 import com.motiondetector.network.LanSocketServer
 import com.motiondetector.network.LanMessageCodec
 import com.motiondetector.network.LanMessageType
+import com.motiondetector.network.LanDiscoveryBroadcaster
+import com.motiondetector.network.LanDiscoveryListener
+import com.motiondetector.network.LanDiscoveryPayload
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
@@ -41,6 +44,8 @@ class LobbyActivity : AppCompatActivity() {
     private lateinit var lanInfoProvider: LanInfoProvider
     private var lanSocketServer: LanSocketServer? = null
     private var lanSocketClient: LanSocketClient? = null
+    private val lanDiscoveryBroadcaster = LanDiscoveryBroadcaster()
+    private val lanDiscoveryListener = LanDiscoveryListener()
     private var currentSession: LobbySession? = null
     private var isHost = false
     private val deviceId by lazy { DeviceIdProvider.getDeviceId(this) }
@@ -82,6 +87,7 @@ class LobbyActivity : AppCompatActivity() {
         setupParticipantList()
         setupSyncModeToggle()
         setupTimingButtons()
+        setupLanDiscoveryButton()
         LobbySessionManager.timingController = timingController
 
         binding.openDetectorButton.setOnClickListener {
@@ -107,6 +113,7 @@ class LobbyActivity : AppCompatActivity() {
         lobbyRepository.close()
         lanSocketServer?.stop()
         lanSocketClient?.disconnect()
+        lanDiscoveryBroadcaster.stop()
     }
 
     private suspend fun handleHostFlow() {
@@ -143,6 +150,7 @@ class LobbyActivity : AppCompatActivity() {
         } else {
             stopLanServer()
         }
+        startLanDiscoveryBroadcast(session)
     }
 
     private suspend fun handleJoinFlow() {
@@ -182,6 +190,23 @@ class LobbyActivity : AppCompatActivity() {
         lanSocketServer?.stop()
         lanSocketServer = null
         binding.lanStatusText.text = "LAN disabled (Supabase mode)"
+        lanDiscoveryBroadcaster.stop()
+    }
+
+    private fun startLanDiscoveryBroadcast(session: LobbySession) {
+        val hostIp = session.hostLocalIp ?: lanInfoProvider.getLocalIpAddress()
+        if (hostIp.isNullOrBlank()) {
+            appendLog("Unable to broadcast LAN discovery: missing IP address.")
+            return
+        }
+        lanDiscoveryBroadcaster.start(
+            LanDiscoveryPayload(
+                sessionCode = session.sessionCode,
+                hostIp = hostIp,
+                lanPort = session.lanPort
+            )
+        )
+        appendLog("Broadcasting LAN lobby ${session.sessionCode} on $hostIp:${session.lanPort}")
     }
 
     private fun connectLanClient(hostIp: String, port: Int) {
@@ -404,6 +429,29 @@ class LobbyActivity : AppCompatActivity() {
         binding.triggerStartButton.setOnClickListener { triggerTimingEvent(TimingEventType.START) }
         binding.triggerSplitButton.setOnClickListener { triggerTimingEvent(TimingEventType.SPLIT) }
         binding.triggerFinishButton.setOnClickListener { triggerTimingEvent(TimingEventType.FINISH) }
+    }
+
+    private fun setupLanDiscoveryButton() {
+        binding.lanDiscoverButton.setOnClickListener {
+            if (lobbyRepository.isHost()) {
+                toast("Already hosting this lobby.")
+                return@setOnClickListener
+            }
+            lifecycleScope.launch {
+                binding.lanDiscoverButton.isEnabled = false
+                binding.lanDiscoverButton.text = getString(R.string.lan_discovering)
+                val payload = lanDiscoveryListener.listen()
+                binding.lanDiscoverButton.text = getString(R.string.lan_discover_button)
+                binding.lanDiscoverButton.isEnabled = true
+                if (payload == null) {
+                    toast(getString(R.string.lan_discovery_failed))
+                } else {
+                    appendLog(getString(R.string.lan_discovery_found, payload.hostIp))
+                    binding.joinCodeInput.setText(payload.sessionCode)
+                    handleJoinFlow()
+                }
+            }
+        }
     }
 
     private fun triggerTimingEvent(

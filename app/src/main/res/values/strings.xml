@@ -11,5 +11,9 @@
     <string name="lan_ready_label">LAN ready</string>
     <string name="lan_waiting_label">Awaiting LAN</string>
     <string name="split_label">%1$s</string>
+    <string name="lan_discover_button">Discover Host via LAN</string>
+    <string name="lan_discovering">Listening for LAN hosts\u2026</string>
+    <string name="lan_discovery_failed">No LAN host found</string>
+    <string name="lan_discovery_found">Discovered host %1$s</string>
 </resources>
 

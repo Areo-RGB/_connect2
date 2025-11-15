@@ -198,6 +198,16 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintTop_toBottomOf="@id/joinCodeInputLayout" />
 
+    <Button
+        android:id="@+id/lanDiscoverButton"
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="8dp"
+        android:text="@string/lan_discover_button"
+        app:layout_constraintEnd_toEndOf="parent"
+        app:layout_constraintStart_toStartOf="parent"
+        app:layout_constraintTop_toBottomOf="@id/joinLobbyButton" />
+
     <TextView
         android:id="@+id/statusLogText"
         android:layout_width="0dp"
@@ -210,7 +220,7 @@
         app:layout_constraintBottom_toTopOf="@id/openDetectorButton"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/joinLobbyButton" />
+        app:layout_constraintTop_toBottomOf="@id/lanDiscoverButton" />
 
     <Button
         android:id="@+id/openDetectorButton"
