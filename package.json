@@ -1,0 +1,13 @@
+{
+  "name": "_connect",
+  "version": "1.0.0",
+  "description": "Android Studio project with Capacitor integration",
+  "scripts": {
+    "build": "echo 'Run your web build here, e.g. npm run build:web'",
+    "cap:copy": "npx cap copy android",
+    "cap:sync": "npx cap sync android",
+    "cap:open": "npx cap open android"
+  },
+  "author": "",
+  "license": "MIT"
+}

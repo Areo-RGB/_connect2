@@ -86,3 +86,8 @@ lint/generated/
 lint/outputs/
 lint/tmp/
 *.log
+_addglm.ps1
+.gitignore
+CLAUDE.md
+.mcp.json
+_remove_glm.ps1

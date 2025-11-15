@@ -1,0 +1,18 @@
+{
+	"version": "2.0.0",
+	"tasks": [
+		{
+			"label": "Build and Install APK via adb",
+			"type": "shell",
+			"command": "powershell",
+			"args": [
+				"-Command",
+				"$env:ANDROID_HOME = \"$env:LOCALAPPDATA\\Android\\Sdk\"; cd 'c:\\Users\\Anwender\\_connect'; if (!(Test-Path 'gradlew.bat')) { Write-Host 'Creating gradle wrapper...'; & \"$env:ANDROID_HOME\\tools\\gradle\\gradle-8.0\\bin\\gradle.bat\" wrapper }; Write-Host 'Building app...'; & '.\\gradlew.bat' build; if ($LASTEXITCODE -eq 0) { Write-Host 'Build successful! Installing APK...'; $apk = Get-ChildItem -Path 'app\\build\\outputs\\apk\\debug\\*.apk' | Select-Object -First 1; if ($apk) { & \"$env:ANDROID_HOME\\platform-tools\\adb.exe\" install -r $apk.FullName; Write-Host 'Installation complete!' } else { Write-Host 'APK not found!' } } else { Write-Host 'Build failed!' }"
+			],
+			"problemMatcher": [
+				"$gcc"
+			],
+			"group": "build"
+		}
+	]
+}
