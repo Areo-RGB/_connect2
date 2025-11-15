@@ -46,8 +46,10 @@ class Camera2Manager(
     // UI and configuration
     private var textureView: TextureView? = null
     private var targetFps = 15
+    private var targetResolution: Size? = null
     private var maxHardwareFps = 30
     private var currentResolution = Size(320, 240)
+    private val characteristicsHelper = CameraCharacteristicsHelper(context)
 
     // Callbacks
     interface Camera2ManagerCallback {
@@ -65,6 +67,22 @@ class Camera2Manager(
         this.callback = callback
     }
 
+    fun setTargetFps(fps: Int) {
+        targetFps = fps
+        captureSessionManager?.setTargetFps(fps)
+    }
+
+    fun setTargetResolution(resolution: Size) {
+        targetResolution = resolution
+        // Restart camera with new resolution if already running
+        if (currentCameraId != null) {
+            // Close and reopen camera to apply new resolution
+            closeCamera()
+            configureCameraCapabilities()
+            openCamera()
+        }
+    }
+
     fun initialize() {
         if (isInitialized) return
 
@@ -79,11 +97,6 @@ class Camera2Manager(
         // Set camera resolution if already configured
         val preview = textureView as? CameraPreview
         preview?.setCameraResolution(currentResolution.width, currentResolution.height)
-    }
-
-    fun setTargetFps(fps: Int) {
-        targetFps = fps
-        captureSessionManager?.setTargetFps(fps)
     }
 
     fun switchCamera(lensFacing: Int) {
@@ -276,10 +289,18 @@ class Camera2Manager(
                 ?.getOutputSizes(android.graphics.ImageFormat.YUV_420_888)
 
             if (outputSizes != null && outputSizes.isNotEmpty()) {
-                // Use CameraCharacteristicsHelper to find optimal resolution
-                val characteristicsHelper = CameraCharacteristicsHelper(context)
-                currentResolution = characteristicsHelper.getOptimalResolution(currentCameraId!!, outputSizes)
-                    ?: outputSizes.first()
+                // Use target resolution if set, otherwise find optimal resolution
+                if (targetResolution != null && outputSizes.contains(targetResolution)) {
+                    currentResolution = targetResolution!!
+                    Log.d(TAG, "Using target resolution: ${currentResolution.width}x${currentResolution.height}")
+                } else {
+                    currentResolution = characteristicsHelper.getOptimalResolution(currentCameraId!!, outputSizes)
+                        ?: outputSizes.first()
+
+                    if (targetResolution != null) {
+                        Log.w(TAG, "Target resolution ${targetResolution!!.width}x${targetResolution!!.height} not supported, using: ${currentResolution.width}x${currentResolution.height}")
+                    }
+                }
 
                 // Update preview with actual camera resolution to prevent distortion
                 val preview = textureView as? CameraPreview

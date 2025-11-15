@@ -68,12 +68,15 @@ class LobbyRepository(
         MutableSharedFlow<StatusMessage>(extraBufferCapacity = 16, onBufferOverflow = BufferOverflow.DROP_OLDEST)
     private val _launchRequests =
         MutableSharedFlow<LaunchDetectorPayload>(extraBufferCapacity = 8, onBufferOverflow = BufferOverflow.DROP_OLDEST)
+    private val _detectionControls =
+        MutableSharedFlow<DetectionControlPayload>(extraBufferCapacity = 8, onBufferOverflow = BufferOverflow.DROP_OLDEST)
 
     val clientJoins: SharedFlow<ClientJoinPayload> = _clientJoins.asSharedFlow()
     val hostOffers: SharedFlow<HostOfferPayload> = _hostOffers.asSharedFlow()
     val lanReady: SharedFlow<LanReadyPayload> = _lanReady.asSharedFlow()
     val statusMessages: SharedFlow<StatusMessage> = _statusMessages.asSharedFlow()
     val launchRequests: SharedFlow<LaunchDetectorPayload> = _launchRequests.asSharedFlow()
+    val detectionControls: SharedFlow<DetectionControlPayload> = _detectionControls.asSharedFlow()
 
     suspend fun createLobby(
         hostDeviceId: String,
@@ -256,6 +259,14 @@ class LobbyRepository(
         _launchRequests.emit(payload)
     }
 
+    suspend fun broadcastDetectionControl(active: Boolean) {
+        realtimeChannel?.broadcast("detection_control", DetectionControlPayload(active))
+    }
+
+    suspend fun emitDetectionControl(active: Boolean) {
+        _detectionControls.emit(DetectionControlPayload(active))
+    }
+
     fun isHost(): Boolean = isHostSession
 
     fun selfId(): String? = selfDeviceId
@@ -340,6 +351,12 @@ class LobbyRepository(
         channelCollectors += scope.launch {
             channel.broadcastFlow<LaunchDetectorPayload>("launch_detector").collect {
                 _launchRequests.emit(it)
+            }
+        }
+
+        channelCollectors += scope.launch {
+            channel.broadcastFlow<DetectionControlPayload>("detection_control").collect {
+                _detectionControls.emit(it)
             }
         }
 

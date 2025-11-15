@@ -108,3 +108,8 @@ data class TimingEventRequestPayload(
     val localTimestamp: Long
 )
 
+@Serializable
+data class DetectionControlPayload(
+    val active: Boolean
+)
+

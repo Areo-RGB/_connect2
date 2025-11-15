@@ -24,6 +24,7 @@ import com.motiondetector.lobby.TimingEventPayload
 import com.motiondetector.lobby.TimingEventType
 import com.motiondetector.lobby.TimingTransport
 import com.motiondetector.lobby.TimingEventRequestPayload
+import com.motiondetector.lobby.DetectionControlPayload
 import com.motiondetector.network.LanInfoProvider
 import com.motiondetector.network.LanSocketClient
 import com.motiondetector.network.LanSocketServer
@@ -55,6 +56,10 @@ class LobbyActivity : AppCompatActivity() {
 
         override fun requestTimingEvent(eventType: TimingEventType) {
             lifecycleScope.launch { handleTimingRequest(eventType) }
+        }
+
+        override fun requestDetectionState(active: Boolean) {
+            lifecycleScope.launch { handleDetectionRequest(active) }
         }
     }
 
@@ -265,6 +270,12 @@ class LobbyActivity : AppCompatActivity() {
         }
 
         lifecycleScope.launch {
+            lobbyRepository.detectionControls.collect { payload ->
+                LobbySessionManager.emitDetectionState(payload.active)
+            }
+        }
+
+        lifecycleScope.launch {
             lobbyRepository.launchRequests.collect { payload ->
                 if (payload.deviceId == deviceId) return@collect
                 appendLog("Host requested opening Motion Detector. Launching now.")
@@ -376,6 +387,11 @@ class LobbyActivity : AppCompatActivity() {
                     }
                 }
             }
+            LanMessageType.DETECTION_CONTROL -> {
+                envelope.detection?.let { detection ->
+                    lifecycleScope.launch { lobbyRepository.emitDetectionControl(detection.active) }
+                }
+            }
         }
     }
 
@@ -460,6 +476,22 @@ class LobbyActivity : AppCompatActivity() {
             lobbyRepository.emitLaunchRequest(payload)
             sendLanLaunchPayload(payload)
         }
+    }
+
+    private suspend fun handleDetectionRequest(active: Boolean) {
+        if (!lobbyRepository.isHost()) return
+        if (currentSyncMode == SyncMode.SUPABASE) {
+            lobbyRepository.broadcastDetectionControl(active)
+        } else {
+            lobbyRepository.emitDetectionControl(active)
+            sendLanDetectionControl(active)
+        }
+        LobbySessionManager.emitDetectionState(active)
+    }
+
+    private suspend fun sendLanDetectionControl(active: Boolean) {
+        val serialized = LanMessageCodec.encodeDetectionControl(DetectionControlPayload(active))
+        lanSocketServer?.broadcast(serialized)
     }
 
     private fun appendLog(message: String) {

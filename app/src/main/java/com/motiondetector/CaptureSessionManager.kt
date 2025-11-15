@@ -102,10 +102,15 @@ class CaptureSessionManager(
     }
 
     fun updatePreviewRequest() {
+        val session = captureSession
+        val preview = previewSurface
+        if (session == null || preview == null) {
+            Log.w(TAG, "Cannot update preview request. Session or preview surface null.")
+            return
+        }
         try {
             previewRequestBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
-                // Add preview surface
-                addTarget(previewSurface!!)
+                addTarget(preview)
 
                 // Add analysis surface for frame processing
                 if (analysisSurface != null) {
@@ -130,13 +135,14 @@ class CaptureSessionManager(
             }
 
             Log.d(TAG, "Starting repeating request with ${if (analysisSurface != null) "preview + analysis" else "preview only"} targets")
-            // Start repeating request
-            captureSession?.setRepeatingRequest(
+            session.setRepeatingRequest(
                 previewRequestBuilder!!.build(),
                 captureCallback,
                 cameraHandler
             )
 
+        } catch (e: IllegalStateException) {
+            Log.w(TAG, "Capture session already closed when updating preview.", e)
         } catch (e: CameraAccessException) {
             Log.e(TAG, "Failed to update preview request", e)
             callback?.onError("Failed to update preview request: ${e.message}")
@@ -164,18 +170,20 @@ class CaptureSessionManager(
     }
 
     private fun updateCaptureRequestFps() {
+        val session = captureSession ?: return
+        val request = previewRequestBuilder ?: return
         try {
-            previewRequestBuilder?.apply {
-                val fpsRange = Range(targetFps, targetFps)
-                set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fpsRange)
-            }
+            val fpsRange = Range(targetFps, targetFps)
+            request.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fpsRange)
 
-            captureSession?.setRepeatingRequest(
-                previewRequestBuilder!!.build(),
+            session.setRepeatingRequest(
+                request.build(),
                 captureCallback,
                 cameraHandler
             )
 
+        } catch (e: IllegalStateException) {
+            Log.w(TAG, "Capture session closed while updating FPS", e)
         } catch (e: CameraAccessException) {
             Log.e(TAG, "Failed to update FPS in capture request", e)
         }

@@ -67,6 +67,11 @@ class MainActivity : AppCompatActivity() {
             handleRemoteTimingEvent(event)
         }
     }
+    private val detectionStateListener = object : LobbySessionManager.DetectionStateListener {
+        override fun onDetectionStateChanged(active: Boolean) {
+            setDetectionActive(active, triggeredByRemote = true)
+        }
+    }
 
     private var isDetectionActive = false
     private var timerStarted = false
@@ -151,12 +156,16 @@ class MainActivity : AppCompatActivity() {
     override fun onResume() {
         super.onResume()
         LobbySessionManager.timingEventListener = timingEventListener
+        LobbySessionManager.detectionStateListener = detectionStateListener
     }
 
     override fun onPause() {
         super.onPause()
         if (LobbySessionManager.timingEventListener === timingEventListener) {
             LobbySessionManager.timingEventListener = null
+        }
+        if (LobbySessionManager.detectionStateListener === detectionStateListener) {
+            LobbySessionManager.detectionStateListener = null
         }
     }
 
@@ -417,6 +426,9 @@ class MainActivity : AppCompatActivity() {
                 android.util.Log.d("MainActivity", "Spinner item selected: position=$position, camera=${availableCameras[position]}")
                 selectedCameraLensFacing = availableCameras[position]
 
+                // Update resolution selector for new camera
+                setupResolutionSelector()
+
                 // Restart camera with new selection
                 startCamera()
             }
@@ -439,14 +451,13 @@ class MainActivity : AppCompatActivity() {
             return
         }
 
-        // Filter resolutions that support at least 30fps for good performance
-        val targetFpsForResolution = 60
+        // Filter resolutions with max limit of 1920x1080 (and vertical equivalent)
+        val maxResolution = 1920 * 1080 // 2,073,600 pixels
         val filteredResolutions = availableResolutions.filter { resolution ->
-            val cameraId = characteristicsHelper.findBestCamera(selectedCameraLensFacing)
-            cameraId?.let { id ->
-                val maxFps = characteristicsHelper.getMaxFpsForResolution(id, resolution)
-                maxFps >= targetFpsForResolution || resolution.width * resolution.height <= 1920 * 1080
-            } ?: false
+            val resolutionPixels = resolution.width * resolution.height
+            // Only include resolutions that don't exceed 1920x1080 (2,073,600 pixels)
+            // This includes both horizontal (1920x1080) and vertical (1080x1920) orientations
+            resolutionPixels <= maxResolution
         }.sortedByDescending { it.width * it.height }
 
         val resolutionOptions = filteredResolutions.map { "${it.width}x${it.height}" }
@@ -461,7 +472,12 @@ class MainActivity : AppCompatActivity() {
         selectedResolutionIndex = if (filteredResolutions.isNotEmpty()) 0 else 0
         resolutionSelectorSpinner.setSelection(selectedResolutionIndex)
 
-        android.util.Log.d("MainActivity", "Setting default resolution to: ${filteredResolutions.getOrNull(selectedResolutionIndex)}")
+        // Set default resolution in camera manager
+        if (filteredResolutions.isNotEmpty()) {
+            val defaultResolution = filteredResolutions[0]
+            camera2Manager.setTargetResolution(defaultResolution)
+            android.util.Log.d("MainActivity", "Setting default resolution to: ${defaultResolution.width}x${defaultResolution.height}")
+        }
 
         // Set up selection listener
         resolutionSelectorSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
@@ -469,13 +485,18 @@ class MainActivity : AppCompatActivity() {
                 android.util.Log.d("MainActivity", "Resolution selected: position=$position, resolution=${filteredResolutions[position]}")
                 selectedResolutionIndex = position
 
-                // Set target FPS to 60 and restart camera with new resolution
+                val selectedResolution = filteredResolutions[position]
+
+                // Set target resolution in camera manager
+                camera2Manager.setTargetResolution(selectedResolution)
+
+                // Set target FPS to 60 for smooth motion detection
                 targetFps = 60
                 fpsSlider.progress = 60
                 fpsValueText.text = "Target FPS: 60"
+                camera2Manager.setTargetFps(60)
 
-                // Restart camera with new resolution
-                startCamera()
+                // Camera restart is handled automatically by setTargetResolution
             }
 
             override fun onNothingSelected(parent: AdapterView<*>?) {
@@ -526,37 +547,51 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun toggleDetection() {
-        isDetectionActive = !isDetectionActive
+        setDetectionActive(!isDetectionActive, triggeredByRemote = false)
+    }
 
-        if (isDetectionActive) {
-            // Start detection
-            startStopButton.text = "Stop Detection"
-            motionDetector.reset()
-            timerManager.reset()
-            timerStarted = false
-            firstMotionDetected = false
-             lastDetectionTimestamp = 0L
-            startEventSent = false
-            splitEventSent = false
-            finishEventSent = false
-            motionStatus.text = "Waiting for first motion..."
-            motionStatus.setTextColor(
-                ContextCompat.getColor(this, android.R.color.white)
-            )
-        } else {
-            // Stop detection
-            startStopButton.text = "Start Detection"
-            timerManager.reset()
-            timerStarted = false
-            firstMotionDetected = false
-            lastDetectionTimestamp = 0L
-            startEventSent = false
-            splitEventSent = false
-            finishEventSent = false
-            motionStatus.text = "Detection stopped"
-            motionStatus.setTextColor(
-                ContextCompat.getColor(this, android.R.color.darker_gray)
-            )
+    private fun setDetectionActive(active: Boolean, triggeredByRemote: Boolean) {
+        if (isDetectionActive == active && triggeredByRemote) return
+        if (isDetectionActive == active && !triggeredByRemote) return
+
+        isDetectionActive = active
+
+        runOnUiThread {
+            if (isDetectionActive) {
+                startStopButton.text = "Stop Detection"
+                motionDetector.reset()
+                timerManager.reset()
+                timerStarted = false
+                firstMotionDetected = false
+                lastDetectionTimestamp = 0L
+                startEventSent = false
+                splitEventSent = false
+                finishEventSent = false
+                motionStatus.text = "Waiting for first motion..."
+                motionStatus.setTextColor(
+                    ContextCompat.getColor(this, android.R.color.white)
+                )
+            } else {
+                startStopButton.text = "Start Detection"
+                timerManager.reset()
+                timerStarted = false
+                firstMotionDetected = false
+                lastDetectionTimestamp = 0L
+                startEventSent = false
+                splitEventSent = false
+                finishEventSent = false
+                motionStatus.text = "Detection stopped"
+                motionStatus.setTextColor(
+                    ContextCompat.getColor(this, android.R.color.darker_gray)
+                )
+            }
+        }
+
+        if (!triggeredByRemote) {
+            val controller = LobbySessionManager.timingController
+            if (controller?.isHost() == true) {
+                LobbySessionManager.requestDetectionState(active)
+            }
         }
     }
 
