@@ -25,6 +25,7 @@ import android.widget.LinearLayout
 import android.util.Size
 import com.motiondetector.lobby.DeviceRole
 import com.motiondetector.lobby.LobbySessionManager
+import com.motiondetector.lobby.TimingEventPayload
 import com.motiondetector.lobby.TimingEventType
 
 class MainActivity : AppCompatActivity() {
@@ -61,6 +62,11 @@ class MainActivity : AppCompatActivity() {
     private lateinit var motionDetector: MotionDetector
     private lateinit var timerManager: TimerManager
     private lateinit var mainHandler: Handler
+    private val timingEventListener = object : LobbySessionManager.TimingEventListener {
+        override fun onTimingEvent(event: TimingEventPayload) {
+            handleRemoteTimingEvent(event)
+        }
+    }
 
     private var isDetectionActive = false
     private var timerStarted = false
@@ -130,6 +136,7 @@ class MainActivity : AppCompatActivity() {
         // Check camera permissions
         if (allPermissionsGranted()) {
             setupCameraSelector()
+            setupResolutionSelector()
             // Set initial tripwire view state
             previewView.post { updateTripwireView() }
         } else {
@@ -138,6 +145,18 @@ class MainActivity : AppCompatActivity() {
                 REQUIRED_PERMISSIONS,
                 REQUEST_CODE_PERMISSIONS
             )
+        }
+    }
+
+    override fun onResume() {
+        super.onResume()
+        LobbySessionManager.timingEventListener = timingEventListener
+    }
+
+    override fun onPause() {
+        super.onPause()
+        if (LobbySessionManager.timingEventListener === timingEventListener) {
+            LobbySessionManager.timingEventListener = null
         }
     }
 
@@ -408,6 +427,71 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupResolutionSelector() {
+        android.util.Log.d("MainActivity", "Setting up resolution selector")
+
+        // Get available resolutions for the currently selected camera
+        availableResolutions = getAvailableResolutions()
+
+        if (availableResolutions.isEmpty()) {
+            android.util.Log.e("MainActivity", "No resolutions available!")
+            Toast.makeText(this, "No resolutions available", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        // Filter resolutions that support at least 30fps for good performance
+        val targetFpsForResolution = 60
+        val filteredResolutions = availableResolutions.filter { resolution ->
+            val cameraId = characteristicsHelper.findBestCamera(selectedCameraLensFacing)
+            cameraId?.let { id ->
+                val maxFps = characteristicsHelper.getMaxFpsForResolution(id, resolution)
+                maxFps >= targetFpsForResolution || resolution.width * resolution.height <= 1920 * 1080
+            } ?: false
+        }.sortedByDescending { it.width * it.height }
+
+        val resolutionOptions = filteredResolutions.map { "${it.width}x${it.height}" }
+        android.util.Log.d("MainActivity", "Resolution options: $resolutionOptions")
+
+        // Set up spinner adapter
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, resolutionOptions)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        resolutionSelectorSpinner.adapter = adapter
+
+        // Set default selection to highest resolution that supports 60fps, or highest available
+        selectedResolutionIndex = if (filteredResolutions.isNotEmpty()) 0 else 0
+        resolutionSelectorSpinner.setSelection(selectedResolutionIndex)
+
+        android.util.Log.d("MainActivity", "Setting default resolution to: ${filteredResolutions.getOrNull(selectedResolutionIndex)}")
+
+        // Set up selection listener
+        resolutionSelectorSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                android.util.Log.d("MainActivity", "Resolution selected: position=$position, resolution=${filteredResolutions[position]}")
+                selectedResolutionIndex = position
+
+                // Set target FPS to 60 and restart camera with new resolution
+                targetFps = 60
+                fpsSlider.progress = 60
+                fpsValueText.text = "Target FPS: 60"
+
+                // Restart camera with new resolution
+                startCamera()
+            }
+
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                android.util.Log.d("MainActivity", "Nothing selected in resolution spinner")
+            }
+        }
+    }
+
+    private fun getAvailableResolutions(): List<Size> {
+        val cameraId = characteristicsHelper.findBestCamera(selectedCameraLensFacing)
+        return cameraId?.let { id ->
+            characteristicsHelper.getSupportedResolutions(id, android.graphics.ImageFormat.YUV_420_888)
+                .sortedByDescending { it.width * it.height }
+        } ?: emptyList()
+    }
+
     private fun detectHardwareFps() {
         // FPS capabilities are now detected automatically via Camera2Manager callbacks
         // This method is kept for compatibility but functionality moved to Camera2Manager
@@ -630,6 +714,45 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun handleRemoteTimingEvent(event: TimingEventPayload) {
+        when (event.eventType) {
+            TimingEventType.START -> {
+                if (!timerStarted) {
+                    timerManager.reset()
+                    timerManager.start()
+                    timerStarted = true
+                }
+                startEventSent = true
+                splitEventSent = false
+                finishEventSent = false
+            }
+            TimingEventType.SPLIT -> {
+                splitEventSent = true
+            }
+            TimingEventType.FINISH -> {
+                if (timerStarted) {
+                    timerManager.stop()
+                    timerStarted = false
+                }
+                finishEventSent = true
+            }
+        }
+        showGlobalTimingStatus(event)
+        LobbySessionManager.currentRole()?.let { updateDistributedStatus(it) }
+    }
+
+    private fun showGlobalTimingStatus(event: TimingEventPayload) {
+        val (text, color) = when (event.eventType) {
+            TimingEventType.START -> "Start signal (${event.deviceId.take(6)})" to android.R.color.holo_green_light
+            TimingEventType.SPLIT -> "Split signal (${event.deviceId.take(6)})" to android.R.color.holo_orange_light
+            TimingEventType.FINISH -> "Finish signal (${event.deviceId.take(6)})" to android.R.color.holo_red_light
+        }
+        runOnUiThread {
+            motionStatus.text = text
+            motionStatus.setTextColor(ContextCompat.getColor(this, color))
+        }
+    }
+
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
         ContextCompat.checkSelfPermission(baseContext, it) == PackageManager.PERMISSION_GRANTED
     }
@@ -644,6 +767,7 @@ class MainActivity : AppCompatActivity() {
             if (allPermissionsGranted()) {
                 // Set up camera selector after permissions are granted
                 setupCameraSelector()
+                setupResolutionSelector()
                 // Set initial tripwire view state
                 previewView.post { updateTripwireView() }
             } else {

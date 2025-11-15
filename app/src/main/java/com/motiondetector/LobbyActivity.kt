@@ -251,6 +251,7 @@ class LobbyActivity : AppCompatActivity() {
         lifecycleScope.launch {
             lobbyRepository.timingEvents.collect { payload ->
                 appendLog("Timing ${payload.eventType.name.lowercase()} from ${payload.deviceId} via ${payload.transport}")
+                LobbySessionManager.emitTimingEvent(payload)
             }
         }
 
