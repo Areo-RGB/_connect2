@@ -1,0 +1,84 @@
+MOTION DETECTION ANALYSIS
+
+1. DETECTION ZONE (Tripwire)
+
+File: MotionDetector.kt (lines 16-18)
+Definition:
+- tripwirePosition: Float = 0.5f (center, range 0.0-1.0)
+- tripwireWidth: Float = 0.1f (10% of frame, range 0.0-1.0)
+
+Calculation (lines 79-84):
+- startX = frameWidth * (tripwirePosition - tripwireWidth/2)
+- endX = frameWidth * (tripwirePosition + tripwireWidth/2)
+- Full frame height analyzed
+
+2. RESOLUTION HANDLING
+
+Primary File: Camera2Manager.kt (line 50)
+- currentResolution = Size(320, 240)
+
+Selection: CameraCharacteristicsHelper.kt (lines 197-200)
+- Chooses LOWEST resolution for performance
+- Minimizes CPU usage and frame processing time
+
+Display: MainActivity.kt (lines 181-187)
+- Shown as overlay: resolutionOverlayText
+- Format: WIDTHxHEIGHT (e.g., 320x240)
+
+3. MOTION DETECTION PIPELINE
+
+Step 1: Capture - CaptureSessionManager.kt
+- ImageReader captures YUV_420_888 format
+- Resolution from Camera2Manager
+
+Step 2: Convert - CaptureSessionManager.processYuvImage()
+- Extract Y, U, V planes
+- Convert to NV21 format
+
+Step 3: Detect - MotionDetector.detectMotionFromByteArray()
+- Convert to grayscale
+- Compare with previous frame
+
+Step 4: Analyze - MotionDetector.compareFrames()
+- Focus on tripwire region (startX to endX)
+- Sample every 2nd pixel (step=2)
+- Count pixels where diff > sensitivity
+- Return: changePercentage > motionThreshold
+
+Step 5: Update - MainActivity.processCameraFrame()
+- Update UI and timer
+
+4. TRIPWIRE VISUALIZATION
+
+File: activity_main.xml (lines 17-25)
+- Simple View with ID: tripwireView
+- Background: #40FF0000 (semi-transparent red)
+- No canvas drawing
+
+Dynamic Positioning: MainActivity.updateTripwireView() (lines 299-314)
+- Calculates view width based on tripwireWidth
+- Positions via marginStart based on tripwirePosition
+- Updates when sliders change
+
+5. TRIPWIRE CONTROLS
+
+Position Slider: activity_main.xml (lines 129-144)
+- Range: 0-100 percent
+- Default: 50 (center)
+
+Width Slider: activity_main.xml (lines 146-162)
+- Range: 1-50 percent
+- Default: 10
+
+Listeners: MainActivity.kt (lines 230-256)
+- On slider change: updateTripwire() and updateTripwireView()
+
+6. KEY FILES
+
+C:\Users\Anwender\_connectpp\src\main\java\com\motiondetector
+- MotionDetector.kt - detection zone definition and motion algorithm
+- MainActivity.kt - UI control and tripwire visualization
+- Camera2Manager.kt - resolution management
+- CaptureSessionManager.kt - frame capture and YUV conversion
+- CameraCharacteristicsHelper.kt - optimal resolution selection
+- activity_main.xml - layout with tripwire and overlays

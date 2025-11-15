@@ -96,3 +96,6 @@ build-and-install.bat
 build-and-run.sh
 build-and-run.bat
 build-and-install.sh
+.vscode/project-structure.md
+.vscode/project-structure.md
+.vscode/settings.json

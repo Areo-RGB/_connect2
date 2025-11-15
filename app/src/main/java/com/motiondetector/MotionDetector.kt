@@ -84,9 +84,9 @@ class MotionDetector(
         if (startX >= endX) return false
 
         // Iterate only over the pixels within the tripwire zone
-        // Sample every 2nd row and 2nd column for performance
-        for (y in 0 until frameHeight step 2) {
-            for (x in startX until endX step 2) {
+        // Process every pixel for maximum detection accuracy with native resolution
+        for (y in 0 until frameHeight step 1) {
+            for (x in startX until endX step 1) {
                 val i = y * frameWidth + x
                 if (i >= previous.size || i >= current.size) continue
 

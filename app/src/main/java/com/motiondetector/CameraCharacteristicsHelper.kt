@@ -195,9 +195,9 @@ class CameraCharacteristicsHelper(private val context: Context) {
     }
 
     private fun getOptimalResolutionFromList(resolutions: Array<Size>): Size? {
-        // Select the lowest resolution for optimal performance in motion detection
-        // This minimizes CPU usage and processing time
-        return resolutions.minByOrNull { it.width * it.height }
+        // Select the highest resolution for better motion detection quality
+        // Native resolution provides more detail in the detection zone
+        return resolutions.maxByOrNull { it.width * it.height }
     }
 
     /**
