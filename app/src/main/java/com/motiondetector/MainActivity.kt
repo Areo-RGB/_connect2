@@ -33,6 +33,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var sensitivityValueText: TextView
     private lateinit var fpsValueText: TextView
     private lateinit var fpsOverlayText: TextView
+    private lateinit var resolutionOverlayText: TextView
     private lateinit var thresholdValueText: TextView
     private lateinit var startStopButton: Button
     private lateinit var sensitivitySlider: SeekBar
@@ -60,6 +61,7 @@ class MainActivity : AppCompatActivity() {
     private var firstMotionDetected = false
     private var selectedCameraLensFacing = CameraSelector.LENS_FACING_BACK
     private var maxHardwareFps = 30
+    private var currentResolution = ""
 
     // FPS limiting
     private var targetFps = 15
@@ -127,6 +129,7 @@ class MainActivity : AppCompatActivity() {
         sensitivityValueText = findViewById(R.id.sensitivityValueText)
         fpsValueText = findViewById(R.id.fpsValueText)
         fpsOverlayText = findViewById(R.id.fpsOverlayText)
+        resolutionOverlayText = findViewById(R.id.resolutionOverlayText)
         thresholdValueText = findViewById(R.id.thresholdValueText)
         startStopButton = findViewById(R.id.startStopButton)
         sensitivitySlider = findViewById(R.id.sensitivitySlider)
@@ -449,6 +452,15 @@ class MainActivity : AppCompatActivity() {
 
     private fun processFrame(imageProxy: ImageProxy) {
         try {
+            // Check for resolution change and update UI
+            val newResolution = "${imageProxy.width}x${imageProxy.height}"
+            if (newResolution != currentResolution) {
+                currentResolution = newResolution
+                mainHandler.post {
+                    resolutionOverlayText.text = currentResolution
+                }
+            }
+
             val currentTime = System.currentTimeMillis()
 
             // FPS limiting - only process frames at the target rate
