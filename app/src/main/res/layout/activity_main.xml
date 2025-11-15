@@ -5,11 +5,10 @@
     android:layout_height="match_parent">
 
     <!-- Camera Preview - Upper 1/3 of screen -->
-    <androidx.camera.view.PreviewView
+    <com.motiondetector.CameraPreview
         android:id="@+id/previewView"
         android:layout_width="0dp"
         android:layout_height="0dp"
-        android:scaleType="fitCenter"
         app:layout_constraintHeight_percent="0.33"
         app:layout_constraintEnd_toEndOf="parent"
         app:layout_constraintStart_toStartOf="parent"

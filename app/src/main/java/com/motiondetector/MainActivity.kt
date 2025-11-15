@@ -2,9 +2,11 @@ package com.motiondetector
 
 import android.Manifest
 import android.content.pm.PackageManager
+import android.graphics.SurfaceTexture
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.view.Surface
 import android.view.View
 import android.widget.AdapterView
 import android.widget.ArrayAdapter
@@ -14,20 +16,17 @@ import android.widget.Spinner
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AppCompatActivity
-import androidx.camera.core.*
-import androidx.camera.lifecycle.ProcessCameraProvider
-import androidx.camera.view.PreviewView
 import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
+import android.hardware.camera2.CameraCharacteristics
 import android.widget.LinearLayout
-import java.util.concurrent.ExecutorService
-import java.util.concurrent.Executors
+import android.util.Size
 
 class MainActivity : AppCompatActivity() {
 
     // UI Views
-    private lateinit var previewView: PreviewView
+    private lateinit var previewView: CameraPreview
     private lateinit var motionStatus: TextView
     private lateinit var timerText: TextView
     private lateinit var sensitivityValueText: TextView
@@ -49,17 +48,16 @@ class MainActivity : AppCompatActivity() {
     private lateinit var tripwireWidthValueText: TextView
 
     // Camera and processing
-    private lateinit var cameraExecutor: ExecutorService
+    private lateinit var camera2Manager: Camera2Manager
+    private lateinit var characteristicsHelper: CameraCharacteristicsHelper
     private lateinit var motionDetector: MotionDetector
     private lateinit var timerManager: TimerManager
     private lateinit var mainHandler: Handler
 
-    private var camera: Camera? = null
-    private var imageAnalysis: ImageAnalysis? = null
     private var isDetectionActive = false
     private var timerStarted = false
     private var firstMotionDetected = false
-    private var selectedCameraLensFacing = CameraSelector.LENS_FACING_BACK
+    private var selectedCameraLensFacing = CameraCharacteristics.LENS_FACING_BACK
     private var maxHardwareFps = 30
     private var currentResolution = ""
 
@@ -86,9 +84,13 @@ class MainActivity : AppCompatActivity() {
         // Initialize views
         initializeViews()
 
-        // Initialize camera executor and main handler
-        cameraExecutor = Executors.newSingleThreadExecutor()
+        // Initialize Camera2 components and main handler
+        characteristicsHelper = CameraCharacteristicsHelper(this)
+        camera2Manager = Camera2Manager(this, this)
         mainHandler = Handler(Looper.getMainLooper())
+
+        // Set up Camera2 callbacks
+        setupCamera2Callbacks()
 
         // Setup UI listeners
         setupListeners()
@@ -107,6 +109,9 @@ class MainActivity : AppCompatActivity() {
             }
         }
 
+        // Initialize Camera2Manager
+        camera2Manager.initialize()
+
         // Check camera permissions
         if (allPermissionsGranted()) {
             setupCameraSelector()
@@ -121,9 +126,79 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
+    private fun setupCamera2Callbacks() {
+        camera2Manager.setCallback(object : Camera2Manager.Camera2ManagerCallback {
+            override fun onCameraOpened() {
+                android.util.Log.d("MainActivity", "Camera opened callback received")
+                mainHandler.post {
+                    android.util.Log.d("MainActivity", "Setting texture view and starting preview")
+                    camera2Manager.setTextureView(previewView)
+
+                    // The preview's callback needs to be set up to handle surface creation.
+                    previewView.setCallback(object : CameraPreview.PreviewCallback {
+                        override fun onSurfaceTextureAvailable(surfaceTexture: SurfaceTexture, width: Int, height: Int) {
+                            android.util.Log.d("MainActivity", "SurfaceTexture is available. Starting preview.")
+                            camera2Manager.startPreview()
+                        }
+
+                        override fun onSurfaceTextureSizeChanged(surfaceTexture: SurfaceTexture, width: Int, height: Int) {
+                            android.util.Log.d("MainActivity", "SurfaceTexture size changed.")
+                        }
+
+                        override fun onSurfaceTextureDestroyed(surfaceTexture: SurfaceTexture): Boolean {
+                            android.util.Log.d("MainActivity", "SurfaceTexture destroyed.")
+                            return true
+                        }
+
+                        override fun onSurfaceTextureUpdated(surfaceTexture: SurfaceTexture) {}
+                    })
+                    
+                    // If the surface is already available (e.g. when switching cameras),
+                    // onSurfaceTextureAvailable will not be called again. We must start the preview manually.
+                    if (previewView.isSurfaceAvailable()) {
+                        android.util.Log.d("MainActivity", "Surface was already available. Starting preview manually.")
+                        camera2Manager.startPreview()
+                    }
+                }
+            }
+
+            override fun onCameraClosed() {
+                android.util.Log.d("MainActivity", "Camera closed callback received")
+                // Handle camera closure
+            }
+
+            override fun onCameraError(error: String) {
+                android.util.Log.e("MainActivity", "Camera error: $error")
+                mainHandler.post {
+                    Toast.makeText(this@MainActivity, "Camera error: $error", Toast.LENGTH_SHORT).show()
+                }
+            }
+
+            override fun onFrameAvailable(data: ByteArray, width: Int, height: Int, timestamp: Long) {
+                processCameraFrame(data, width, height, timestamp)
+            }
+
+            override fun onResolutionChanged(resolution: String) {
+                android.util.Log.d("MainActivity", "Resolution changed: $resolution")
+                mainHandler.post {
+                    currentResolution = resolution
+                    resolutionOverlayText.text = currentResolution
+                }
+            }
+
+            override fun onFpsCapabilitiesChanged(maxFps: Int) {
+                android.util.Log.d("MainActivity", "FPS capabilities changed: maxFps=$maxFps")
+                mainHandler.post {
+                    maxHardwareFps = maxFps
+                    updateFpsSliderMax()
+                }
+            }
+        })
+    }
+
     private fun initializeViews() {
         previewView = findViewById(R.id.previewView)
-        previewView.scaleType = PreviewView.ScaleType.FIT_CENTER
+        previewView.setScaleType(CameraPreview.ScaleType.FIT_CENTER)
         motionStatus = findViewById(R.id.motionStatus)
         timerText = findViewById(R.id.timerText)
         sensitivityValueText = findViewById(R.id.sensitivityValueText)
@@ -200,7 +275,7 @@ class MainActivity : AppCompatActivity() {
                 frameInterval = 1000L / progress
                 fpsValueText.text = "Target FPS: $progress"
                 if (fromUser) {
-                    updateImageAnalysisFps()
+                    camera2Manager.setTargetFps(progress)
                 }
             }
             override fun onStartTrackingTouch(seekBar: SeekBar?) {}
@@ -239,110 +314,69 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setupCameraSelector() {
+        android.util.Log.d("MainActivity", "Setting up camera selector")
         val cameraOptions = mutableListOf<String>()
+        val availableCameras = mutableListOf<Int>()
 
-        // Check available cameras
-        val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
-        cameraProviderFuture.addListener({
-            val cameraProvider = cameraProviderFuture.get()
+        // Check available cameras using CameraCharacteristicsHelper
+        val cameras = characteristicsHelper.getAllCameras()
+        android.util.Log.d("MainActivity", "Found ${cameras.size} cameras")
 
-            // Check for back camera
-            if (cameraProvider.hasCamera(CameraSelector.DEFAULT_BACK_CAMERA)) {
-                cameraOptions.add("Back Camera")
-            }
-
-            // Check for front camera
-            if (cameraProvider.hasCamera(CameraSelector.DEFAULT_FRONT_CAMERA)) {
-                cameraOptions.add("Front Camera")
-            }
-
-            // Set up spinner adapter
-            val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, cameraOptions)
-            adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
-            cameraSelectorSpinner.adapter = adapter
-
-            // Set default selection
-            val defaultIndex = if (selectedCameraLensFacing == CameraSelector.LENS_FACING_FRONT &&
-                                  cameraOptions.contains("Front Camera")) 1 else 0
-            cameraSelectorSpinner.setSelection(defaultIndex)
-
-            // Set up selection listener
-            cameraSelectorSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
-                    val selectedOption = cameraOptions[position]
-                    selectedCameraLensFacing = if (selectedOption == "Front Camera") {
-                        CameraSelector.LENS_FACING_FRONT
-                    } else {
-                        CameraSelector.LENS_FACING_BACK
-                    }
-
-                    // Restart camera with new selection
-                    startCamera()
-                    // Detect FPS capabilities after camera is started
-                    detectHardwareFps()
+        for (cameraInfo in cameras) {
+            android.util.Log.d("MainActivity", "Camera: ${cameraInfo.cameraId}, lensFacing: ${cameraInfo.lensFacing}")
+            when (cameraInfo.lensFacing) {
+                CameraCharacteristics.LENS_FACING_BACK -> {
+                    cameraOptions.add("Back Camera")
+                    availableCameras.add(CameraCharacteristics.LENS_FACING_BACK)
+                    android.util.Log.d("MainActivity", "Added Back Camera option")
                 }
+                CameraCharacteristics.LENS_FACING_FRONT -> {
+                    cameraOptions.add("Front Camera")
+                    availableCameras.add(CameraCharacteristics.LENS_FACING_FRONT)
+                    android.util.Log.d("MainActivity", "Added Front Camera option")
+                }
+            }
+        }
 
-                override fun onNothingSelected(parent: AdapterView<*>?) {}
+        if (cameraOptions.isEmpty()) {
+            android.util.Log.e("MainActivity", "No cameras available!")
+            Toast.makeText(this, "No cameras available", Toast.LENGTH_SHORT).show()
+            return
+        }
+
+        android.util.Log.d("MainActivity", "Camera options: $cameraOptions")
+        android.util.Log.d("MainActivity", "Available cameras: $availableCameras")
+
+        // Set up spinner adapter
+        val adapter = ArrayAdapter(this, android.R.layout.simple_spinner_item, cameraOptions)
+        adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
+        cameraSelectorSpinner.adapter = adapter
+
+        // Set default selection
+        val defaultIndex = if (selectedCameraLensFacing == CameraCharacteristics.LENS_FACING_FRONT &&
+                              cameraOptions.contains("Front Camera")) 1 else 0
+        android.util.Log.d("MainActivity", "Setting default selection to index: $defaultIndex")
+        cameraSelectorSpinner.setSelection(defaultIndex)
+
+        // Set up selection listener
+        cameraSelectorSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: android.view.View?, position: Int, id: Long) {
+                android.util.Log.d("MainActivity", "Spinner item selected: position=$position, camera=${availableCameras[position]}")
+                selectedCameraLensFacing = availableCameras[position]
+
+                // Restart camera with new selection
+                startCamera()
             }
 
-            // Start camera initially and then detect FPS capabilities
-            startCamera()
-            detectHardwareFps()
-
-        }, ContextCompat.getMainExecutor(this))
+            override fun onNothingSelected(parent: AdapterView<*>?) {
+                android.util.Log.d("MainActivity", "Nothing selected in camera spinner")
+            }
+        }
     }
 
     private fun detectHardwareFps() {
-        val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
-        cameraProviderFuture.addListener({
-            val cameraProvider = cameraProviderFuture.get()
-
-            try {
-                val cameraSelector = if (selectedCameraLensFacing == CameraSelector.LENS_FACING_FRONT) {
-                    CameraSelector.DEFAULT_FRONT_CAMERA
-                } else {
-                    CameraSelector.DEFAULT_BACK_CAMERA
-                }
-
-                // Get camera info to determine FPS capabilities
-                val preview = Preview.Builder()
-                    .setTargetAspectRatio(androidx.camera.core.AspectRatio.RATIO_16_9)
-                    .build()
-                val imageAnalysis = ImageAnalysis.Builder()
-                    .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                    .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
-                    .build()
-
-                val camera = cameraProvider.bindToLifecycle(
-                    this, cameraSelector, preview, imageAnalysis
-                )
-
-                // Get camera characteristics to determine max FPS
-                val cameraInfo = camera.cameraInfo
-
-                // Find the maximum FPS
-                // For now, use reasonable defaults for FPS
-                maxHardwareFps = if (selectedCameraLensFacing == CameraSelector.LENS_FACING_FRONT) {
-                    30  // Front cameras usually support up to 30 FPS
-                } else {
-                    60  // Back cameras often support up to 60 FPS
-                }
-
-                // Update FPS slider max value
-                updateFpsSliderMax()
-
-                // Re-bind the camera properly after FPS detection
-                startCamera()
-
-            } catch (e: Exception) {
-                // Use default values if detection fails
-                maxHardwareFps = 30
-                updateFpsSliderMax()
-                // Make sure camera is started even if FPS detection fails
-                startCamera()
-            }
-
-        }, ContextCompat.getMainExecutor(this))
+        // FPS capabilities are now detected automatically via Camera2Manager callbacks
+        // This method is kept for compatibility but functionality moved to Camera2Manager
     }
 
     private fun updateFpsSliderMax() {
@@ -369,58 +403,8 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun startCamera() {
-        val cameraProviderFuture = ProcessCameraProvider.getInstance(this)
-
-        cameraProviderFuture.addListener({
-            val cameraProvider = cameraProviderFuture.get()
-
-            // Preview use case
-            val preview = Preview.Builder()
-                .setTargetAspectRatio(androidx.camera.core.AspectRatio.RATIO_16_9)
-                .build()
-                .also {
-                    it.setSurfaceProvider(previewView.surfaceProvider)
-                }
-
-            // Image analysis use case for motion detection
-            imageAnalysis = ImageAnalysis.Builder()
-                .setBackpressureStrategy(ImageAnalysis.STRATEGY_KEEP_ONLY_LATEST)
-                .setOutputImageFormat(ImageAnalysis.OUTPUT_IMAGE_FORMAT_YUV_420_888)
-                .build()
-                .also {
-                    it.setAnalyzer(cameraExecutor) { imageProxy ->
-                        processFrame(imageProxy)
-                    }
-                }
-
-            // Select camera based on user selection
-            val cameraSelector = if (selectedCameraLensFacing == CameraSelector.LENS_FACING_FRONT) {
-                CameraSelector.DEFAULT_FRONT_CAMERA
-            } else {
-                CameraSelector.DEFAULT_BACK_CAMERA
-            }
-
-            try {
-                // Unbind all use cases before rebinding
-                cameraProvider.unbindAll()
-
-                // Bind use cases to camera
-                camera = cameraProvider.bindToLifecycle(
-                    this,
-                    cameraSelector,
-                    preview,
-                    imageAnalysis
-                )
-
-            } catch (exc: Exception) {
-                Toast.makeText(
-                    this,
-                    "Failed to bind camera: ${exc.message}",
-                    Toast.LENGTH_SHORT
-                ).show()
-            }
-
-        }, ContextCompat.getMainExecutor(this))
+        android.util.Log.d("MainActivity", "Starting camera with lens facing: $selectedCameraLensFacing")
+        camera2Manager.switchCamera(selectedCameraLensFacing)
     }
 
     private fun toggleDetection() {
@@ -450,100 +434,79 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private fun processFrame(imageProxy: ImageProxy) {
-        try {
-            // Check for resolution change and update UI
-            val newResolution = "${imageProxy.width}x${imageProxy.height}"
-            if (newResolution != currentResolution) {
-                currentResolution = newResolution
-                mainHandler.post {
-                    resolutionOverlayText.text = currentResolution
+    private fun processCameraFrame(data: ByteArray, width: Int, height: Int, timestamp: Long) {
+        val currentTime = System.currentTimeMillis()
+
+        // Update FPS display every second
+        actualFpsCounter++
+
+        if (currentTime - lastFpsUpdateTime >= 1000) {
+            val actualFps = actualFpsCounter
+            actualFpsCounter = 0
+            lastFpsUpdateTime = currentTime
+
+            mainHandler.post {
+                fpsOverlayText.text = "FPS: $actualFps"
+            }
+        }
+
+        // Only process motion if detection is active
+        if (!isDetectionActive) {
+            return
+        }
+
+        // Convert byte array to ImageProxy compatible format for MotionDetector
+        // For now, we'll need to modify MotionDetector to accept byte arrays directly
+        val motionDetected = motionDetector.detectMotionFromByteArray(data, width, height)
+
+        runOnUiThread {
+            if (motionDetected) {
+                if (!timerStarted) {
+                    // First motion detection - start timer
+                    timerManager.start()
+                    timerStarted = true
+                    firstMotionDetected = true
+                    motionStatus.text = "Timer Started - First Motion!"
+                    motionStatus.setTextColor(
+                        ContextCompat.getColor(this, android.R.color.holo_green_light)
+                    )
+                } else if (firstMotionDetected) {
+                    // Second motion detection - stop timer
+                    timerManager.stop()
+                    timerStarted = false
+                    firstMotionDetected = false
+                    motionStatus.text = "Timer Stopped - Second Motion!"
+                    motionStatus.setTextColor(
+                        ContextCompat.getColor(this, android.R.color.holo_red_light)
+                    )
                 }
-            }
-
-            val currentTime = System.currentTimeMillis()
-
-            // FPS limiting - only process frames at the target rate
-            if (currentTime - lastFrameTime < frameInterval) {
-                imageProxy.close()
-                return
-            }
-
-            lastFrameTime = currentTime
-            actualFpsCounter++
-
-            // Update FPS display every second
-            if (currentTime - lastFpsUpdateTime >= 1000) {
-                val actualFps = actualFpsCounter
-                actualFpsCounter = 0
-                lastFpsUpdateTime = currentTime
-
-                mainHandler.post {
-                    fpsOverlayText.text = "FPS: $actualFps"
-                }
-            }
-
-            // Only process motion if detection is active
-            if (!isDetectionActive) {
-                imageProxy.close()
-                return
-            }
-
-            val motionDetected = motionDetector.detectMotion(imageProxy)
-
-            runOnUiThread {
-                if (motionDetected) {
-                    if (!timerStarted) {
-                        // First motion detection - start timer
-                        timerManager.start()
-                        timerStarted = true
-                        firstMotionDetected = true
-                        motionStatus.text = "Timer Started - First Motion!"
-                        motionStatus.setTextColor(
-                            ContextCompat.getColor(this, android.R.color.holo_green_light)
-                        )
-                    } else if (firstMotionDetected) {
-                        // Second motion detection - stop timer
-                        timerManager.stop()
-                        timerStarted = false
-                        firstMotionDetected = false
-                        motionStatus.text = "Timer Stopped - Second Motion!"
-                        motionStatus.setTextColor(
-                            ContextCompat.getColor(this, android.R.color.holo_red_light)
-                        )
-                    }
-                } else {
-                    // No motion detected
-                    if (!timerStarted) {
-                        if (firstMotionDetected) {
-                            motionStatus.text = "Waiting for second motion..."
-                            motionStatus.setTextColor(
-                                ContextCompat.getColor(this, android.R.color.holo_orange_light)
-                            )
-                        } else {
-                            motionStatus.text = "Waiting for first motion..."
-                            motionStatus.setTextColor(
-                                ContextCompat.getColor(this, android.R.color.white)
-                            )
-                        }
-                    } else {
-                        motionStatus.text = "Timer running - waiting for second motion..."
+            } else {
+                // No motion detected
+                if (!timerStarted) {
+                    if (firstMotionDetected) {
+                        motionStatus.text = "Waiting for second motion..."
                         motionStatus.setTextColor(
                             ContextCompat.getColor(this, android.R.color.holo_orange_light)
                         )
+                    } else {
+                        motionStatus.text = "Waiting for first motion..."
+                        motionStatus.setTextColor(
+                            ContextCompat.getColor(this, android.R.color.white)
+                        )
                     }
+                } else {
+                    motionStatus.text = "Timer running - waiting for second motion..."
+                    motionStatus.setTextColor(
+                        ContextCompat.getColor(this, android.R.color.holo_orange_light)
+                    )
                 }
             }
-        } finally {
-            imageProxy.close()
         }
     }
 
     private fun updateImageAnalysisFps() {
-        // Restart camera with new FPS settings
-        if (camera != null) {
-            startCamera()
-        }
+        // FPS is now handled directly by Camera2Manager
+        // This method is kept for compatibility
     }
 
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
@@ -575,7 +538,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
-        cameraExecutor.shutdown()
+        camera2Manager.cleanup()
         timerManager.cleanup()
     }
 }

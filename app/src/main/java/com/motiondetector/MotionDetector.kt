@@ -1,6 +1,5 @@
 package com.motiondetector
 
-import androidx.camera.core.ImageProxy
 import kotlin.math.abs
 
 /**
@@ -23,16 +22,28 @@ class MotionDetector(
      * @param imageProxy Current camera frame
      * @return true if motion detected, false otherwise
      */
-    fun detectMotion(imageProxy: ImageProxy): Boolean {
-        val currentFrame = imageProxyToGrayscale(imageProxy)
+    fun detectMotion(imageProxy: Any): Boolean {
+        // This method is kept for backward compatibility but not used in Camera2
+        return false
+    }
+
+    /**
+     * Detects motion by comparing current byte array frame with previous frame
+     * @param data Current camera frame as byte array (NV21 format)
+     * @param width Frame width
+     * @param height Frame height
+     * @return true if motion detected, false otherwise
+     */
+    fun detectMotionFromByteArray(data: ByteArray, width: Int, height: Int): Boolean {
+        val currentFrame = nv21ToGrayscale(data, width, height)
 
         if (previousFrame == null ||
-            frameWidth != imageProxy.width ||
-            frameHeight != imageProxy.height) {
+            frameWidth != width ||
+            frameHeight != height) {
             // First frame or dimension change - initialize
             previousFrame = currentFrame
-            frameWidth = imageProxy.width
-            frameHeight = imageProxy.height
+            frameWidth = width
+            frameHeight = height
             return false
         }
 
@@ -43,16 +54,21 @@ class MotionDetector(
     }
 
     /**
-     * Converts ImageProxy to grayscale byte array
+     * Converts NV21 byte array to grayscale byte array
      */
-    private fun imageProxyToGrayscale(imageProxy: ImageProxy): ByteArray {
-        val yBuffer = imageProxy.planes[0].buffer
-        val ySize = yBuffer.remaining()
+    private fun nv21ToGrayscale(data: ByteArray, width: Int, height: Int): ByteArray {
+        // NV21 format: Y plane followed by interleaved VU plane
+        // We only need the Y plane for grayscale
+        val ySize = width * height
         val grayscale = ByteArray(ySize)
-        yBuffer.get(grayscale)
+
+        // Copy Y plane (first part of NV21 data)
+        System.arraycopy(data, 0, grayscale, 0, ySize)
+
         return grayscale
     }
 
+    
     /**
      * Compares two frames within the tripwire region and determines if motion occurred
      */
