@@ -91,3 +91,8 @@ _addglm.ps1
 CLAUDE.md
 .mcp.json
 _remove_glm.ps1
+build-and-install.bat
+.gitignore
+build-and-run.sh
+build-and-run.bat
+build-and-install.sh

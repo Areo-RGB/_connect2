@@ -62,12 +62,12 @@ class TimerManager(private val onTimerUpdate: (String) -> Unit) {
     fun getElapsedTime(): Long = elapsedTime
 
     /**
-     * Format time in MM:SS format
+     * Format time in 0s 000ms format
      */
     private fun formatTime(millis: Long): String {
-        val seconds = (millis / 1000) % 60
-        val minutes = (millis / 1000) / 60
-        return String.format("%02d:%02d", minutes, seconds)
+        val seconds = millis / 1000
+        val remainingMillis = millis % 1000
+        return String.format("%ds %03dms", seconds, remainingMillis)
     }
 
     /**

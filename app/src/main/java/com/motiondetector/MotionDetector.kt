@@ -1,10 +1,6 @@
 package com.motiondetector
 
-import android.graphics.Bitmap
-import android.graphics.ImageFormat
-import android.media.Image
 import androidx.camera.core.ImageProxy
-import java.nio.ByteBuffer
 import kotlin.math.abs
 
 /**
@@ -17,6 +13,10 @@ class MotionDetector(
     private var previousFrame: ByteArray? = null
     private var frameWidth: Int = 0
     private var frameHeight: Int = 0
+
+    // Tripwire properties
+    private var tripwirePosition: Float = 0.5f // Center of the frame (0.0 to 1.0)
+    private var tripwireWidth: Float = 0.1f // 10% of frame width (0.0 to 1.0)
 
     /**
      * Detects motion by comparing current frame with previous frame
@@ -54,14 +54,27 @@ class MotionDetector(
     }
 
     /**
-     * Compares two frames and determines if motion occurred
+     * Compares two frames within the tripwire region and determines if motion occurred
      */
     private fun compareFrames(previous: ByteArray, current: ByteArray): Boolean {
         var changedPixels = 0
-        val totalPixels = previous.size
+        var totalPixelsInTripwire = 0
 
-        for (i in previous.indices step 4) {  // Sample every 4th pixel for performance
-            if (i < current.size) {
+        // Calculate the pixel coordinates for the tripwire
+        val startX = (frameWidth * (tripwirePosition - tripwireWidth / 2)).toInt().coerceIn(0, frameWidth - 1)
+        val endX = (frameWidth * (tripwirePosition + tripwireWidth / 2)).toInt().coerceIn(0, frameWidth - 1)
+
+        // Ensure startX is less than endX to have a valid region
+        if (startX >= endX) return false
+
+        // Iterate only over the pixels within the tripwire zone
+        // Sample every 2nd row and 2nd column for performance
+        for (y in 0 until frameHeight step 2) {
+            for (x in startX until endX step 2) {
+                val i = y * frameWidth + x
+                if (i >= previous.size || i >= current.size) continue
+
+                totalPixelsInTripwire++
                 val diff = abs((previous[i].toInt() and 0xFF) - (current[i].toInt() and 0xFF))
                 if (diff > sensitivity) {
                     changedPixels++
@@ -69,9 +82,9 @@ class MotionDetector(
             }
         }
 
-        val sampledPixels = totalPixels / 4
-        val changePercentage = changedPixels.toDouble() / sampledPixels
+        if (totalPixelsInTripwire == 0) return false
 
+        val changePercentage = changedPixels.toDouble() / totalPixelsInTripwire
         return changePercentage > motionThreshold
     }
 
@@ -96,5 +109,15 @@ class MotionDetector(
      */
     fun updateMotionThreshold(newThreshold: Float) {
         motionThreshold = newThreshold.toDouble().coerceIn(0.0, 1.0)
+    }
+
+    /**
+     * Update the virtual tripwire's position and width.
+     * @param position The horizontal center of the tripwire (0.0 to 1.0 from left).
+     * @param width The width of the tripwire as a fraction of the total frame width (0.0 to 1.0).
+     */
+    fun updateTripwire(position: Float, width: Float) {
+        this.tripwirePosition = position.coerceIn(0f, 1f)
+        this.tripwireWidth = width.coerceIn(0f, 1f)
     }
 }
