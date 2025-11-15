@@ -34,6 +34,36 @@ The app uses a simple but effective frame difference algorithm:
 
 ## Building the App
 
+### Quick Build & Install (Recommended)
+
+Use the provided scripts to build and install on all connected devices automatically:
+
+**Linux/Mac:**
+```bash
+./build-and-install.sh
+```
+
+**Windows:**
+```bash
+build-and-install.bat
+```
+
+The script will:
+- Clean and build the APK
+- Detect all connected Android devices/emulators
+- Uninstall previous version (if exists)
+- Install the new APK on all devices
+- Launch the app automatically
+
+**Requirements:**
+- Android SDK with `adb` in PATH
+- At least one device connected or emulator running
+- USB debugging enabled on physical devices
+
+### Manual Build
+
+Alternatively, build manually:
+
 1. Open the project in Android Studio
 2. Sync Gradle files
 3. Build and run on an Android device or emulator
@@ -41,6 +71,12 @@ The app uses a simple but effective frame difference algorithm:
 ```bash
 ./gradlew build
 ./gradlew installDebug
+```
+
+Or build without installing:
+```bash
+./gradlew assembleDebug
+# APK will be at: app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## Permissions
