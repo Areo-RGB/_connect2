@@ -54,8 +54,8 @@ class LobbyActivity : AppCompatActivity() {
 
         override fun isHost(): Boolean = lobbyRepository.isHost()
 
-        override fun requestTimingEvent(eventType: TimingEventType) {
-            lifecycleScope.launch { handleTimingRequest(eventType) }
+        override fun requestTimingEvent(eventType: TimingEventType, markerLabel: String?) {
+            lifecycleScope.launch { handleTimingRequest(eventType, markerLabel) }
         }
 
         override fun requestDetectionState(active: Boolean) {
@@ -255,7 +255,8 @@ class LobbyActivity : AppCompatActivity() {
 
         lifecycleScope.launch {
             lobbyRepository.timingEvents.collect { payload ->
-                appendLog("Timing ${payload.eventType.name.lowercase()} from ${payload.deviceId} via ${payload.transport}")
+                val marker = payload.markerLabel?.let { "[$it]" } ?: ""
+                appendLog("Timing ${payload.eventType.name.lowercase()} $marker from ${payload.deviceId} via ${payload.transport}")
                 LobbySessionManager.emitTimingEvent(payload)
             }
         }
@@ -338,7 +339,7 @@ class LobbyActivity : AppCompatActivity() {
 
     private fun updateTimingButtonsState(role: DeviceRole?) {
         binding.triggerStartButton.isEnabled = role == DeviceRole.START
-        binding.triggerSplitButton.isEnabled = role == DeviceRole.SPLIT
+        binding.triggerSplitButton.isEnabled = role?.isSplitRole() == true
         binding.triggerFinishButton.isEnabled = role == DeviceRole.FINISH
     }
 
@@ -382,7 +383,11 @@ class LobbyActivity : AppCompatActivity() {
                     lifecycleScope.launch {
                         lobbyRepository.emitTimingRequest(payload)
                         if (lobbyRepository.isHost()) {
-                            triggerTimingEvent(payload.eventType, bypassRoleCheck = true)
+                            triggerTimingEvent(
+                                eventType = payload.eventType,
+                                bypassRoleCheck = true,
+                                markerOverride = payload.markerLabel
+                            )
                         }
                     }
                 }
@@ -401,21 +406,36 @@ class LobbyActivity : AppCompatActivity() {
         binding.triggerFinishButton.setOnClickListener { triggerTimingEvent(TimingEventType.FINISH) }
     }
 
-    private fun triggerTimingEvent(eventType: TimingEventType, bypassRoleCheck: Boolean = false) {
+    private fun triggerTimingEvent(
+        eventType: TimingEventType,
+        bypassRoleCheck: Boolean = false,
+        markerOverride: String? = null
+    ) {
         val assignedRole = lobbyRepository.roleForDevice(deviceId)
         if (!bypassRoleCheck) {
-            if (assignedRole == null || assignedRole.name != eventType.name) {
+            val roleMatches = when (eventType) {
+                TimingEventType.START -> assignedRole == DeviceRole.START
+                TimingEventType.SPLIT -> assignedRole?.isSplitRole() == true
+                TimingEventType.FINISH -> assignedRole == DeviceRole.FINISH
+            }
+            if (!roleMatches) {
                 toast("Assign the ${eventType.name.lowercase()} role to this device first.")
                 return
             }
         }
+        val marker = markerOverride ?: assignedRole?.markerLabel ?: defaultMarkerLabel(eventType)
         lifecycleScope.launch {
             val transport = if (currentSyncMode == SyncMode.SUPABASE) {
                 TimingTransport.SUPABASE
             } else {
                 TimingTransport.LAN
             }
-            val payload = lobbyRepository.submitTimingEvent(eventType, deviceId, transport)
+            val payload = lobbyRepository.submitTimingEvent(
+                eventType = eventType,
+                deviceId = deviceId,
+                transport = transport,
+                markerLabel = marker
+            )
             if (transport == TimingTransport.LAN) {
                 sendLanTimingPayload(payload)
             }
@@ -440,15 +460,17 @@ class LobbyActivity : AppCompatActivity() {
         lanSocketClient?.send(serialized)
     }
 
-    private suspend fun handleTimingRequest(eventType: TimingEventType) {
+    private suspend fun handleTimingRequest(eventType: TimingEventType, markerOverride: String? = null) {
         if (lobbyRepository.isHost()) {
-            triggerTimingEvent(eventType)
+            triggerTimingEvent(eventType, markerOverride = markerOverride, bypassRoleCheck = true)
             return
         }
+        val assignedRole = lobbyRepository.roleForDevice(deviceId)
         val payload = TimingEventRequestPayload(
             deviceId = deviceId,
             eventType = eventType,
-            localTimestamp = System.currentTimeMillis()
+            localTimestamp = System.currentTimeMillis(),
+            markerLabel = markerOverride ?: assignedRole?.markerLabel
         )
         if (currentSyncMode == SyncMode.SUPABASE) {
             lobbyRepository.broadcastTimingRequest(payload)
@@ -492,6 +514,12 @@ class LobbyActivity : AppCompatActivity() {
     private suspend fun sendLanDetectionControl(active: Boolean) {
         val serialized = LanMessageCodec.encodeDetectionControl(DetectionControlPayload(active))
         lanSocketServer?.broadcast(serialized)
+    }
+
+    private fun defaultMarkerLabel(eventType: TimingEventType): String = when (eventType) {
+        TimingEventType.START -> "start"
+        TimingEventType.SPLIT -> "split"
+        TimingEventType.FINISH -> "finish"
     }
 
     private fun appendLog(message: String) {

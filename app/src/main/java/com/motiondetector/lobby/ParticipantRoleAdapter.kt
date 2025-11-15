@@ -21,7 +21,7 @@ class ParticipantRoleAdapter(
 
     private val roleEntries: List<Pair<String, DeviceRole?>> = listOf(
         context.getString(R.string.role_unassigned) to null
-    ) + DeviceRole.values().map { role -> context.getString(role.displayNameRes()) to role }
+    ) + DeviceRole.values().map { role -> context.getString(role.displayNameRes) to role }
 
     override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): ParticipantViewHolder {
         val view = LayoutInflater.from(parent.context)
@@ -85,7 +85,7 @@ class ParticipantRoleAdapter(
                 }
                 roleSpinner.setSelection(targetIndex, false)
             } else {
-                val label = participant.role?.let { context.getString(it.displayNameRes()) }
+                val label = participant.role?.let { context.getString(it.displayNameRes) }
                     ?: context.getString(R.string.role_unassigned)
                 roleValueText.text = label
             }
@@ -101,11 +101,5 @@ class ParticipantRoleAdapter(
                 oldItem == newItem
         }
     }
-}
-
-private fun DeviceRole.displayNameRes(): Int = when (this) {
-    DeviceRole.START -> R.string.role_start
-    DeviceRole.SPLIT -> R.string.role_split
-    DeviceRole.FINISH -> R.string.role_finish
 }
 

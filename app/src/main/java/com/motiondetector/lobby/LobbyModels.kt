@@ -1,5 +1,6 @@
 package com.motiondetector.lobby
 
+import com.motiondetector.R
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 
@@ -45,10 +46,16 @@ data class StatusMessage(
 )
 
 @Serializable
-enum class DeviceRole {
-    START,
-    SPLIT,
-    FINISH
+enum class DeviceRole(val markerLabel: String?, val displayNameRes: Int) {
+    START("start", R.string.role_start),
+    SPLIT_1("split-1", R.string.role_split_1),
+    SPLIT_2("split-2", R.string.role_split_2),
+    SPLIT_3("split-3", R.string.role_split_3),
+    SPLIT_4("split-4", R.string.role_split_4),
+    SPLIT_5("split-5", R.string.role_split_5),
+    FINISH("finish", R.string.role_finish);
+
+    fun isSplitRole(): Boolean = markerLabel?.startsWith("split") == true
 }
 
 @Serializable
@@ -88,7 +95,8 @@ data class TimingEventPayload(
     val role: DeviceRole? = null,
     val eventType: TimingEventType,
     val timestamp: Long,
-    val transport: TimingTransport
+    val transport: TimingTransport,
+    val markerLabel: String? = null
 )
 
 @Serializable
@@ -105,11 +113,14 @@ data class LaunchDetectorPayload(
 data class TimingEventRequestPayload(
     val deviceId: String,
     val eventType: TimingEventType,
-    val localTimestamp: Long
+    val localTimestamp: Long,
+    val markerLabel: String? = null
 )
 
 @Serializable
 data class DetectionControlPayload(
     val active: Boolean
 )
+
+fun DeviceRole.displayNameRes(): Int = displayNameRes
 

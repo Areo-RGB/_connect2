@@ -93,6 +93,7 @@ class MainActivity : AppCompatActivity() {
     private var startEventSent = false
     private var splitEventSent = false
     private var finishEventSent = false
+    private val triggeredSplitMarkers = mutableSetOf<String>()
 
     // Tripwire state
     private var tripwirePosition: Float = 0.5f // 50%
@@ -556,6 +557,7 @@ class MainActivity : AppCompatActivity() {
 
         isDetectionActive = active
 
+        triggeredSplitMarkers.clear()
         runOnUiThread {
             if (isDetectionActive) {
                 startStopButton.text = "Stop Detection"
@@ -692,31 +694,33 @@ class MainActivity : AppCompatActivity() {
 
         if (!motionDetected) return
 
-        when (role) {
-            DeviceRole.START -> {
+        when {
+            role == DeviceRole.START -> {
                 if (!startEventSent) {
                     startEventSent = true
+                    triggeredSplitMarkers.clear()
                     if (!timerStarted) {
                         timerManager.start()
                         timerStarted = true
                     }
-                    LobbySessionManager.requestTimingEvent(TimingEventType.START)
+                    LobbySessionManager.requestTimingEvent(TimingEventType.START, role.markerLabel)
                 }
             }
-            DeviceRole.SPLIT -> {
-                if (!splitEventSent) {
+            role.isSplitRole() -> {
+                val marker = role.markerLabel ?: "split"
+                if (triggeredSplitMarkers.add(marker)) {
                     splitEventSent = true
-                    LobbySessionManager.requestTimingEvent(TimingEventType.SPLIT)
+                    LobbySessionManager.requestTimingEvent(TimingEventType.SPLIT, marker)
                 }
             }
-            DeviceRole.FINISH -> {
+            role == DeviceRole.FINISH -> {
                 if (!finishEventSent) {
                     finishEventSent = true
                     if (timerStarted) {
                         timerManager.stop()
                         timerStarted = false
                     }
-                    LobbySessionManager.requestTimingEvent(TimingEventType.FINISH)
+                    LobbySessionManager.requestTimingEvent(TimingEventType.FINISH, role.markerLabel)
                 }
             }
         }
@@ -726,8 +730,8 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateDistributedStatus(role: DeviceRole) {
         runOnUiThread {
-            val (status, color) = when (role) {
-                DeviceRole.START -> {
+            val (status, color) = when {
+                role == DeviceRole.START -> {
                     if (startEventSent) {
                         if (timerStarted) "Start signal sent - timer running" to android.R.color.holo_green_light
                         else "Start signal sent" to android.R.color.holo_green_light
@@ -735,14 +739,20 @@ class MainActivity : AppCompatActivity() {
                         "Start role armed..." to android.R.color.white
                     }
                 }
-                DeviceRole.SPLIT -> {
-                    if (splitEventSent) "Split signal sent" to android.R.color.holo_orange_light
-                    else "Split role armed..." to android.R.color.white
+                role.isSplitRole() -> {
+                    val marker = role.markerLabel ?: "split"
+                    val armedText = "Split ${marker.uppercase()} armed..."
+                    if (triggeredSplitMarkers.contains(marker)) {
+                        "Split ${marker.uppercase()} signal sent" to android.R.color.holo_orange_light
+                    } else {
+                        armedText to android.R.color.white
+                    }
                 }
-                DeviceRole.FINISH -> {
+                role == DeviceRole.FINISH -> {
                     if (finishEventSent) "Finish signal sent" to android.R.color.holo_red_light
                     else "Finish role armed..." to android.R.color.white
                 }
+                else -> "Role armed..." to android.R.color.white
             }
             motionStatus.text = status
             motionStatus.setTextColor(ContextCompat.getColor(this, color))
@@ -760,9 +770,11 @@ class MainActivity : AppCompatActivity() {
                 startEventSent = true
                 splitEventSent = false
                 finishEventSent = false
+                triggeredSplitMarkers.clear()
             }
             TimingEventType.SPLIT -> {
                 splitEventSent = true
+                event.markerLabel?.let { triggeredSplitMarkers.add(it) }
             }
             TimingEventType.FINISH -> {
                 if (timerStarted) {
@@ -777,10 +789,11 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun showGlobalTimingStatus(event: TimingEventPayload) {
+        val markerSuffix = event.markerLabel?.let { " [${it.uppercase()}]" } ?: ""
         val (text, color) = when (event.eventType) {
-            TimingEventType.START -> "Start signal (${event.deviceId.take(6)})" to android.R.color.holo_green_light
-            TimingEventType.SPLIT -> "Split signal (${event.deviceId.take(6)})" to android.R.color.holo_orange_light
-            TimingEventType.FINISH -> "Finish signal (${event.deviceId.take(6)})" to android.R.color.holo_red_light
+            TimingEventType.START -> "Start signal$markerSuffix (${event.deviceId.take(6)})" to android.R.color.holo_green_light
+            TimingEventType.SPLIT -> "Split signal$markerSuffix (${event.deviceId.take(6)})" to android.R.color.holo_orange_light
+            TimingEventType.FINISH -> "Finish signal$markerSuffix (${event.deviceId.take(6)})" to android.R.color.holo_red_light
         }
         runOnUiThread {
             motionStatus.text = text

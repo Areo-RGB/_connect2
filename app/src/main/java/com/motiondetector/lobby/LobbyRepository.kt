@@ -218,15 +218,18 @@ class LobbyRepository(
     suspend fun submitTimingEvent(
         eventType: TimingEventType,
         deviceId: String,
-        transport: TimingTransport
+        transport: TimingTransport,
+        markerLabel: String? = null
     ): TimingEventPayload {
         val role = roleForDevice(deviceId)
+        val resolvedMarker = markerLabel ?: role?.markerLabel
         val payload = TimingEventPayload(
             deviceId = deviceId,
             role = role,
             eventType = eventType,
             timestamp = System.currentTimeMillis(),
-            transport = transport
+            transport = transport,
+            markerLabel = resolvedMarker
         )
         recordTimingEvent(payload, persist = true)
         if (transport == TimingTransport.SUPABASE) {

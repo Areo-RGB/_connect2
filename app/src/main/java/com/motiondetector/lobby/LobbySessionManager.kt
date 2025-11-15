@@ -8,7 +8,7 @@ object LobbySessionManager {
         val deviceId: String
         fun currentRole(): DeviceRole?
         fun isHost(): Boolean
-        fun requestTimingEvent(eventType: TimingEventType)
+        fun requestTimingEvent(eventType: TimingEventType, markerLabel: String? = null)
         fun requestDetectionState(active: Boolean)
     }
 
@@ -29,8 +29,8 @@ object LobbySessionManager {
 
     fun currentRole(): DeviceRole? = timingController?.currentRole()
 
-    fun requestTimingEvent(eventType: TimingEventType) {
-        timingController?.requestTimingEvent(eventType)
+    fun requestTimingEvent(eventType: TimingEventType, markerLabel: String? = null) {
+        timingController?.requestTimingEvent(eventType, markerLabel)
     }
 
     fun emitTimingEvent(event: TimingEventPayload) {
