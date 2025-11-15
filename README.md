@@ -5,6 +5,7 @@ An Android native application built with Kotlin that uses the camera to detect m
 ## Features
 
 - **Real-time Motion Detection**: Uses simple frame difference algorithm to detect movement
+- **Start/Stop Control**: Manual button to start and stop motion detection
 - **Automatic Timer**: Starts counting automatically when motion is detected
 - **Camera Preview**: Live camera feed display
 - **Runtime Permissions**: Handles camera permissions properly
@@ -34,6 +35,36 @@ The app uses a simple but effective frame difference algorithm:
 
 ## Building the App
 
+### Quick Build & Install (Recommended)
+
+Use the provided scripts to build and install on all connected devices automatically:
+
+**Linux/Mac:**
+```bash
+./build-and-install.sh
+```
+
+**Windows:**
+```bash
+build-and-install.bat
+```
+
+The script will:
+- Clean and build the APK
+- Detect all connected Android devices/emulators
+- Uninstall previous version (if exists)
+- Install the new APK on all devices
+- Launch the app automatically
+
+**Requirements:**
+- Android SDK with `adb` in PATH
+- At least one device connected or emulator running
+- USB debugging enabled on physical devices
+
+### Manual Build
+
+Alternatively, build manually:
+
 1. Open the project in Android Studio
 2. Sync Gradle files
 3. Build and run on an Android device or emulator
@@ -41,6 +72,12 @@ The app uses a simple but effective frame difference algorithm:
 ```bash
 ./gradlew build
 ./gradlew installDebug
+```
+
+Or build without installing:
+```bash
+./gradlew assembleDebug
+# APK will be at: app/build/outputs/apk/debug/app-debug.apk
 ```
 
 ## Permissions
@@ -52,10 +89,12 @@ The app requires the following permission:
 
 1. App launches and requests camera permission
 2. Camera preview starts showing live feed
-3. Motion detector continuously analyzes frames
-4. When motion is detected, timer starts automatically
-5. Timer continues running even after motion stops
-6. Status updates show current state (waiting/detected/running)
+3. Tap **"Start Detection"** button to begin motion detection
+4. Motion detector analyzes frames when active
+5. When motion is detected, timer starts automatically
+6. Timer continues running even after motion stops
+7. Tap **"Stop Detection"** button to stop detection and reset timer
+8. Status updates show current state (stopped/waiting/detected/running)
 
 ## Configuration
 

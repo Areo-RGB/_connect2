@@ -5,64 +5,974 @@ This file maintains an up-to-date list of project files and structure.
 ## File Structure
 
 - 📁 `.gradle/`
-  - 📁 `.gradle\8.9/`
-    - 📁 `.gradle\8.9\checksums/`
-      - 📄 `.gradle\8.9\checksums\checksums.lock` (Unknown)
-      - 📄 `.gradle\8.9\checksums\md5-checksums.bin` (Unknown)
-      - 📄 `.gradle\8.9\checksums\sha1-checksums.bin` (Unknown)
-    - 📁 `.gradle\8.9\dependencies-accessors/`
-      - 📄 `.gradle\8.9\dependencies-accessors\gc.properties` (Unknown)
-    - 📁 `.gradle\8.9\executionHistory/`
-      - 📄 `.gradle\8.9\executionHistory\executionHistory.lock` (Unknown)
-    - 📁 `.gradle\8.9\expanded/`
-    - 📁 `.gradle\8.9\fileChanges/`
-      - 📄 `.gradle\8.9\fileChanges\last-build.bin` (Unknown)
-    - 📁 `.gradle\8.9\fileHashes/`
-      - 📄 `.gradle\8.9\fileHashes\fileHashes.lock` (Unknown)
-    - 📁 `.gradle\8.9\vcsMetadata/`
-    - 📄 `.gradle\8.9\gc.properties` (Unknown)
-  - 📁 `.gradle\9.0.0/`
-    - 📁 `.gradle\9.0.0\checksums/`
-      - 📄 `.gradle\9.0.0\checksums\checksums.lock` (Unknown)
-      - 📄 `.gradle\9.0.0\checksums\md5-checksums.bin` (Unknown)
-      - 📄 `.gradle\9.0.0\checksums\sha1-checksums.bin` (Unknown)
-    - 📁 `.gradle\9.0.0\expanded/`
-    - 📁 `.gradle\9.0.0\fileChanges/`
-      - 📄 `.gradle\9.0.0\fileChanges\last-build.bin` (Unknown)
-    - 📁 `.gradle\9.0.0\fileHashes/`
-      - 📄 `.gradle\9.0.0\fileHashes\fileHashes.bin` (Unknown)
-      - 📄 `.gradle\9.0.0\fileHashes\fileHashes.lock` (Unknown)
-    - 📁 `.gradle\9.0.0\vcsMetadata/`
-    - 📄 `.gradle\9.0.0\gc.properties` (Unknown)
-  - 📁 `.gradle\buildOutputCleanup/`
-    - 📄 `.gradle\buildOutputCleanup\buildOutputCleanup.lock` (Unknown)
-    - 📄 `.gradle\buildOutputCleanup\cache.properties` (Unknown)
-  - 📁 `.gradle\kotlin/`
-    - 📁 `.gradle\kotlin\errors/`
-  - 📁 `.gradle\vcs-1/`
-    - 📄 `.gradle\vcs-1\gc.properties` (Unknown)
+  - 📁 `.gradle/8.1.1/`
+    - 📁 `.gradle/8.1.1/checksums/`
+      - 📄 `.gradle/8.1.1/checksums/checksums.lock` (Unknown)
+    - 📁 `.gradle/8.1.1/fileChanges/`
+      - 📄 `.gradle/8.1.1/fileChanges/last-build.bin` (Unknown)
+    - 📁 `.gradle/8.1.1/fileHashes/`
+      - 📄 `.gradle/8.1.1/fileHashes/fileHashes.lock` (Unknown)
+    - 📁 `.gradle/8.1.1/vcsMetadata/`
+    - 📄 `.gradle/8.1.1/gc.properties` (Unknown)
+  - 📁 `.gradle/8.13/`
+    - 📁 `.gradle/8.13/checksums/`
+      - 📄 `.gradle/8.13/checksums/checksums.lock` (Unknown)
+      - 📄 `.gradle/8.13/checksums/md5-checksums.bin` (Unknown)
+      - 📄 `.gradle/8.13/checksums/sha1-checksums.bin` (Unknown)
+    - 📁 `.gradle/8.13/executionHistory/`
+      - 📄 `.gradle/8.13/executionHistory/executionHistory.bin` (Unknown)
+      - 📄 `.gradle/8.13/executionHistory/executionHistory.lock` (Unknown)
+    - 📁 `.gradle/8.13/expanded/`
+    - 📁 `.gradle/8.13/fileChanges/`
+      - 📄 `.gradle/8.13/fileChanges/last-build.bin` (Unknown)
+    - 📁 `.gradle/8.13/fileHashes/`
+      - 📄 `.gradle/8.13/fileHashes/fileHashes.bin` (Unknown)
+      - 📄 `.gradle/8.13/fileHashes/fileHashes.lock` (Unknown)
+      - 📄 `.gradle/8.13/fileHashes/resourceHashesCache.bin` (Unknown)
+    - 📁 `.gradle/8.13/vcsMetadata/`
+    - 📄 `.gradle/8.13/gc.properties` (Unknown)
+  - 📁 `.gradle/8.5/`
+    - 📁 `.gradle/8.5/checksums/`
+      - 📄 `.gradle/8.5/checksums/checksums.lock` (Unknown)
+      - 📄 `.gradle/8.5/checksums/md5-checksums.bin` (Unknown)
+      - 📄 `.gradle/8.5/checksums/sha1-checksums.bin` (Unknown)
+    - 📁 `.gradle/8.5/dependencies-accessors/`
+      - 📄 `.gradle/8.5/dependencies-accessors/dependencies-accessors.lock` (Unknown)
+      - 📄 `.gradle/8.5/dependencies-accessors/gc.properties` (Unknown)
+    - 📁 `.gradle/8.5/executionHistory/`
+      - 📄 `.gradle/8.5/executionHistory/executionHistory.lock` (Unknown)
+    - 📁 `.gradle/8.5/fileChanges/`
+      - 📄 `.gradle/8.5/fileChanges/last-build.bin` (Unknown)
+    - 📁 `.gradle/8.5/fileHashes/`
+      - 📄 `.gradle/8.5/fileHashes/fileHashes.bin` (Unknown)
+      - 📄 `.gradle/8.5/fileHashes/fileHashes.lock` (Unknown)
+      - 📄 `.gradle/8.5/fileHashes/resourceHashesCache.bin` (Unknown)
+    - 📁 `.gradle/8.5/vcsMetadata/`
+    - 📄 `.gradle/8.5/gc.properties` (Unknown)
+  - 📁 `.gradle/8.9/`
+    - 📁 `.gradle/8.9/checksums/`
+      - 📄 `.gradle/8.9/checksums/checksums.lock` (Unknown)
+      - 📄 `.gradle/8.9/checksums/md5-checksums.bin` (Unknown)
+      - 📄 `.gradle/8.9/checksums/sha1-checksums.bin` (Unknown)
+    - 📁 `.gradle/8.9/dependencies-accessors/`
+      - 📄 `.gradle/8.9/dependencies-accessors/gc.properties` (Unknown)
+    - 📁 `.gradle/8.9/executionHistory/`
+      - 📄 `.gradle/8.9/executionHistory/executionHistory.lock` (Unknown)
+    - 📁 `.gradle/8.9/expanded/`
+    - 📁 `.gradle/8.9/fileChanges/`
+      - 📄 `.gradle/8.9/fileChanges/last-build.bin` (Unknown)
+    - 📁 `.gradle/8.9/fileHashes/`
+      - 📄 `.gradle/8.9/fileHashes/fileHashes.lock` (Unknown)
+    - 📁 `.gradle/8.9/vcsMetadata/`
+    - 📄 `.gradle/8.9/gc.properties` (Unknown)
+  - 📁 `.gradle/9.0-milestone-1/`
+    - 📁 `.gradle/9.0-milestone-1/checksums/`
+      - 📄 `.gradle/9.0-milestone-1/checksums/checksums.lock` (Unknown)
+      - 📄 `.gradle/9.0-milestone-1/checksums/md5-checksums.bin` (Unknown)
+      - 📄 `.gradle/9.0-milestone-1/checksums/sha1-checksums.bin` (Unknown)
+    - 📁 `.gradle/9.0-milestone-1/expanded/`
+    - 📁 `.gradle/9.0-milestone-1/fileChanges/`
+      - 📄 `.gradle/9.0-milestone-1/fileChanges/last-build.bin` (Unknown)
+    - 📁 `.gradle/9.0-milestone-1/fileHashes/`
+      - 📄 `.gradle/9.0-milestone-1/fileHashes/fileHashes.lock` (Unknown)
+    - 📁 `.gradle/9.0-milestone-1/vcsMetadata/`
+    - 📄 `.gradle/9.0-milestone-1/gc.properties` (Unknown)
+  - 📁 `.gradle/9.0.0/`
+    - 📁 `.gradle/9.0.0/checksums/`
+      - 📄 `.gradle/9.0.0/checksums/checksums.lock` (Unknown)
+      - 📄 `.gradle/9.0.0/checksums/md5-checksums.bin` (Unknown)
+      - 📄 `.gradle/9.0.0/checksums/sha1-checksums.bin` (Unknown)
+    - 📁 `.gradle/9.0.0/expanded/`
+    - 📁 `.gradle/9.0.0/fileChanges/`
+      - 📄 `.gradle/9.0.0/fileChanges/last-build.bin` (Unknown)
+    - 📁 `.gradle/9.0.0/fileHashes/`
+      - 📄 `.gradle/9.0.0/fileHashes/fileHashes.bin` (Unknown)
+      - 📄 `.gradle/9.0.0/fileHashes/fileHashes.lock` (Unknown)
+    - 📁 `.gradle/9.0.0/vcsMetadata/`
+    - 📄 `.gradle/9.0.0/gc.properties` (Unknown)
+  - 📁 `.gradle/buildOutputCleanup/`
+    - 📄 `.gradle/buildOutputCleanup/buildOutputCleanup.lock` (Unknown)
+    - 📄 `.gradle/buildOutputCleanup/cache.properties` (Unknown)
+    - 📄 `.gradle/buildOutputCleanup/outputFiles.bin` (Unknown)
+  - 📁 `.gradle/kotlin/`
+    - 📁 `.gradle/kotlin/errors/`
+    - 📁 `.gradle/kotlin/sessions/`
+  - 📁 `.gradle/vcs-1/`
+    - 📄 `.gradle/vcs-1/gc.properties` (Unknown)
+  - 📄 `.gradle/config.properties` (Unknown)
+  - 📄 `.gradle/file-system.probe` (Unknown)
+- 📁 `.idea/`
+  - 📁 `.idea/caches/`
+    - 📄 `.idea/caches/deviceStreaming.xml` (Unknown)
+  - 📄 `.idea/.gitignore` (Unknown)
+  - 📄 `.idea/.name` (Unknown)
+  - 📄 `.idea/AndroidProjectSystem.xml` (Unknown)
+  - 📄 `.idea/compiler.xml` (Unknown)
+  - 📄 `.idea/copilot.data.migration.agent.xml` (Unknown)
+  - 📄 `.idea/copilot.data.migration.ask.xml` (Unknown)
+  - 📄 `.idea/copilot.data.migration.ask2agent.xml` (Unknown)
+  - 📄 `.idea/copilot.data.migration.edit.xml` (Unknown)
+  - 📄 `.idea/deploymentTargetSelector.xml` (Unknown)
+  - 📄 `.idea/gradle.xml` (Unknown)
+  - 📄 `.idea/migrations.xml` (Unknown)
+  - 📄 `.idea/misc.xml` (Unknown)
+  - 📄 `.idea/runConfigurations.xml` (Unknown)
+  - 📄 `.idea/vcs.xml` (Unknown)
+  - 📄 `.idea/workspace.xml` (Unknown)
 - 📁 `.vscode/`
+  - 📄 `.vscode/project-structure.md` (Markdown)
+  - 📄 `.vscode/tasks.json` (JSON)
+- 📁 `android-kotlin-apps/`
+  - 📁 `android-kotlin-apps/assets/`
+  - 📁 `android-kotlin-apps/references/`
+  - 📁 `android-kotlin-apps/scripts/`
 - 📁 `app/`
-  - 📁 `app\src/`
-    - 📁 `app\src\main/`
-      - 📁 `app\src\main\java/`
-        - 📁 `app\src\main\java\com/`
-          - 📁 `app\src\main\java\com\motiondetector/`
-            - 📄 `app\src\main\java\com\motiondetector\MainActivity.kt` (Unknown)
-            - 📄 `app\src\main\java\com\motiondetector\MotionDetector.kt` (Unknown)
-            - 📄 `app\src\main\java\com\motiondetector\TimerManager.kt` (Unknown)
-      - 📁 `app\src\main\res/`
-        - 📁 `app\src\main\res\layout/`
-          - 📄 `app\src\main\res\layout\activity_main.xml` (Unknown)
-      - 📄 `app\src\main\AndroidManifest.xml` (Unknown)
-  - 📄 `app\build.gradle.kts` (Unknown)
-  - 📄 `app\proguard-rules.pro` (Unknown)
+  - 📁 `app/build/`
+    - 📁 `app/build/generated/`
+      - 📁 `app/build/generated/ap_generated_sources/`
+        - 📁 `app/build/generated/ap_generated_sources/debug/`
+      - 📁 `app/build/generated/data_binding_base_class_source_out/`
+        - 📁 `app/build/generated/data_binding_base_class_source_out/debug/`
+      - 📁 `app/build/generated/res/`
+        - 📁 `app/build/generated/res/pngs/`
+          - 📁 `app/build/generated/res/pngs/debug/`
+        - 📁 `app/build/generated/res/resValues/`
+          - 📁 `app/build/generated/res/resValues/debug/`
+      - 📁 `app/build/generated/updated_navigation_xml/`
+        - 📁 `app/build/generated/updated_navigation_xml/debug/`
+    - 📁 `app/build/intermediates/`
+      - 📁 `app/build/intermediates/aar_metadata_check/`
+        - 📁 `app/build/intermediates/aar_metadata_check/debug/`
+          - 📁 `app/build/intermediates/aar_metadata_check/debug/checkDebugAarMetadata/`
+      - 📁 `app/build/intermediates/annotation_processor_list/`
+        - 📁 `app/build/intermediates/annotation_processor_list/debug/`
+          - 📁 `app/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/`
+            - 📄 `app/build/intermediates/annotation_processor_list/debug/javaPreCompileDebug/annotationProcessors.json` (JSON)
+      - 📁 `app/build/intermediates/apk/`
+        - 📁 `app/build/intermediates/apk/debug/`
+          - 📄 `app/build/intermediates/apk/debug/app-debug.apk` (Unknown)
+          - 📄 `app/build/intermediates/apk/debug/output-metadata.json` (JSON)
+      - 📁 `app/build/intermediates/apk_ide_redirect_file/`
+        - 📁 `app/build/intermediates/apk_ide_redirect_file/debug/`
+          - 📁 `app/build/intermediates/apk_ide_redirect_file/debug/createDebugApkListingFileRedirect/`
+            - 📄 `app/build/intermediates/apk_ide_redirect_file/debug/createDebugApkListingFileRedirect/redirect.txt` (Unknown)
+      - 📁 `app/build/intermediates/app_metadata/`
+        - 📁 `app/build/intermediates/app_metadata/debug/`
+          - 📁 `app/build/intermediates/app_metadata/debug/writeDebugAppMetadata/`
+            - 📄 `app/build/intermediates/app_metadata/debug/writeDebugAppMetadata/app-metadata.properties` (Unknown)
+      - 📁 `app/build/intermediates/assets/`
+        - 📁 `app/build/intermediates/assets/debug/`
+          - 📁 `app/build/intermediates/assets/debug/mergeDebugAssets/`
+      - 📁 `app/build/intermediates/compatible_screen_manifest/`
+        - 📁 `app/build/intermediates/compatible_screen_manifest/debug/`
+          - 📁 `app/build/intermediates/compatible_screen_manifest/debug/createDebugCompatibleScreenManifests/`
+            - 📄 `app/build/intermediates/compatible_screen_manifest/debug/createDebugCompatibleScreenManifests/output-metadata.json` (JSON)
+      - 📁 `app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/`
+        - 📁 `app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/`
+          - 📁 `app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/processDebugResources/`
+            - 📄 `app/build/intermediates/compile_and_runtime_not_namespaced_r_class_jar/debug/processDebugResources/R.jar` (Unknown)
+      - 📁 `app/build/intermediates/compiled_navigation_res/`
+        - 📁 `app/build/intermediates/compiled_navigation_res/debug/`
+          - 📁 `app/build/intermediates/compiled_navigation_res/debug/compileDebugNavigationResources/`
+      - 📁 `app/build/intermediates/compressed_assets/`
+        - 📁 `app/build/intermediates/compressed_assets/debug/`
+          - 📁 `app/build/intermediates/compressed_assets/debug/compressDebugAssets/`
+      - 📁 `app/build/intermediates/data_binding_base_class_log_artifact/`
+        - 📁 `app/build/intermediates/data_binding_base_class_log_artifact/debug/`
+          - 📁 `app/build/intermediates/data_binding_base_class_log_artifact/debug/dataBindingGenBaseClassesDebug/`
+      - 📁 `app/build/intermediates/data_binding_dependency_artifacts/`
+        - 📁 `app/build/intermediates/data_binding_dependency_artifacts/debug/`
+          - 📁 `app/build/intermediates/data_binding_dependency_artifacts/debug/dataBindingMergeDependencyArtifactsDebug/`
+      - 📁 `app/build/intermediates/data_binding_layout_info_type_merge/`
+        - 📁 `app/build/intermediates/data_binding_layout_info_type_merge/debug/`
+          - 📁 `app/build/intermediates/data_binding_layout_info_type_merge/debug/mergeDebugResources/`
+      - 📁 `app/build/intermediates/data_binding_layout_info_type_package/`
+        - 📁 `app/build/intermediates/data_binding_layout_info_type_package/debug/`
+          - 📁 `app/build/intermediates/data_binding_layout_info_type_package/debug/packageDebugResources/`
+      - 📁 `app/build/intermediates/desugar_graph/`
+        - 📁 `app/build/intermediates/desugar_graph/debug/`
+          - 📁 `app/build/intermediates/desugar_graph/debug/dexBuilderDebug/`
+      - 📁 `app/build/intermediates/dex/`
+        - 📁 `app/build/intermediates/dex/debug/`
+          - 📁 `app/build/intermediates/dex/debug/mergeExtDexDebug/`
+            - 📄 `app/build/intermediates/dex/debug/mergeExtDexDebug/classes.dex` (Unknown)
+            - 📄 `app/build/intermediates/dex/debug/mergeExtDexDebug/classes2.dex` (Unknown)
+          - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/0/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/1/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/10/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/11/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/12/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/13/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/14/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/15/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/2/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/3/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/4/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/5/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/6/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/7/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/8/`
+            - 📁 `app/build/intermediates/dex/debug/mergeLibDexDebug/9/`
+          - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/0/`
+              - 📄 `app/build/intermediates/dex/debug/mergeProjectDexDebug/0/classes.dex` (Unknown)
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/1/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/10/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/11/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/12/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/13/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/14/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/15/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/2/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/3/`
+              - 📄 `app/build/intermediates/dex/debug/mergeProjectDexDebug/3/classes.dex` (Unknown)
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/4/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/5/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/6/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/7/`
+              - 📄 `app/build/intermediates/dex/debug/mergeProjectDexDebug/7/classes.dex` (Unknown)
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/8/`
+            - 📁 `app/build/intermediates/dex/debug/mergeProjectDexDebug/9/`
+      - 📁 `app/build/intermediates/dex_archive_input_jar_hashes/`
+        - 📁 `app/build/intermediates/dex_archive_input_jar_hashes/debug/`
+          - 📁 `app/build/intermediates/dex_archive_input_jar_hashes/debug/dexBuilderDebug/`
+            - 📄 `app/build/intermediates/dex_archive_input_jar_hashes/debug/dexBuilderDebug/out` (Unknown)
+      - 📁 `app/build/intermediates/dex_number_of_buckets_file/`
+        - 📁 `app/build/intermediates/dex_number_of_buckets_file/debug/`
+          - 📁 `app/build/intermediates/dex_number_of_buckets_file/debug/dexBuilderDebug/`
+            - 📄 `app/build/intermediates/dex_number_of_buckets_file/debug/dexBuilderDebug/out` (Unknown)
+      - 📁 `app/build/intermediates/duplicate_classes_check/`
+        - 📁 `app/build/intermediates/duplicate_classes_check/debug/`
+          - 📁 `app/build/intermediates/duplicate_classes_check/debug/checkDebugDuplicateClasses/`
+      - 📁 `app/build/intermediates/external_file_lib_dex_archives/`
+        - 📁 `app/build/intermediates/external_file_lib_dex_archives/debug/`
+          - 📁 `app/build/intermediates/external_file_lib_dex_archives/debug/desugarDebugFileDependencies/`
+      - 📁 `app/build/intermediates/external_libs_dex_archive/`
+        - 📁 `app/build/intermediates/external_libs_dex_archive/debug/`
+          - 📁 `app/build/intermediates/external_libs_dex_archive/debug/dexBuilderDebug/`
+      - 📁 `app/build/intermediates/external_libs_dex_archive_with_artifact_transforms/`
+        - 📁 `app/build/intermediates/external_libs_dex_archive_with_artifact_transforms/debug/`
+          - 📁 `app/build/intermediates/external_libs_dex_archive_with_artifact_transforms/debug/dexBuilderDebug/`
+      - 📁 `app/build/intermediates/incremental/`
+        - 📁 `app/build/intermediates/incremental/dataBindingGenBaseClassesDebug/`
+          - 📄 `app/build/intermediates/incremental/dataBindingGenBaseClassesDebug/base_builder_log.json` (JSON)
+        - 📁 `app/build/intermediates/incremental/debug/`
+          - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/`
+            - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/`
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values/values.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-af/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-af/values-af.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-am/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-am/values-am.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ar/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ar/values-ar.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-as/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-as/values-as.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-az/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-az/values-az.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+es+419/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+es+419/values-b+es+419.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+sr+Latn/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-b+sr+Latn/values-b+sr+Latn.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-be/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-be/values-be.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bg/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bg/values-bg.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bn/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bn/values-bn.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bs/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-bs/values-bs.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ca/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ca/values-ca.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-cs/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-cs/values-cs.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-da/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-da/values-da.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-de/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-de/values-de.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-el/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-el/values-el.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rAU/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rAU/values-en-rAU.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rCA/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rCA/values-en-rCA.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rGB/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rGB/values-en-rGB.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rIN/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rIN/values-en-rIN.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rXC/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-en-rXC/values-en-rXC.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es/values-es.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es-rUS/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-es-rUS/values-es-rUS.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-et/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-et/values-et.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-eu/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-eu/values-eu.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fa/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fa/values-fa.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fi/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fi/values-fi.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr/values-fr.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr-rCA/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-fr-rCA/values-fr-rCA.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gl/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gl/values-gl.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gu/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-gu/values-gu.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h320dp-port-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h320dp-port-v13/values-h320dp-port-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h360dp-land-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h360dp-land-v13/values-h360dp-land-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h480dp-land-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h480dp-land-v13/values-h480dp-land-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h550dp-port-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h550dp-port-v13/values-h550dp-port-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h720dp-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-h720dp-v13/values-h720dp-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hdpi-v4/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hdpi-v4/values-hdpi-v4.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hi/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hi/values-hi.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hr/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hr/values-hr.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hu/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hu/values-hu.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hy/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-hy/values-hy.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-in/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-in/values-in.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-is/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-is/values-is.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-it/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-it/values-it.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-iw/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-iw/values-iw.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ja/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ja/values-ja.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ka/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ka/values-ka.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kk/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kk/values-kk.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-km/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-km/values-km.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kn/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-kn/values-kn.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ko/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ko/values-ko.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ky/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ky/values-ky.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-land/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-land/values-land.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-large-v4/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-large-v4/values-large-v4.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ldltr-v21/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ldltr-v21/values-ldltr-v21.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ldrtl-v17/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ldrtl-v17/values-ldrtl-v17.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lo/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lo/values-lo.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lt/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lt/values-lt.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lv/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-lv/values-lv.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mk/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mk/values-mk.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ml/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ml/values-ml.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mn/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mn/values-mn.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mr/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-mr/values-mr.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ms/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ms/values-ms.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-my/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-my/values-my.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nb/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nb/values-nb.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ne/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ne/values-ne.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-night-v8/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-night-v8/values-night-v8.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nl/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-nl/values-nl.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-or/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-or/values-or.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pa/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pa/values-pa.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pl/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pl/values-pl.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-port/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-port/values-port.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt/values-pt.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rBR/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rBR/values-pt-rBR.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rPT/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-pt-rPT/values-pt-rPT.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ro/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ro/values-ro.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ru/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ru/values-ru.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-si/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-si/values-si.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sk/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sk/values-sk.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sl/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sl/values-sl.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-small-v4/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-small-v4/values-small-v4.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sq/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sq/values-sq.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sr/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sr/values-sr.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sv/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sv/values-sv.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw/values-sw.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw600dp-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-sw600dp-v13/values-sw600dp-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ta/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ta/values-ta.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-te/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-te/values-te.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-th/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-th/values-th.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tl/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tl/values-tl.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tr/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-tr/values-tr.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uk/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uk/values-uk.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ur/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-ur/values-ur.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uz/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-uz/values-uz.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v16/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v16/values-v16.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v17/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v17/values-v17.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v18/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v18/values-v18.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v21/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v21/values-v21.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v22/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v22/values-v22.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v23/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v23/values-v23.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v24/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v24/values-v24.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v25/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v25/values-v25.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v26/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v26/values-v26.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v28/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v28/values-v28.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v31/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-v31/values-v31.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-vi/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-vi/values-vi.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w320dp-land-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w320dp-land-v13/values-w320dp-land-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w360dp-port-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w360dp-port-v13/values-w360dp-port-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w400dp-port-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w400dp-port-v13/values-w400dp-port-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w600dp-land-v13/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-w600dp-land-v13/values-w600dp-land-v13.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-watch-v20/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-watch-v20/values-watch-v20.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-watch-v21/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-watch-v21/values-watch-v21.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-xlarge-v4/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-xlarge-v4/values-xlarge-v4.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rCN/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rCN/values-zh-rCN.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rHK/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rHK/values-zh-rHK.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rTW/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zh-rTW/values-zh-rTW.xml` (Unknown)
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zu/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merged.dir/values-zu/values-zu.xml` (Unknown)
+            - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir/`
+              - 📁 `app/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir/layout/`
+                - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/stripped.dir/layout/activity_main.xml` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/compile-file-map.properties` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug/mergeDebugResources/merger.xml` (Unknown)
+          - 📁 `app/build/intermediates/incremental/debug/packageDebugResources/`
+            - 📁 `app/build/intermediates/incremental/debug/packageDebugResources/merged.dir/`
+            - 📁 `app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir/`
+              - 📁 `app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir/layout/`
+                - 📄 `app/build/intermediates/incremental/debug/packageDebugResources/stripped.dir/layout/activity_main.xml` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug/packageDebugResources/compile-file-map.properties` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug/packageDebugResources/merger.xml` (Unknown)
+        - 📁 `app/build/intermediates/incremental/debug-mergeJavaRes/`
+          - 📁 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/`
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/+tGKFPQBDtG9u5t_a081Uw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/+zDs4yIjUhoexfnuvjDSzg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/+zQ3RFW5NzUV3nzhdfO+Pw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/19XNcxKsvFTM0DLV0JLYQw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/1voXoa+EppO5VyAX50Lpgw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/5K9XGlTwnfByC1hRnxn4Jg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/6TykHJ80Mi8asrvmetvjoA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/6Vca0O9qUTlvBQ2noWlDLA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/7_nN10Hpwoh+0hPLwca6_Q==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/7d50akNq7w6AIOTCgUj4uA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/7g12ZNZdveFXt+ju9QqKUg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/7IkkoM_28qFI7TL4Qh1hvA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/8HHEwPaEmDwXVnEqA_ZSQQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/8yAdbV_4hfH9pJ539R6vCg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/A+oCZsLib1dP+oddnNVaxw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/A71jXMQ+g5M30ApksZZJNA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/ak8zT+CTvUOgfDhU3nqZwg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/AsyCWKKSGwZuj6d4QT3DjQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/b0evdLLP0OaGGAtBuKFC5A==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/bDbQGL7+_nwPQgbU5YBKeg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/BerQN5Zj1LwhpLvO6P7HQA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/CgUAcIJCpEWX8yk37RfuCw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/cx4+Rrve4dljRKk8V+7QUA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/d+WShda1HZD_a0mFCz+LbQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/d7knD_v6__MugxushZu74Q==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/EVVNFL8n8AMi+ZqRqlF+wQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/FMUTDAr_4ja4BFjm__kXfA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/gYFJOW2+LWG0YJDOpw_zEQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/h2ixiXq9+aXrSKMEitfM5Q==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/HJSbFzf+5LEjL2fBgmM7_Q==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/hNGzqldQcJHtTFZu4TFKCA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/hQUMuaOOW2PVO0W7ssXEgg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/hvP8J3ch8iFyGGVESymqhQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/IqJwOYEBuPoD_trCNneClg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/IwrkTAFHEIUSeLSG2L3Pyg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/J0KEnn3q0t2cRMvslBbj6g==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/js2_hhDtp_P9lugBxEI6lw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/lkPluMKdIwpg0QhvCfL6MQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/M7K_Qu0aR8ZT1Eay99wABQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/Mchemj3xs6h9CkbarhGMcg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/MFqigwWrhIEmIm6qwZwguw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/n3EItinc5ogOPFTR1XzLiQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/neH_2noXskgeKZzyHqkJVQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/NLHiNRAmj5xS4jQf1JOvTA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/nOjjbt_A2DL0z8bqSb4_UA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/NXnaOuE+D6q++sXA7yJINA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/ogXUsUqPUgxb8X_LV2TSzA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/P+S6l4OrVkb_q5sfHSsmBQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/pgbFAt8ChdUNtrqja2QcCw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/QHmc43nVsxB6+9aZp0Kmiw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/rC0SUJSGvIbwH+VsXzGwDw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/RuiSO60wh01GC5uEiudiRg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/s0X_6rf0x+YkxZAekpDdHA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/s5M53DUO2roTTDGmiO2DTA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/sV8DxvITgjgnrdRdLlFq5g==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/wdwrNcSx8hKYkd2WQMDpxA==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/Wk55N+68ji4eVwa2A_t87g==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/wSzBW4Dx1sW9jbDPoVWBIw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/xf7zt0hP7i1cwIt+YNzmKg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/XOSUUEqgmg8fhMhBA5RhCQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/y5WJHVWQDzcJznHeequymg==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/YjhcFlIaguMQl+s+v+vdbw==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/YPAXWwzpRIt9YvTGVYrb7g==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/z7iS3DQKyrx_FFtX3vFtxQ==` (Unknown)
+            - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/zip-cache/zMWOObI2wZkdLeR_4s5xvA==` (Unknown)
+          - 📄 `app/build/intermediates/incremental/debug-mergeJavaRes/merge-state` (Unknown)
+        - 📁 `app/build/intermediates/incremental/mergeDebugAssets/`
+          - 📄 `app/build/intermediates/incremental/mergeDebugAssets/merger.xml` (Unknown)
+        - 📁 `app/build/intermediates/incremental/mergeDebugJniLibFolders/`
+          - 📄 `app/build/intermediates/incremental/mergeDebugJniLibFolders/merger.xml` (Unknown)
+        - 📁 `app/build/intermediates/incremental/mergeDebugShaders/`
+          - 📄 `app/build/intermediates/incremental/mergeDebugShaders/merger.xml` (Unknown)
+        - 📁 `app/build/intermediates/incremental/packageDebug/`
+          - 📁 `app/build/intermediates/incremental/packageDebug/tmp/`
+            - 📁 `app/build/intermediates/incremental/packageDebug/tmp/debug/`
+              - 📁 `app/build/intermediates/incremental/packageDebug/tmp/debug/zip-cache/`
+                - 📄 `app/build/intermediates/incremental/packageDebug/tmp/debug/zip-cache/androidResources` (Unknown)
+                - 📄 `app/build/intermediates/incremental/packageDebug/tmp/debug/zip-cache/javaResources0` (Unknown)
+              - 📄 `app/build/intermediates/incremental/packageDebug/tmp/debug/dex-renamer-state.txt` (Unknown)
+      - 📁 `app/build/intermediates/java_res/`
+        - 📁 `app/build/intermediates/java_res/debug/`
+          - 📁 `app/build/intermediates/java_res/debug/processDebugJavaRes/`
+      - 📁 `app/build/intermediates/javac/`
+        - 📁 `app/build/intermediates/javac/debug/`
+          - 📁 `app/build/intermediates/javac/debug/compileDebugJavaWithJavac/`
+            - 📁 `app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/`
+              - 📁 `app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/`
+                - 📁 `app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/motiondetector/`
+                  - 📁 `app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/motiondetector/databinding/`
+                    - 📄 `app/build/intermediates/javac/debug/compileDebugJavaWithJavac/classes/com/motiondetector/databinding/ActivityMainBinding.class` (Unknown)
+      - 📁 `app/build/intermediates/linked_resources_binary_format/`
+        - 📁 `app/build/intermediates/linked_resources_binary_format/debug/`
+          - 📁 `app/build/intermediates/linked_resources_binary_format/debug/processDebugResources/`
+            - 📄 `app/build/intermediates/linked_resources_binary_format/debug/processDebugResources/linked-resources-binary-format-debug.ap_` (Unknown)
+            - 📄 `app/build/intermediates/linked_resources_binary_format/debug/processDebugResources/output-metadata.json` (JSON)
+      - 📁 `app/build/intermediates/local_only_symbol_list/`
+        - 📁 `app/build/intermediates/local_only_symbol_list/debug/`
+          - 📁 `app/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/`
+            - 📄 `app/build/intermediates/local_only_symbol_list/debug/parseDebugLocalResources/R-def.txt` (Unknown)
+      - 📁 `app/build/intermediates/manifest_merge_blame_file/`
+        - 📁 `app/build/intermediates/manifest_merge_blame_file/debug/`
+          - 📁 `app/build/intermediates/manifest_merge_blame_file/debug/processDebugMainManifest/`
+            - 📄 `app/build/intermediates/manifest_merge_blame_file/debug/processDebugMainManifest/manifest-merger-blame-debug-report.txt` (Unknown)
+      - 📁 `app/build/intermediates/merged_java_res/`
+        - 📁 `app/build/intermediates/merged_java_res/debug/`
+          - 📁 `app/build/intermediates/merged_java_res/debug/mergeDebugJavaResource/`
+            - 📄 `app/build/intermediates/merged_java_res/debug/mergeDebugJavaResource/base.jar` (Unknown)
+      - 📁 `app/build/intermediates/merged_jni_libs/`
+        - 📁 `app/build/intermediates/merged_jni_libs/debug/`
+          - 📁 `app/build/intermediates/merged_jni_libs/debug/mergeDebugJniLibFolders/`
+      - 📁 `app/build/intermediates/merged_manifest/`
+        - 📁 `app/build/intermediates/merged_manifest/debug/`
+          - 📁 `app/build/intermediates/merged_manifest/debug/processDebugMainManifest/`
+            - 📄 `app/build/intermediates/merged_manifest/debug/processDebugMainManifest/AndroidManifest.xml` (Unknown)
+      - 📁 `app/build/intermediates/merged_manifests/`
+        - 📁 `app/build/intermediates/merged_manifests/debug/`
+          - 📁 `app/build/intermediates/merged_manifests/debug/processDebugManifest/`
+            - 📄 `app/build/intermediates/merged_manifests/debug/processDebugManifest/AndroidManifest.xml` (Unknown)
+            - 📄 `app/build/intermediates/merged_manifests/debug/processDebugManifest/output-metadata.json` (JSON)
+      - 📁 `app/build/intermediates/merged_native_libs/`
+        - 📁 `app/build/intermediates/merged_native_libs/debug/`
+          - 📁 `app/build/intermediates/merged_native_libs/debug/mergeDebugNativeLibs/`
+      - 📁 `app/build/intermediates/merged_res/`
+        - 📁 `app/build/intermediates/merged_res/debug/`
+          - 📁 `app/build/intermediates/merged_res/debug/mergeDebugResources/`
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/layout_activity_main.xml.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values_values.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-af_values-af.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-am_values-am.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ar_values-ar.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-as_values-as.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-az_values-az.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-b+es+419_values-b+es+419.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-b+sr+Latn_values-b+sr+Latn.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-be_values-be.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-bg_values-bg.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-bn_values-bn.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-bs_values-bs.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ca_values-ca.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-cs_values-cs.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-da_values-da.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-de_values-de.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-el_values-el.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rAU_values-en-rAU.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rCA_values-en-rCA.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rGB_values-en-rGB.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rIN_values-en-rIN.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-en-rXC_values-en-rXC.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-es_values-es.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-es-rUS_values-es-rUS.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-et_values-et.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-eu_values-eu.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-fa_values-fa.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-fi_values-fi.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-fr_values-fr.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-fr-rCA_values-fr-rCA.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-gl_values-gl.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-gu_values-gu.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-h320dp-port-v13_values-h320dp-port-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-h360dp-land-v13_values-h360dp-land-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-h480dp-land-v13_values-h480dp-land-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-h550dp-port-v13_values-h550dp-port-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-h720dp-v13_values-h720dp-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-hdpi-v4_values-hdpi-v4.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-hi_values-hi.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-hr_values-hr.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-hu_values-hu.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-hy_values-hy.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-in_values-in.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-is_values-is.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-it_values-it.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-iw_values-iw.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ja_values-ja.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ka_values-ka.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-kk_values-kk.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-km_values-km.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-kn_values-kn.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ko_values-ko.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ky_values-ky.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-land_values-land.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-large-v4_values-large-v4.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ldltr-v21_values-ldltr-v21.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ldrtl-v17_values-ldrtl-v17.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-lo_values-lo.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-lt_values-lt.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-lv_values-lv.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-mk_values-mk.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ml_values-ml.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-mn_values-mn.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-mr_values-mr.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ms_values-ms.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-my_values-my.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-nb_values-nb.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ne_values-ne.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-night-v8_values-night-v8.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-nl_values-nl.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-or_values-or.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-pa_values-pa.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-pl_values-pl.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-port_values-port.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-pt_values-pt.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-pt-rBR_values-pt-rBR.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-pt-rPT_values-pt-rPT.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ro_values-ro.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ru_values-ru.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-si_values-si.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-sk_values-sk.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-sl_values-sl.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-small-v4_values-small-v4.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-sq_values-sq.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-sr_values-sr.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-sv_values-sv.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-sw_values-sw.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-sw600dp-v13_values-sw600dp-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ta_values-ta.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-te_values-te.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-th_values-th.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-tl_values-tl.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-tr_values-tr.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-uk_values-uk.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-ur_values-ur.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-uz_values-uz.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v16_values-v16.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v17_values-v17.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v18_values-v18.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v21_values-v21.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v22_values-v22.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v23_values-v23.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v24_values-v24.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v25_values-v25.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v26_values-v26.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v28_values-v28.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-v31_values-v31.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-vi_values-vi.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-w320dp-land-v13_values-w320dp-land-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-w360dp-port-v13_values-w360dp-port-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-w400dp-port-v13_values-w400dp-port-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-w600dp-land-v13_values-w600dp-land-v13.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-watch-v20_values-watch-v20.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-watch-v21_values-watch-v21.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-xlarge-v4_values-xlarge-v4.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-zh-rCN_values-zh-rCN.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-zh-rHK_values-zh-rHK.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-zh-rTW_values-zh-rTW.arsc.flat` (Unknown)
+            - 📄 `app/build/intermediates/merged_res/debug/mergeDebugResources/values-zu_values-zu.arsc.flat` (Unknown)
+      - 📁 `app/build/intermediates/merged_res_blame_folder/`
+        - 📁 `app/build/intermediates/merged_res_blame_folder/debug/`
+          - 📁 `app/build/intermediates/merged_res_blame_folder/debug/mergeDebugResources/`
+      - 📁 `app/build/intermediates/merged_shaders/`
+        - 📁 `app/build/intermediates/merged_shaders/debug/`
+          - 📁 `app/build/intermediates/merged_shaders/debug/mergeDebugShaders/`
+      - 📁 `app/build/intermediates/merged_test_only_native_libs/`
+        - 📁 `app/build/intermediates/merged_test_only_native_libs/debug/`
+          - 📁 `app/build/intermediates/merged_test_only_native_libs/debug/mergeDebugNativeLibs/`
+      - 📁 `app/build/intermediates/mixed_scope_dex_archive/`
+        - 📁 `app/build/intermediates/mixed_scope_dex_archive/debug/`
+          - 📁 `app/build/intermediates/mixed_scope_dex_archive/debug/dexBuilderDebug/`
+      - 📁 `app/build/intermediates/navigation_json/`
+        - 📁 `app/build/intermediates/navigation_json/debug/`
+          - 📁 `app/build/intermediates/navigation_json/debug/extractDeepLinksDebug/`
+            - 📄 `app/build/intermediates/navigation_json/debug/extractDeepLinksDebug/navigation.json` (JSON)
+      - 📁 `app/build/intermediates/nested_resources_validation_report/`
+        - 📁 `app/build/intermediates/nested_resources_validation_report/debug/`
+          - 📁 `app/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/`
+            - 📄 `app/build/intermediates/nested_resources_validation_report/debug/generateDebugResources/nestedResourcesValidationReport.txt` (Unknown)
+      - 📁 `app/build/intermediates/packaged_manifests/`
+        - 📁 `app/build/intermediates/packaged_manifests/debug/`
+          - 📁 `app/build/intermediates/packaged_manifests/debug/processDebugManifestForPackage/`
+            - 📄 `app/build/intermediates/packaged_manifests/debug/processDebugManifestForPackage/AndroidManifest.xml` (Unknown)
+            - 📄 `app/build/intermediates/packaged_manifests/debug/processDebugManifestForPackage/output-metadata.json` (JSON)
+      - 📁 `app/build/intermediates/packaged_res/`
+        - 📁 `app/build/intermediates/packaged_res/debug/`
+          - 📁 `app/build/intermediates/packaged_res/debug/packageDebugResources/`
+            - 📁 `app/build/intermediates/packaged_res/debug/packageDebugResources/layout/`
+              - 📄 `app/build/intermediates/packaged_res/debug/packageDebugResources/layout/activity_main.xml` (Unknown)
+      - 📁 `app/build/intermediates/project_dex_archive/`
+        - 📁 `app/build/intermediates/project_dex_archive/debug/`
+          - 📁 `app/build/intermediates/project_dex_archive/debug/dexBuilderDebug/`
+      - 📁 `app/build/intermediates/runtime_symbol_list/`
+        - 📁 `app/build/intermediates/runtime_symbol_list/debug/`
+          - 📁 `app/build/intermediates/runtime_symbol_list/debug/processDebugResources/`
+            - 📄 `app/build/intermediates/runtime_symbol_list/debug/processDebugResources/R.txt` (Unknown)
+      - 📁 `app/build/intermediates/signing_config_versions/`
+        - 📁 `app/build/intermediates/signing_config_versions/debug/`
+          - 📁 `app/build/intermediates/signing_config_versions/debug/writeDebugSigningConfigVersions/`
+            - 📄 `app/build/intermediates/signing_config_versions/debug/writeDebugSigningConfigVersions/signing-config-versions.json` (JSON)
+      - 📁 `app/build/intermediates/source_set_path_map/`
+        - 📁 `app/build/intermediates/source_set_path_map/debug/`
+          - 📁 `app/build/intermediates/source_set_path_map/debug/mapDebugSourceSetPaths/`
+            - 📄 `app/build/intermediates/source_set_path_map/debug/mapDebugSourceSetPaths/file-map.txt` (Unknown)
+      - 📁 `app/build/intermediates/stable_resource_ids_file/`
+        - 📁 `app/build/intermediates/stable_resource_ids_file/debug/`
+          - 📁 `app/build/intermediates/stable_resource_ids_file/debug/processDebugResources/`
+            - 📄 `app/build/intermediates/stable_resource_ids_file/debug/processDebugResources/stableIds.txt` (Unknown)
+      - 📁 `app/build/intermediates/stripped_native_libs/`
+        - 📁 `app/build/intermediates/stripped_native_libs/debug/`
+          - 📁 `app/build/intermediates/stripped_native_libs/debug/stripDebugDebugSymbols/`
+      - 📁 `app/build/intermediates/sub_project_dex_archive/`
+        - 📁 `app/build/intermediates/sub_project_dex_archive/debug/`
+          - 📁 `app/build/intermediates/sub_project_dex_archive/debug/dexBuilderDebug/`
+      - 📁 `app/build/intermediates/symbol_list_with_package_name/`
+        - 📁 `app/build/intermediates/symbol_list_with_package_name/debug/`
+          - 📁 `app/build/intermediates/symbol_list_with_package_name/debug/processDebugResources/`
+            - 📄 `app/build/intermediates/symbol_list_with_package_name/debug/processDebugResources/package-aware-r.txt` (Unknown)
+      - 📁 `app/build/intermediates/validate_signing_config/`
+        - 📁 `app/build/intermediates/validate_signing_config/debug/`
+          - 📁 `app/build/intermediates/validate_signing_config/debug/validateSigningDebug/`
+    - 📁 `app/build/kotlin/`
+      - 📁 `app/build/kotlin/compileDebugKotlin/`
+        - 📁 `app/build/kotlin/compileDebugKotlin/cacheable/`
+          - 📁 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/`
+            - 📁 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/`
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab_i.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.keystream.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/inputs/source-to-output.tab.values.at` (Unknown)
+            - 📁 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/`
+              - 📁 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/`
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab_i.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.keystream.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-attributes.tab.values.at` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab_i.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.keystream.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/class-fq-name-to-source.tab.values.at` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab_i.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.keystream.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/internal-name-to-source.tab.values.at` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab_i.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.keystream.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/proto.tab.values.at` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab_i.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.keystream.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/source-to-classes.tab.values.at` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab_i.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.keystream.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/subtypes.tab.values.at` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab_i.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.keystream.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.len` (Unknown)
+                - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/jvm/kotlin/supertypes.tab.values.at` (Unknown)
+            - 📁 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/`
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/counters.tab` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab_i.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.keystream.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/file-to-id.tab.values.at` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab_i.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.keystream.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/id-to-file.tab.values.at` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab_i.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.keystream.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.len` (Unknown)
+              - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/caches-jvm/lookups/lookups.tab.values.at` (Unknown)
+          - 📄 `app/build/kotlin/compileDebugKotlin/cacheable/last-build.bin` (Unknown)
+        - 📁 `app/build/kotlin/compileDebugKotlin/classpath-snapshot/`
+          - 📄 `app/build/kotlin/compileDebugKotlin/classpath-snapshot/shrunk-classpath-snapshot.bin` (Unknown)
+        - 📁 `app/build/kotlin/compileDebugKotlin/local-state/`
+          - 📄 `app/build/kotlin/compileDebugKotlin/local-state/build-history.bin` (Unknown)
+    - 📁 `app/build/outputs/`
+      - 📁 `app/build/outputs/apk/`
+        - 📁 `app/build/outputs/apk/debug/`
+          - 📄 `app/build/outputs/apk/debug/app-debug.apk` (Unknown)
+          - 📄 `app/build/outputs/apk/debug/output-metadata.json` (JSON)
+      - 📁 `app/build/outputs/logs/`
+        - 📄 `app/build/outputs/logs/manifest-merger-debug-report.txt` (Unknown)
+    - 📁 `app/build/tmp/`
+      - 📁 `app/build/tmp/compileDebugJavaWithJavac/`
+        - 📄 `app/build/tmp/compileDebugJavaWithJavac/previous-compilation-data.bin` (Unknown)
+      - 📁 `app/build/tmp/kotlin-classes/`
+        - 📁 `app/build/tmp/kotlin-classes/debug/`
+          - 📁 `app/build/tmp/kotlin-classes/debug/com/`
+            - 📁 `app/build/tmp/kotlin-classes/debug/com/motiondetector/`
+              - 📄 `app/build/tmp/kotlin-classes/debug/com/motiondetector/MainActivity.class` (Unknown)
+              - 📄 `app/build/tmp/kotlin-classes/debug/com/motiondetector/MainActivity$Companion.class` (Unknown)
+              - 📄 `app/build/tmp/kotlin-classes/debug/com/motiondetector/MainActivity$onCreate$1.class` (Unknown)
+              - 📄 `app/build/tmp/kotlin-classes/debug/com/motiondetector/MotionDetector.class` (Unknown)
+              - 📄 `app/build/tmp/kotlin-classes/debug/com/motiondetector/TimerManager.class` (Unknown)
+              - 📄 `app/build/tmp/kotlin-classes/debug/com/motiondetector/TimerManager$timerRunnable$1.class` (Unknown)
+          - 📁 `app/build/tmp/kotlin-classes/debug/META-INF/`
+            - 📄 `app/build/tmp/kotlin-classes/debug/META-INF/app_debug.kotlin_module` (Unknown)
+  - 📁 `app/src/`
+    - 📁 `app/src/main/`
+      - 📁 `app/src/main/java/`
+        - 📁 `app/src/main/java/com/`
+          - 📁 `app/src/main/java/com/motiondetector/`
+            - 📄 `app/src/main/java/com/motiondetector/MainActivity.kt` (Unknown)
+            - 📄 `app/src/main/java/com/motiondetector/MotionDetector.kt` (Unknown)
+            - 📄 `app/src/main/java/com/motiondetector/TimerManager.kt` (Unknown)
+      - 📁 `app/src/main/res/`
+        - 📁 `app/src/main/res/layout/`
+          - 📄 `app/src/main/res/layout/activity_main.xml` (Unknown)
+      - 📄 `app/src/main/AndroidManifest.xml` (Unknown)
+  - 📄 `app/build.gradle.kts` (Unknown)
+  - 📄 `app/proguard-rules.pro` (Unknown)
+- 📁 `build/`
+  - 📁 `build/reports/`
+    - 📁 `build/reports/problems/`
+      - 📄 `build/reports/problems/problems-report.html` (HTML)
+- 📁 `gradle/`
+  - 📁 `gradle/wrapper/`
+    - 📄 `gradle/wrapper/gradle-wrapper.jar` (Unknown)
+    - 📄 `gradle/wrapper/gradle-wrapper.properties` (Unknown)
+- 📁 `lib/`
+  - 📄 `lib/build.gradle.kts` (Unknown)
+- 📄 `_addglm.ps1` (Unknown)
+- 📄 `_remove_glm.ps1` (Unknown)
 - 📄 `.gitignore` (Unknown)
+- 📄 `.mcp.json` (JSON)
+- 📄 `build-and-install.bat` (Unknown)
+- 📄 `build-and-install.sh` (Unknown)
 - 📄 `build.gradle.kts` (Unknown)
+- 📄 `CLAUDE.md` (Markdown)
 - 📄 `gradle.properties` (Unknown)
-- 📄 `gradle.zip` (Unknown)
+- 📄 `gradlew` (Unknown)
+- 📄 `gradlew.bat` (Unknown)
+- 📄 `local.properties` (Unknown)
+- 📄 `package.json` (JSON)
+- 📄 `README_DEV.md` (Markdown)
 - 📄 `README.md` (Markdown)
 - 📄 `settings.gradle.kts` (Unknown)
+- 📄 `SETUP.md` (Markdown)
 
 ---
-Last updated: 2025-11-15T12:25:20.851Z
+Last updated: 2025-11-15T13:44:47.610Z
