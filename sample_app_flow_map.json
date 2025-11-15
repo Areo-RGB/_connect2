@@ -1,0 +1,210 @@
+{
+  "package": "com.motiondetector",
+  "timestamp": 1700000000,
+  "device": "demo_device",
+  "screens": [
+    {
+      "screen_name": "MainActivity",
+      "elements": [
+        {
+          "type": "button",
+          "class_name": "android.widget.Button",
+          "text": "Start Detection",
+          "resource_id": "com.motiondetector:id/startStopButton",
+          "content_description": "",
+          "coordinates": {
+            "top_left": {"x": 540, "y": 1200},
+            "bottom_right": {"x": 1020, "y": 1280},
+            "center": {"x": 780, "y": 1240},
+            "width": 480,
+            "height": 80,
+            "area": 38400
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[540,1200][1020,1280]",
+          "element_id": "element_001"
+        },
+        {
+          "type": "button",
+          "class_name": "android.widget.Button",
+          "text": "Open Lobby",
+          "resource_id": "com.motiondetector:id/openLobbyButton",
+          "content_description": "",
+          "coordinates": {
+            "top_left": {"x": 540, "y": 1300},
+            "bottom_right": {"x": 1020, "y": 1380},
+            "center": {"x": 780, "y": 1340},
+            "width": 480,
+            "height": 80,
+            "area": 38400
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[540,1300][1020,1380]",
+          "element_id": "element_002"
+        },
+        {
+          "type": "slider",
+          "class_name": "android.widget.SeekBar",
+          "text": "",
+          "resource_id": "com.motiondetector:id/sensitivitySlider",
+          "content_description": "Motion sensitivity",
+          "coordinates": {
+            "top_left": {"x": 100, "y": 400},
+            "bottom_right": {"x": 980, "y": 450},
+            "center": {"x": 540, "y": 425},
+            "width": 880,
+            "height": 50,
+            "area": 44000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[100,400][980,450]",
+          "element_id": "element_003"
+        },
+        {
+          "type": "slider",
+          "class_name": "android.widget.SeekBar",
+          "text": "",
+          "resource_id": "com.motiondetector:id/fpsSlider",
+          "content_description": "Target FPS",
+          "coordinates": {
+            "top_left": {"x": 100, "y": 500},
+            "bottom_right": {"x": 980, "y": 550},
+            "center": {"x": 540, "y": 525},
+            "width": 880,
+            "height": 50,
+            "area": 44000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[100,500][980,550]",
+          "element_id": "element_004"
+        },
+        {
+          "type": "slider",
+          "class_name": "android.widget.SeekBar",
+          "text": "",
+          "resource_id": "com.motiondetector:id/thresholdSlider",
+          "content_description": "Motion threshold",
+          "coordinates": {
+            "top_left": {"x": 100, "y": 600},
+            "bottom_right": {"x": 980, "y": 650},
+            "center": {"x": 540, "y": 625},
+            "width": 880,
+            "height": 50,
+            "area": 44000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[100,600][980,650]",
+          "element_id": "element_005"
+        },
+        {
+          "type": "dropdown",
+          "class_name": "android.widget.Spinner",
+          "text": "",
+          "resource_id": "com.motiondetector:id/cameraSelector",
+          "content_description": "Camera selection",
+          "coordinates": {
+            "top_left": {"x": 100, "y": 700},
+            "bottom_right": {"x": 500, "y": 750},
+            "center": {"x": 300, "y": 725},
+            "width": 400,
+            "height": 50,
+            "area": 20000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[100,700][500,750]",
+          "element_id": "element_006"
+        },
+        {
+          "type": "dropdown",
+          "class_name": "android.widget.Spinner",
+          "text": "",
+          "resource_id": "com.motiondetector:id/resolutionSelector",
+          "content_description": "Resolution selection",
+          "coordinates": {
+            "top_left": {"x": 580, "y": 700},
+            "bottom_right": {"x": 980, "y": 750},
+            "center": {"x": 780, "y": 725},
+            "width": 400,
+            "height": 50,
+            "area": 20000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[580,700][980,750]",
+          "element_id": "element_007"
+        },
+        {
+          "type": "slider",
+          "class_name": "android.widget.SeekBar",
+          "text": "",
+          "resource_id": "com.motiondetector:id/tripwirePositionSlider",
+          "content_description": "Tripwire position",
+          "coordinates": {
+            "top_left": {"x": 100, "y": 800},
+            "bottom_right": {"x": 980, "y": 850},
+            "center": {"x": 540, "y": 825},
+            "width": 880,
+            "height": 50,
+            "area": 44000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[100,800][980,850]",
+          "element_id": "element_008"
+        },
+        {
+          "type": "slider",
+          "class_name": "android.widget.SeekBar",
+          "text": "",
+          "resource_id": "com.motiondetector:id/tripwireWidthSlider",
+          "content_description": "Tripwire width",
+          "coordinates": {
+            "top_left": {"x": 100, "y": 900},
+            "bottom_right": {"x": 980, "y": 950},
+            "center": {"x": 540, "y": 925},
+            "width": 880,
+            "height": 50,
+            "area": 44000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[100,900][980,950]",
+          "element_id": "element_009"
+        },
+        {
+          "type": "slider",
+          "class_name": "android.widget.SeekBar",
+          "text": "",
+          "resource_id": "com.motiondetector:id/delaySlider",
+          "content_description": "Detection delay",
+          "coordinates": {
+            "top_left": {"x": 100, "y": 1000},
+            "bottom_right": {"x": 980, "y": 1050},
+            "center": {"x": 540, "y": 1025},
+            "width": 880,
+            "height": 50,
+            "area": 44000
+          },
+          "clickable": true,
+          "enabled": true,
+          "bounds": "[100,1000][980,1050]",
+          "element_id": "element_010"
+        }
+      ],
+      "activity_name": ".MainActivity"
+    }
+  ],
+  "summary": {
+    "total_screens": 1,
+    "total_elements": 10,
+    "buttons": 2,
+    "sliders": 7,
+    "interactive_elements": 9
+  }
+}

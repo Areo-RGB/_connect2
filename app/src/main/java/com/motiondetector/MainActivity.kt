@@ -94,6 +94,7 @@ class MainActivity : AppCompatActivity() {
     private var splitEventSent = false
     private var finishEventSent = false
     private val triggeredSplitMarkers = mutableSetOf<String>()
+    private var roleWarningShown = false
 
     // Tripwire state
     private var tripwirePosition: Float = 0.5f // 50%
@@ -632,9 +633,17 @@ class MainActivity : AppCompatActivity() {
 
         val controller = LobbySessionManager.timingController
         val role = controller?.currentRole()
-        if (controller == null || role == null) {
+        if (controller == null) {
             handleStandaloneMotion(motionDetected)
+            return
+        }
+
+        if (role == null) {
+            maybeShowMissingRoleToast()
+            handleStandaloneMotion(motionDetected)
+            return
         } else {
+            roleWarningShown = false
             handleDistributedMotion(motionDetected, role)
         }
     }
@@ -726,6 +735,18 @@ class MainActivity : AppCompatActivity() {
         }
 
         updateDistributedStatus(role)
+    }
+
+    private fun maybeShowMissingRoleToast() {
+        if (roleWarningShown) return
+        roleWarningShown = true
+        runOnUiThread {
+            Toast.makeText(
+                this,
+                "Assign a role in the lobby before using distributed detection.",
+                Toast.LENGTH_LONG
+            ).show()
+        }
     }
 
     private fun updateDistributedStatus(role: DeviceRole) {

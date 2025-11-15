@@ -547,7 +547,7 @@ class LobbyActivity : AppCompatActivity() {
                     appendLog(getString(R.string.lan_discovery_found, payload.hostIp))
                     pendingLanDiscovery = payload
                     binding.joinCodeInput.setText(payload.sessionCode)
-                    toast("Code filled. Tap Join Lobby to connect over LAN.")
+                    handleJoinFlow()
                 }
             }
         }
