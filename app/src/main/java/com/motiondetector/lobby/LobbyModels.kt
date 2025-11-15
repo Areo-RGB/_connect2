@@ -122,5 +122,11 @@ data class DetectionControlPayload(
     val active: Boolean
 )
 
+@Serializable
+data class LanHelloPayload(
+    val deviceId: String,
+    val nickname: String? = null
+)
+
 fun DeviceRole.displayNameRes(): Int = displayNameRes
 

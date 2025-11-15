@@ -4,6 +4,7 @@ import com.motiondetector.lobby.LaunchDetectorPayload
 import com.motiondetector.lobby.TimingEventPayload
 import com.motiondetector.lobby.TimingEventRequestPayload
 import com.motiondetector.lobby.DetectionControlPayload
+import com.motiondetector.lobby.LanHelloPayload
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.decodeFromString
 import kotlinx.serialization.encodeToString
@@ -14,7 +15,8 @@ enum class LanMessageType {
     TIMING_EVENT,
     LAUNCH_DETECTOR,
     TIMING_REQUEST,
-    DETECTION_CONTROL
+    DETECTION_CONTROL,
+    SESSION_HELLO
 }
 
 @Serializable
@@ -23,7 +25,8 @@ data class LanEnvelope(
     val timing: TimingEventPayload? = null,
     val launch: LaunchDetectorPayload? = null,
     val timingRequest: TimingEventRequestPayload? = null,
-    val detection: DetectionControlPayload? = null
+    val detection: DetectionControlPayload? = null,
+    val hello: LanHelloPayload? = null
 )
 
 object LanMessageCodec {
@@ -43,6 +46,9 @@ object LanMessageCodec {
 
     fun encodeDetectionControl(payload: DetectionControlPayload): String =
         json.encodeToString(LanEnvelope(type = LanMessageType.DETECTION_CONTROL, detection = payload))
+
+    fun encodeHello(payload: LanHelloPayload): String =
+        json.encodeToString(LanEnvelope(type = LanMessageType.SESSION_HELLO, hello = payload))
 
     fun decode(raw: String): LanEnvelope? =
         runCatching { json.decodeFromString<LanEnvelope>(raw) }.getOrNull()

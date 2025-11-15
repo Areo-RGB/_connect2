@@ -275,6 +275,12 @@ class LobbyRepository(
 
     fun selfId(): String? = selfDeviceId
 
+    fun registerLanParticipant(deviceId: String, lanReady: Boolean = true) {
+        upsertParticipant(deviceId) { current ->
+            (current ?: ParticipantState(deviceId = deviceId)).copy(lanReady = lanReady)
+        }
+    }
+
     fun beginOfflineHostSession(hostDeviceId: String) {
         close()
         selfDeviceId = hostDeviceId

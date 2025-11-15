@@ -25,6 +25,7 @@ import com.motiondetector.lobby.TimingEventType
 import com.motiondetector.lobby.TimingTransport
 import com.motiondetector.lobby.TimingEventRequestPayload
 import com.motiondetector.lobby.DetectionControlPayload
+import com.motiondetector.lobby.LanHelloPayload
 import com.motiondetector.network.LanInfoProvider
 import com.motiondetector.network.LanSocketClient
 import com.motiondetector.network.LanSocketServer
@@ -173,7 +174,7 @@ class LobbyActivity : AppCompatActivity() {
         }
 
         val discovery = pendingLanDiscovery
-        if (currentSyncMode == SyncMode.LAN && discovery?.sessionCode == code) {
+        if (discovery?.sessionCode == code) {
             appendLog("Joining LAN-only session via discovery payload.")
             toast("Connecting via LAN beacon.")
             startOfflineJoinSession(discovery)
@@ -190,7 +191,7 @@ class LobbyActivity : AppCompatActivity() {
             joined
         } catch (error: Exception) {
             val fallbackDiscovery = pendingLanDiscovery
-            if (currentSyncMode == SyncMode.LAN && fallbackDiscovery?.sessionCode == code) {
+            if (fallbackDiscovery?.sessionCode == code) {
                 appendLog("Supabase unreachable. Joining LAN-only session via discovery.")
                 toast("Supabase offline. Joining via LAN beacon.")
                 startOfflineJoinSession(fallbackDiscovery)
@@ -307,6 +308,7 @@ class LobbyActivity : AppCompatActivity() {
                 binding.lanStatusText.text = "LAN connected to $hostIp:$port"
                 appendLog("LAN connection established")
                 lifecycleScope.launch {
+                    sendLanHello()
                     lobbyRepository.notifyLanReady(
                         deviceId = deviceId,
                         ip = lanInfoProvider.getLocalIpAddress()
@@ -512,6 +514,12 @@ class LobbyActivity : AppCompatActivity() {
                     lifecycleScope.launch { lobbyRepository.emitDetectionControl(detection.active) }
                 }
             }
+            LanMessageType.SESSION_HELLO -> {
+                envelope.hello?.let { hello ->
+                    appendLog("Device ${hello.deviceId} connected over LAN (hello).")
+                    lobbyRepository.registerLanParticipant(hello.deviceId)
+                }
+            }
         }
     }
 
@@ -539,7 +547,7 @@ class LobbyActivity : AppCompatActivity() {
                     appendLog(getString(R.string.lan_discovery_found, payload.hostIp))
                     pendingLanDiscovery = payload
                     binding.joinCodeInput.setText(payload.sessionCode)
-                    handleJoinFlow()
+                    toast("Code filled. Tap Join Lobby to connect over LAN.")
                 }
             }
         }
@@ -588,6 +596,16 @@ class LobbyActivity : AppCompatActivity() {
         } else {
             lanSocketClient?.send(serialized)
         }
+    }
+
+    private suspend fun sendLanHello() {
+        if (lobbyRepository.isHost()) return
+        val serialized = LanMessageCodec.encodeHello(
+            LanHelloPayload(
+                deviceId = deviceId
+            )
+        )
+        lanSocketClient?.send(serialized)
     }
 
     private suspend fun sendLanTimingRequest(payload: TimingEventRequestPayload) {
