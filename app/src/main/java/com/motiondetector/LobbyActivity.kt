@@ -36,6 +36,7 @@ import com.motiondetector.network.LanDiscoveryPayload
 import kotlinx.coroutines.CompletableDeferred
 import kotlinx.coroutines.launch
 import kotlinx.coroutines.flow.collect
+import kotlin.random.Random
 
 class LobbyActivity : AppCompatActivity() {
 
@@ -48,6 +49,8 @@ class LobbyActivity : AppCompatActivity() {
     private val lanDiscoveryListener = LanDiscoveryListener()
     private var currentSession: LobbySession? = null
     private var isHost = false
+    private var offlineLobby = false
+    private var pendingLanDiscovery: LanDiscoveryPayload? = null
     private val deviceId by lazy { DeviceIdProvider.getDeviceId(this) }
     private lateinit var participantAdapter: ParticipantRoleAdapter
     private var currentSyncMode = SyncMode.LAN
@@ -126,18 +129,26 @@ class LobbyActivity : AppCompatActivity() {
         }
 
         val session = try {
-            lobbyRepository.createLobby(
+            val created = lobbyRepository.createLobby(
                 hostDeviceId = deviceId,
                 hostIp = hostIp,
                 lanPort = LAN_PORT
             )
+            offlineLobby = false
+            created
         } catch (error: Exception) {
-            val friendly = when (error) {
-                is HttpRequestException -> "Supabase unreachable. Connect to the internet for discovery."
-                else -> "Failed to create lobby: ${error.message ?: error::class.java.simpleName}"
+            if (currentSyncMode == SyncMode.LAN) {
+                appendLog("Supabase unreachable. Falling back to LAN-only hosting.")
+                toast("Supabase offline. Hosting over LAN only.")
+                startOfflineHostLobby(hostIp)
+            } else {
+                val friendly = when (error) {
+                    is HttpRequestException -> "Supabase unreachable. Connect to the internet for discovery."
+                    else -> "Failed to create lobby: ${error.message ?: error::class.java.simpleName}"
+                }
+                appendLog(friendly)
+                toast(friendly)
             }
-            appendLog(friendly)
-            toast(friendly)
             return
         }
         currentSession = session
@@ -161,13 +172,41 @@ class LobbyActivity : AppCompatActivity() {
             return
         }
 
-        val session = lobbyRepository.joinLobby(
-            sessionCode = code,
-            deviceId = deviceId,
-            localIp = lanInfoProvider.getLocalIpAddress()
-        )
+        val discovery = pendingLanDiscovery
+        if (currentSyncMode == SyncMode.LAN && discovery?.sessionCode == code) {
+            appendLog("Joining LAN-only session via discovery payload.")
+            toast("Connecting via LAN beacon.")
+            startOfflineJoinSession(discovery)
+            return
+        }
+
+        val session = try {
+            val joined = lobbyRepository.joinLobby(
+                sessionCode = code,
+                deviceId = deviceId,
+                localIp = lanInfoProvider.getLocalIpAddress()
+            )
+            offlineLobby = false
+            joined
+        } catch (error: Exception) {
+            val fallbackDiscovery = pendingLanDiscovery
+            if (currentSyncMode == SyncMode.LAN && fallbackDiscovery?.sessionCode == code) {
+                appendLog("Supabase unreachable. Joining LAN-only session via discovery.")
+                toast("Supabase offline. Joining via LAN beacon.")
+                startOfflineJoinSession(fallbackDiscovery)
+            } else {
+                val friendly = when (error) {
+                    is HttpRequestException -> "Supabase unreachable. Confirm the host has internet access."
+                    else -> "Failed to join lobby: ${error.message ?: error::class.java.simpleName}"
+                }
+                appendLog(friendly)
+                toast(friendly)
+            }
+            return
+        }
         currentSession = session
         isHost = false
+        pendingLanDiscovery = null
         binding.syncModeGroup.isEnabled = false
         binding.sessionCodeText.text = "Session Code: ${session.sessionCode}"
         appendLog("Joined lobby ${session.sessionCode}. Waiting for host LAN details...")
@@ -208,6 +247,52 @@ class LobbyActivity : AppCompatActivity() {
         )
         appendLog("Broadcasting LAN lobby ${session.sessionCode} on $hostIp:${session.lanPort}")
     }
+
+    private fun startOfflineHostLobby(hostIp: String) {
+        offlineLobby = true
+        lobbyRepository.beginOfflineHostSession(deviceId)
+        val session = LobbySession(
+            sessionCode = generateOfflineSessionCode(),
+            isHost = true,
+            hostLocalIp = hostIp,
+            lanPort = LAN_PORT
+        )
+        currentSession = session
+        currentSyncMode = SyncMode.LAN
+        binding.lanModeButton.isChecked = true
+        binding.syncModeGroup.isEnabled = false
+        isHost = true
+        binding.sessionCodeText.text = "Session Code: ${session.sessionCode}"
+        binding.clientCountText.text = "Connected clients: 0"
+        appendLog("Hosting LAN-only lobby ${session.sessionCode}. Devices must use LAN discovery.")
+        startLanServer()
+        startLanDiscoveryBroadcast(session)
+    }
+
+    private fun startOfflineJoinSession(payload: LanDiscoveryPayload) {
+        offlineLobby = true
+        pendingLanDiscovery = null
+        lobbyRepository.beginOfflineClientSession(deviceId)
+        currentSyncMode = SyncMode.LAN
+        binding.lanModeButton.isChecked = true
+        binding.syncModeGroup.isEnabled = false
+        val session = LobbySession(
+            sessionCode = payload.sessionCode,
+            isHost = false,
+            hostLocalIp = payload.hostIp,
+            lanPort = payload.lanPort
+        )
+        currentSession = session
+        isHost = false
+        binding.sessionCodeText.text = "Session Code: ${session.sessionCode}"
+        appendLog("Connected to LAN-only lobby ${session.sessionCode}.")
+        payload.hostIp.let { hostIp ->
+            connectLanClient(hostIp, payload.lanPort)
+        }
+    }
+
+    private fun generateOfflineSessionCode(): String =
+        Random.nextInt(0, 10000).toString().padStart(4, '0')
 
     private fun connectLanClient(hostIp: String, port: Int) {
         if (lanSocketClient != null || currentSyncMode != SyncMode.LAN) return
@@ -356,6 +441,11 @@ class LobbyActivity : AppCompatActivity() {
                 binding.supabaseModeButton.isChecked = currentSyncMode == SyncMode.SUPABASE
                 return@setOnCheckedChangeListener
             }
+            if (offlineLobby && checkedId == binding.supabaseModeButton.id) {
+                toast("Offline lobbies support LAN mode only.")
+                binding.lanModeButton.isChecked = true
+                return@setOnCheckedChangeListener
+            }
             val mode = if (checkedId == binding.lanModeButton.id) SyncMode.LAN else SyncMode.SUPABASE
             lifecycleScope.launch { lobbyRepository.setSyncMode(mode) }
         }
@@ -382,7 +472,7 @@ class LobbyActivity : AppCompatActivity() {
             }
             return
         }
-        binding.syncModeGroup.isEnabled = true
+        binding.syncModeGroup.isEnabled = !offlineLobby
         if (mode == SyncMode.LAN) {
             startLanServer()
         } else {
@@ -447,6 +537,7 @@ class LobbyActivity : AppCompatActivity() {
                     toast(getString(R.string.lan_discovery_failed))
                 } else {
                     appendLog(getString(R.string.lan_discovery_found, payload.hostIp))
+                    pendingLanDiscovery = payload
                     binding.joinCodeInput.setText(payload.sessionCode)
                     handleJoinFlow()
                 }

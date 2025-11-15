@@ -187,20 +187,21 @@ class LobbyRepository(
 
     suspend fun assignRole(deviceId: String, role: DeviceRole?) {
         if (!isHostSession || deviceId.isBlank()) return
-        val lobbyId = currentLobbyId ?: return
         upsertParticipant(deviceId) { current ->
             (current ?: ParticipantState(deviceId = deviceId)).copy(role = role)
         }
-        supabaseClient.postgrest["participants"].update(buildJsonObject {
-            if (role == null) {
-                put("role", JsonNull)
-            } else {
-                put("role", role.name)
-            }
-        }) {
-            filter {
-                filter(column = "lobby_id", operator = FilterOperator.EQ, value = lobbyId)
-                filter(column = "device_id", operator = FilterOperator.EQ, value = deviceId)
+        currentLobbyId?.let { lobbyId ->
+            supabaseClient.postgrest["participants"].update(buildJsonObject {
+                if (role == null) {
+                    put("role", JsonNull)
+                } else {
+                    put("role", role.name)
+                }
+            }) {
+                filter {
+                    filter(column = "lobby_id", operator = FilterOperator.EQ, value = lobbyId)
+                    filter(column = "device_id", operator = FilterOperator.EQ, value = deviceId)
+                }
             }
         }
         realtimeChannel?.broadcast("role_assignment", RoleAssignmentPayload(deviceId, role))
@@ -273,6 +274,24 @@ class LobbyRepository(
     fun isHost(): Boolean = isHostSession
 
     fun selfId(): String? = selfDeviceId
+
+    fun beginOfflineHostSession(hostDeviceId: String) {
+        close()
+        selfDeviceId = hostDeviceId
+        isHostSession = true
+        upsertParticipant(hostDeviceId) { ParticipantState(deviceId = hostDeviceId, lanReady = true) }
+        _syncMode.value = SyncMode.LAN
+        scope.launch { _statusMessages.emit(StatusMessage("Hosting LAN-only lobby (offline).")) }
+    }
+
+    fun beginOfflineClientSession(deviceId: String) {
+        close()
+        selfDeviceId = deviceId
+        isHostSession = false
+        upsertParticipant(deviceId) { ParticipantState(deviceId = deviceId, lanReady = false) }
+        _syncMode.value = SyncMode.LAN
+        scope.launch { _statusMessages.emit(StatusMessage("Joined LAN-only lobby (offline).")) }
+    }
 
     fun close() {
         channelCollectors.forEach { it.cancel() }
