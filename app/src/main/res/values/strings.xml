@@ -21,5 +21,8 @@
     <string name="lan_discovery_disabled">LAN discovery is unavailable in Supabase-only mode.</string>
     <string name="lan_join_requires_discovery">Use LAN discovery to join this lobby.</string>
     <string name="role_missing_warning">Assign a role in the lobby before using distributed detection.</string>
+    <string name="results_history_title">Results history</string>
+    <string name="results_history_empty">Waiting for timing events\u2026</string>
+    <string name="settings_section_title">Detection settings</string>
 </resources>
 

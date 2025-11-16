@@ -21,12 +21,16 @@ import androidx.constraintlayout.widget.ConstraintLayout
 import androidx.core.app.ActivityCompat
 import androidx.core.content.ContextCompat
 import android.hardware.camera2.CameraCharacteristics
+import android.widget.ImageView
 import android.widget.LinearLayout
 import android.util.Size
 import com.motiondetector.lobby.DeviceRole
 import com.motiondetector.lobby.LobbySessionManager
 import com.motiondetector.lobby.TimingEventPayload
 import com.motiondetector.lobby.TimingEventType
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
 
 class MainActivity : AppCompatActivity() {
 
@@ -48,6 +52,12 @@ class MainActivity : AppCompatActivity() {
     private lateinit var delaySlider: SeekBar
     private lateinit var cameraSelectorSpinner: Spinner
     private lateinit var resolutionSelectorSpinner: Spinner
+    private lateinit var settingsHeader: View
+    private lateinit var settingsContent: LinearLayout
+    private lateinit var settingsToggleIcon: ImageView
+    private lateinit var historySection: LinearLayout
+    private lateinit var historyListContainer: LinearLayout
+    private lateinit var historyEmptyText: TextView
 
     // Tripwire UI Views
     private lateinit var tripwireView: View
@@ -95,6 +105,9 @@ class MainActivity : AppCompatActivity() {
     private var finishEventSent = false
     private val triggeredSplitMarkers = mutableSetOf<String>()
     private var roleWarningShown = false
+    private var isSettingsExpanded = false
+    private val historyEntries = mutableListOf<HistoryEntry>()
+    private val historyTimeFormatter = SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
 
     // Tripwire state
     private var tripwirePosition: Float = 0.5f // 50%
@@ -111,6 +124,8 @@ class MainActivity : AppCompatActivity() {
 
         // Initialize views
         initializeViews()
+        setupSettingsCard()
+        renderHistoryEntries()
 
         // Initialize Camera2 components and main handler
         characteristicsHelper = CameraCharacteristicsHelper(this)
@@ -159,6 +174,7 @@ class MainActivity : AppCompatActivity() {
         super.onResume()
         LobbySessionManager.timingEventListener = timingEventListener
         LobbySessionManager.detectionStateListener = detectionStateListener
+        renderHistoryEntries()
     }
 
     override fun onPause() {
@@ -260,6 +276,12 @@ class MainActivity : AppCompatActivity() {
         delaySlider = findViewById(R.id.delaySlider)
         cameraSelectorSpinner = findViewById(R.id.cameraSelector)
         resolutionSelectorSpinner = findViewById(R.id.resolutionSelector)
+        settingsHeader = findViewById(R.id.settingsHeader)
+        settingsContent = findViewById(R.id.settingsContent)
+        settingsToggleIcon = findViewById(R.id.settingsToggleIcon)
+        historySection = findViewById(R.id.resultsHistorySection)
+        historyListContainer = findViewById(R.id.resultsHistoryList)
+        historyEmptyText = findViewById(R.id.resultsHistoryEmpty)
 
         // Tripwire views
         tripwireView = findViewById(R.id.tripwireView)
@@ -268,6 +290,75 @@ class MainActivity : AppCompatActivity() {
         tripwirePositionValueText = findViewById(R.id.tripwirePositionValueText)
         tripwireWidthValueText = findViewById(R.id.tripwireWidthValueText)
     }
+
+    private fun setupSettingsCard() {
+        settingsContent.visibility = View.GONE
+        settingsHeader.setOnClickListener {
+            toggleSettingsCard()
+        }
+    }
+
+    private fun toggleSettingsCard() {
+        isSettingsExpanded = !isSettingsExpanded
+        settingsContent.visibility = if (isSettingsExpanded) View.VISIBLE else View.GONE
+        val rotation = if (isSettingsExpanded) 180f else 0f
+        settingsToggleIcon.animate().rotation(rotation).setDuration(150).start()
+    }
+
+    private fun renderHistoryEntries() {
+        val isHost = isHostDevice()
+        historySection.visibility = if (isHost) View.VISIBLE else View.GONE
+        if (!isHost) return
+        historyEmptyText.visibility = if (historyEntries.isEmpty()) View.VISIBLE else View.GONE
+        historyListContainer.visibility = if (historyEntries.isEmpty()) View.GONE else View.VISIBLE
+        historyListContainer.removeAllViews()
+        historyEntries.forEach { entry ->
+            val itemView = layoutInflater.inflate(R.layout.item_timing_history, historyListContainer, false)
+            val title = itemView.findViewById<TextView>(R.id.historyEventTitle)
+            val subtitle = itemView.findViewById<TextView>(R.id.historyEventSubtitle)
+            title.text = formatHistoryTitle(entry)
+            subtitle.text = formatHistoryDetail(entry)
+            historyListContainer.addView(itemView)
+        }
+    }
+
+    private fun recordHistoryEntry(event: TimingEventPayload) {
+        val controller = LobbySessionManager.timingController ?: return
+        if (!controller.isHost()) return
+        val elapsed = if (event.eventType == TimingEventType.START) 0L else timerManager.getElapsedTime()
+        val entry = HistoryEntry(
+            timestamp = System.currentTimeMillis(),
+            eventType = event.eventType,
+            markerLabel = event.markerLabel,
+            deviceId = event.deviceId,
+            elapsedMillis = elapsed
+        )
+        historyEntries.add(0, entry)
+        if (historyEntries.size > 20) {
+            historyEntries.removeAt(historyEntries.lastIndex)
+        }
+        runOnUiThread { renderHistoryEntries() }
+    }
+
+    private fun formatHistoryTitle(entry: HistoryEntry): String {
+        val eventLabel = when (entry.eventType) {
+            TimingEventType.START -> "Start"
+            TimingEventType.SPLIT -> "Split"
+            TimingEventType.FINISH -> "Finish"
+        }
+        val markerSuffix = entry.markerLabel?.let { " • ${it.uppercase()}" } ?: ""
+        val timestamp = historyTimeFormatter.format(Date(entry.timestamp))
+        return "$eventLabel$markerSuffix • $timestamp"
+    }
+
+    private fun formatHistoryDetail(entry: HistoryEntry): String {
+        val elapsedSeconds = entry.elapsedMillis / 1000f
+        val elapsedText = String.format(Locale.getDefault(), "Elapsed %.3f s", elapsedSeconds)
+        val deviceTail = entry.deviceId.takeLast(4)
+        return "$elapsedText • Device $deviceTail"
+    }
+
+    private fun isHostDevice(): Boolean = LobbySessionManager.timingController?.isHost() == true
 
     private fun setupListeners() {
         // Set up start/stop button
@@ -806,6 +897,7 @@ class MainActivity : AppCompatActivity() {
             }
         }
         showGlobalTimingStatus(event)
+        recordHistoryEntry(event)
         LobbySessionManager.currentRole()?.let { updateDistributedStatus(it) }
     }
 
@@ -821,6 +913,13 @@ class MainActivity : AppCompatActivity() {
             motionStatus.setTextColor(ContextCompat.getColor(this, color))
         }
     }
+    private data class HistoryEntry(
+        val timestamp: Long,
+        val eventType: TimingEventType,
+        val markerLabel: String?,
+        val deviceId: String,
+        val elapsedMillis: Long
+    )
 
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
         ContextCompat.checkSelfPermission(baseContext, it) == PackageManager.PERMISSION_GRANTED
