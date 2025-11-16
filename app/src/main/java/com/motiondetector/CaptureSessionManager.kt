@@ -302,26 +302,54 @@ class CaptureSessionManager(
             val vBuffer = vPlane.buffer
 
             val ySize = yBuffer.remaining()
-            val uSize = uBuffer.remaining()
-            val vSize = vBuffer.remaining()
 
-            // Convert YUV420_888 to NV21 for MotionDetector compatibility
-            val nv21 = ByteArray(ySize + uSize + vSize)
+            // NV21 format: Y plane + interleaved VU plane
+            val nv21 = ByteArray(ySize + ySize / 2)
 
-            // Copy Y plane
+            // Bulk copy Y plane (most efficient)
             yBuffer.get(nv21, 0, ySize)
 
-            // Copy V and U planes
-            val uvPixelStride = if (uPlane.pixelStride == vPlane.pixelStride) uPlane.pixelStride else 1
-            val uvRowStride = uPlane.rowStride
+            // Optimize UV interleaving based on pixel stride
+            val uvPixelStride = uPlane.pixelStride
+            val uvHeight = image.height / 2
+            val uvWidth = image.width / 2
 
-            var uvPosition = ySize
-            for (row in 0 until (image.height / 2)) {
-                for (col in 0 until (image.width / 2)) {
-                    val uPos = row * uvRowStride + col * uvPixelStride.toInt()
-                    val vPos = row * uvRowStride + col * uvPixelStride.toInt()
+            if (uvPixelStride == 2 && vPlane.pixelStride == 2) {
+                // UV planes are already interleaved - direct bulk copy
+                val uvSize = ySize / 2
+                vBuffer.position(0)
+                vBuffer.get(nv21, ySize, uvSize)
+            } else if (uvPixelStride == 1) {
+                // Planes are separate - interleave row by row for better cache locality
+                var uvPos = ySize
+                val uArray = ByteArray(uvWidth)
+                val vArray = ByteArray(uvWidth)
 
-                    if (uPos < uSize && vPos < vSize) {
+                for (row in 0 until uvHeight) {
+                    // Position at start of row
+                    uBuffer.position(row * uPlane.rowStride)
+                    vBuffer.position(row * vPlane.rowStride)
+
+                    // Bulk read row
+                    uBuffer.get(uArray, 0, uvWidth)
+                    vBuffer.get(vArray, 0, uvWidth)
+
+                    // Interleave into NV21 (VU order)
+                    for (col in 0 until uvWidth) {
+                        nv21[uvPos++] = vArray[col]
+                        nv21[uvPos++] = uArray[col]
+                    }
+                }
+            } else {
+                // Fallback for unusual pixel strides
+                val uvRowStride = uPlane.rowStride
+                var uvPosition = ySize
+
+                for (row in 0 until uvHeight) {
+                    for (col in 0 until uvWidth) {
+                        val uPos = row * uvRowStride + col * uvPixelStride
+                        val vPos = row * uvRowStride + col * uvPixelStride
+
                         nv21[uvPosition++] = vBuffer.get(vPos)
                         nv21[uvPosition++] = uBuffer.get(uPos)
                     }

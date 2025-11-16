@@ -16,11 +16,18 @@ class LanSocketClient(
 ) {
 
     private var socket: Socket? = null
+    private var writer: BufferedWriter? = null
+    private val writerLock = Any()
 
     suspend fun connect(hostIp: String, onMessage: (String) -> Unit) = withContext(Dispatchers.IO) {
         val target = Socket()
+        target.tcpNoDelay = true  // Disable Nagle's algorithm for low latency
         target.connect(InetSocketAddress(hostIp, port), 5_000)
         socket = target
+
+        // Create reusable writer with 8KB buffer
+        writer = BufferedWriter(OutputStreamWriter(target.getOutputStream()), 8192)
+
         scope.launch {
             runCatching {
                 target.getInputStream().bufferedReader().useLines { lines ->
@@ -32,16 +39,22 @@ class LanSocketClient(
 
     suspend fun send(message: String) {
         withContext(Dispatchers.IO) {
-            val writer = socket?.getOutputStream()?.let { BufferedWriter(OutputStreamWriter(it)) } ?: return@withContext
-            writer.write(message)
-            writer.newLine()
-            writer.flush()
+            val w = writer ?: return@withContext
+            synchronized(writerLock) {
+                w.write(message)
+                w.newLine()
+                w.flush()
+            }
         }
     }
 
     fun disconnect() {
         scope.launch(Dispatchers.IO) {
-            runCatching { socket?.close() }
+            runCatching {
+                writer?.close()
+                socket?.close()
+            }
+            writer = null
             socket = null
         }
     }
