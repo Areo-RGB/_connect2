@@ -17,6 +17,33 @@ This file maintains an up-to-date list of project files and structure.
         - 📄 `.claude\skills\android-kotlin-debugger\references\common-crashes.md` (Markdown)
         - 📄 `.claude\skills\android-kotlin-debugger\references\dependency-debugging.md` (Markdown)
       - 📁 `.claude\skills\android-kotlin-debugger\scripts/`
+    - 📁 `.claude\skills\android-mobile-ui-ux/`
+      - 📁 `.claude\skills\android-mobile-ui-ux\assets/`
+        - 📁 `.claude\skills\android-mobile-ui-ux\assets\layout_templates/`
+          - 📄 `.claude\skills\android-mobile-ui-ux\assets\layout_templates\mobile_card_item.xml` (Unknown)
+          - 📄 `.claude\skills\android-mobile-ui-ux\assets\layout_templates\mobile_form_screen.xml` (Unknown)
+          - 📄 `.claude\skills\android-mobile-ui-ux\assets\layout_templates\mobile_list_item.xml` (Unknown)
+        - 📁 `.claude\skills\android-mobile-ui-ux\assets\values/`
+          - 📄 `.claude\skills\android-mobile-ui-ux\assets\values\colors_mobile.xml` (Unknown)
+          - 📄 `.claude\skills\android-mobile-ui-ux\assets\values\dimens.xml` (Unknown)
+      - 📁 `.claude\skills\android-mobile-ui-ux\references/`
+        - 📄 `.claude\skills\android-mobile-ui-ux\references\material_design_guidelines.md` (Markdown)
+        - 📄 `.claude\skills\android-mobile-ui-ux\references\mobile_ui_patterns.md` (Markdown)
+        - 📄 `.claude\skills\android-mobile-ui-ux\references\recyclerview_best_practices.md` (Markdown)
+      - 📁 `.claude\skills\android-mobile-ui-ux\scripts/`
+        - 📄 `.claude\skills\android-mobile-ui-ux\scripts\dp_calculator.py` (Python)
+          - *Imports:* `argparse`, `sys`
+          - *Exports:* `DPCalculator`, `main`
+        - 📄 `.claude\skills\android-mobile-ui-ux\scripts\layout_optimizer.py` (Python)
+          - *Imports:* `xml.etree.ElementTree`, `re`, `sys`, `os`, `typing`
+          - *Exports:* `LayoutOptimizer`, `main`
+      - 📄 `.claude\skills\android-mobile-ui-ux\README.md` (Markdown)
+      - 📄 `.claude\skills\android-mobile-ui-ux\SKILL.md` (Markdown)
+    - 📁 `.claude\skills\android-mobile-ui-uxassets/`
+    - 📁 `.claude\skills\android-mobile-ui-uxassetslayout_templates/`
+    - 📁 `.claude\skills\android-mobile-ui-uxassetsvalues/`
+    - 📁 `.claude\skills\android-mobile-ui-uxreferences/`
+    - 📁 `.claude\skills\android-mobile-ui-uxscripts/`
     - 📁 `.claude\skills\android-motion-specialist/`
       - 📁 `.claude\skills\android-motion-specialist\assets/`
       - 📁 `.claude\skills\android-motion-specialist\references/`
@@ -27,6 +54,25 @@ This file maintains an up-to-date list of project files and structure.
         - 📄 `.claude\skills\android-motion-specialist\references\project-structure.md` (Markdown)
       - 📁 `.claude\skills\android-motion-specialist\scripts/`
       - 📄 `.claude\skills\android-motion-specialist\SKILL.md` (Markdown)
+    - 📁 `.claude\skills\assets/`
+      - 📁 `.claude\skills\assets\layout_templates/`
+        - 📄 `.claude\skills\assets\layout_templates\mobile_card_item.xml` (Unknown)
+        - 📄 `.claude\skills\assets\layout_templates\mobile_form_screen.xml` (Unknown)
+        - 📄 `.claude\skills\assets\layout_templates\mobile_list_item.xml` (Unknown)
+      - 📁 `.claude\skills\assets\values/`
+        - 📄 `.claude\skills\assets\values\colors_mobile.xml` (Unknown)
+        - 📄 `.claude\skills\assets\values\dimens.xml` (Unknown)
+    - 📁 `.claude\skills\references/`
+      - 📄 `.claude\skills\references\material_design_guidelines.md` (Markdown)
+      - 📄 `.claude\skills\references\mobile_ui_patterns.md` (Markdown)
+      - 📄 `.claude\skills\references\recyclerview_best_practices.md` (Markdown)
+    - 📁 `.claude\skills\scripts/`
+      - 📄 `.claude\skills\scripts\dp_calculator.py` (Python)
+        - *Imports:* `argparse`, `sys`
+        - *Exports:* `DPCalculator`, `main`
+      - 📄 `.claude\skills\scripts\layout_optimizer.py` (Python)
+        - *Imports:* `xml.etree.ElementTree`, `re`, `sys`, `os`, `typing`
+        - *Exports:* `LayoutOptimizer`, `main`
     - 📁 `.claude\skills\skill-creator/`
       - 📁 `.claude\skills\skill-creator\scripts/`
         - 📄 `.claude\skills\skill-creator\scripts\init_skill.py` (Python)
@@ -40,6 +86,9 @@ This file maintains an up-to-date list of project files and structure.
           - *Exports:* `validate_skill`
       - 📄 `.claude\skills\skill-creator\LICENSE.txt` (Unknown)
       - 📄 `.claude\skills\skill-creator\SKILL.md` (Markdown)
+    - 📄 `.claude\skills\android-mobile-ui-ux.zip` (Unknown)
+    - 📄 `.claude\skills\README.md` (Markdown)
+    - 📄 `.claude\skills\SKILL.md` (Markdown)
 - 📁 `.gradle/`
   - 📁 `.gradle\8.1.1/`
     - 📁 `.gradle\8.1.1\checksums/`
@@ -179,6 +228,7 @@ This file maintains an up-to-date list of project files and structure.
   - 📄 `.idea\vcs.xml` (Unknown)
   - 📄 `.idea\workspace.xml` (Unknown)
 - 📁 `.kotlin/`
+  - 📁 `.kotlin\errors/`
   - 📁 `.kotlin\sessions/`
 - 📁 `.vscode/`
   - 📄 `.vscode\project-structure.md` (Markdown)
@@ -298,20 +348,16 @@ This file maintains an up-to-date list of project files and structure.
         - 📁 `app\build\intermediates\incremental\debug/`
           - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources/`
             - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir/`
-              - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir\values/`
-                - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir\values\values.xml` (Unknown)
             - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir/`
               - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir\layout/`
-                - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir\layout\activity_lobby.xml` (Unknown)
+                - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir\layout\item_participant_role.xml` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\compile-file-map.properties` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\merger.xml` (Unknown)
           - 📁 `app\build\intermediates\incremental\debug\packageDebugResources/`
             - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\merged.dir/`
-              - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\merged.dir\values/`
-                - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\merged.dir\values\values.xml` (Unknown)
             - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir/`
               - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir\layout/`
-                - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir\layout\activity_lobby.xml` (Unknown)
+                - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir\layout\item_participant_role.xml` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\compile-file-map.properties` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\merger.xml` (Unknown)
         - 📁 `app\build\intermediates\incremental\debug-mergeJavaRes/`
@@ -441,6 +487,7 @@ This file maintains an up-to-date list of project files and structure.
                   - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ActivityLobbyBinding.class` (Unknown)
                   - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ActivityMainBinding.class` (Unknown)
                   - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ItemParticipantRoleBinding.class` (Unknown)
+                  - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ItemTimingHistoryBinding.class` (Unknown)
                 - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\BuildConfig.class` (Unknown)
       - 📁 `app\build\intermediates\local_only_symbol_list/`
         - 📁 `app\build\intermediates\local_only_symbol_list\debug/`
@@ -462,9 +509,11 @@ This file maintains an up-to-date list of project files and structure.
           - 📄 `app\build\intermediates\merged_manifests\debug\output-metadata.json` (JSON)
       - 📁 `app\build\intermediates\merged_res/`
         - 📁 `app\build\intermediates\merged_res\debug/`
+          - 📄 `app\build\intermediates\merged_res\debug\drawable_bg_participant_role.xml.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\layout_activity_lobby.xml.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\layout_activity_main.xml.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\layout_item_participant_role.xml.flat` (Unknown)
+          - 📄 `app\build\intermediates\merged_res\debug\layout_item_timing_history.xml.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values_values.arsc.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values-af_values-af.arsc.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values-am_values-am.arsc.flat` (Unknown)
@@ -599,10 +648,13 @@ This file maintains an up-to-date list of project files and structure.
           - 📄 `app\build\intermediates\packaged_manifests\debug\output-metadata.json` (JSON)
       - 📁 `app\build\intermediates\packaged_res/`
         - 📁 `app\build\intermediates\packaged_res\debug/`
+          - 📁 `app\build\intermediates\packaged_res\debug\drawable/`
+            - 📄 `app\build\intermediates\packaged_res\debug\drawable\bg_participant_role.xml` (Unknown)
           - 📁 `app\build\intermediates\packaged_res\debug\layout/`
             - 📄 `app\build\intermediates\packaged_res\debug\layout\activity_lobby.xml` (Unknown)
             - 📄 `app\build\intermediates\packaged_res\debug\layout\activity_main.xml` (Unknown)
             - 📄 `app\build\intermediates\packaged_res\debug\layout\item_participant_role.xml` (Unknown)
+            - 📄 `app\build\intermediates\packaged_res\debug\layout\item_timing_history.xml` (Unknown)
           - 📁 `app\build\intermediates\packaged_res\debug\values/`
             - 📄 `app\build\intermediates\packaged_res\debug\values\values.xml` (Unknown)
       - 📁 `app\build\intermediates\processed_res/`
@@ -628,6 +680,9 @@ This file maintains an up-to-date list of project files and structure.
           - 📄 `app\build\intermediates\symbol_list_with_package_name\debug\package-aware-r.txt` (Unknown)
       - 📁 `app\build\intermediates\validate_signing_config/`
         - 📁 `app\build\intermediates\validate_signing_config\debug/`
+      - 📁 `app\build\intermediates\variant_model/`
+        - 📁 `app\build\intermediates\variant_model\debug/`
+          - 📄 `app\build\intermediates\variant_model\debug\variant_model.json` (JSON)
     - 📁 `app\build\kotlin/`
       - 📁 `app\build\kotlin\compileDebugKotlin/`
         - 📁 `app\build\kotlin\compileDebugKotlin\cacheable/`
@@ -757,9 +812,6 @@ This file maintains an up-to-date list of project files and structure.
         - 📁 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction/`
           - 📁 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\backup-dir/`
           - 📁 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir/`
-            - 📄 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir\ActivityLobbyBinding.class.uniqueId2` (Unknown)
-            - 📄 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir\ActivityMainBinding.class.uniqueId0` (Unknown)
-            - 📄 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir\ItemParticipantRoleBinding.class.uniqueId1` (Unknown)
         - 📄 `app\build\tmp\compileDebugJavaWithJavac\previous-compilation-data.bin` (Unknown)
       - 📁 `app\build\tmp\kotlin-classes/`
         - 📁 `app\build\tmp\kotlin-classes\debug/`
@@ -838,6 +890,7 @@ This file maintains an up-to-date list of project files and structure.
                 - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$Companion$Diff$1.class` (Unknown)
                 - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$ParticipantViewHolder.class` (Unknown)
                 - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$ParticipantViewHolder$bind$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$ParticipantViewHolder$bind$2.class` (Unknown)
                 - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantState.class` (Unknown)
                 - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\RoleAssignmentPayload.class` (Unknown)
                 - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\RoleAssignmentPayload$$serializer.class` (Unknown)
@@ -921,6 +974,8 @@ This file maintains an up-to-date list of project files and structure.
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$2$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$3$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$4$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$5$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$6$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$notifyPeersDetectorLaunch$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$1$1.class` (Unknown)
@@ -957,7 +1012,8 @@ This file maintains an up-to-date list of project files and structure.
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$Companion.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$detectionStateListener$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$getAvailableResolutions$lambda$10$$inlined$sortedByDescending$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$getAvailableResolutions$lambda$15$$inlined$sortedByDescending$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$HistoryEntry.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupCamera2Callbacks$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupCamera2Callbacks$1$onCameraOpened$1$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupCameraSelector$1.class` (Unknown)
@@ -1003,10 +1059,13 @@ This file maintains an up-to-date list of project files and structure.
             - 📄 `app\src\main\java\com\motiondetector\MotionDetector.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\TimerManager.kt` (Unknown)
       - 📁 `app\src\main\res/`
+        - 📁 `app\src\main\res\drawable/`
+          - 📄 `app\src\main\res\drawable\bg_participant_role.xml` (Unknown)
         - 📁 `app\src\main\res\layout/`
           - 📄 `app\src\main\res\layout\activity_lobby.xml` (Unknown)
           - 📄 `app\src\main\res\layout\activity_main.xml` (Unknown)
           - 📄 `app\src\main\res\layout\item_participant_role.xml` (Unknown)
+          - 📄 `app\src\main\res\layout\item_timing_history.xml` (Unknown)
         - 📁 `app\src\main\res\values/`
           - 📄 `app\src\main\res\values\strings.xml` (Unknown)
       - 📄 `app\src\main\AndroidManifest.xml` (Unknown)
@@ -1027,7 +1086,6 @@ This file maintains an up-to-date list of project files and structure.
       - 📄 `build\tmp\realtimeInspect\AndroidManifest.xml` (Unknown)
       - 📄 `build\tmp\realtimeInspect\classes.jar` (Unknown)
       - 📄 `build\tmp\realtimeInspect\R.txt` (Unknown)
-- 📁 `docs/`
 - 📁 `gradle/`
   - 📁 `gradle\wrapper/`
     - 📄 `gradle\wrapper\gradle-wrapper.jar` (Unknown)
@@ -1043,10 +1101,11 @@ This file maintains an up-to-date list of project files and structure.
   - 📄 `temp\pixel_after.xml` (Unknown)
   - 📄 `temp\pixel_joined.xml` (Unknown)
   - 📄 `temp\pixel.xml` (Unknown)
+  - 📄 `temp\xiaomi-lobby-dark.png` (Unknown)
+  - 📄 `temp\xiaomi-lobby.png` (Unknown)
 - 📄 `_addglm.ps1` (Unknown)
 - 📄 `_remove_glm.ps1` (Unknown)
 - 📄 `.gitignore` (Unknown)
-- 📄 `.mcp.json` (JSON)
 - 📄 `ANALYSIS_SUMMARY.txt` (Unknown)
 - 📄 `app_flow_analyzer.py` (Python)
   - *Imports:* `json`, `xml.etree.ElementTree`, `typing`, `re`, `time`, `subprocess`, `dataclasses`
@@ -1064,13 +1123,15 @@ This file maintains an up-to-date list of project files and structure.
 - 📄 `hostdump.xml` (Unknown)
 - 📄 `lobbydump.xml` (Unknown)
 - 📄 `local.properties` (Unknown)
+- 📄 `opencv.md` (Markdown)
 - 📄 `package.json` (JSON)
 - 📄 `pnpm-lock.yaml` (Unknown)
 - 📄 `sample_app_flow_map.json` (JSON)
 - 📄 `settings.gradle.kts` (Unknown)
+- 📄 `settings.json` (JSON)
 - 📄 `uiautomator_app_mapper.py` (Python)
   - *Imports:* `subprocess`, `json`, `xml.etree.ElementTree`, `typing`, `re`, `os`, `time`
   - *Exports:* `UIAutomatorMapper`, `main`
 
 ---
-Last updated: 2025-11-16T09:50:49.981Z
+Last updated: 2025-11-16T16:51:28.994Z

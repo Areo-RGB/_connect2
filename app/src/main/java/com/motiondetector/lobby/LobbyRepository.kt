@@ -43,6 +43,7 @@ class LobbyRepository(
     private var currentLobbyId: String? = null
     private var isHostSession = false
     private var selfDeviceId: String? = null
+    private var sessionStartTime: Long? = null
 
     private val participantCache = linkedMapOf<String, ParticipantState>()
     private val _participants = MutableStateFlow<List<ParticipantState>>(emptyList())
@@ -80,6 +81,7 @@ class LobbyRepository(
 
     suspend fun createLobby(
         hostDeviceId: String,
+        hostDeviceName: String?,
         hostIp: String?,
         lanPort: Int
     ): LobbySession = withContext(Dispatchers.IO) {
@@ -108,7 +110,7 @@ class LobbyRepository(
             onConflict = "lobby_id,device_id"
         }
 
-        upsertParticipant(hostDeviceId) { ParticipantState(deviceId = hostDeviceId, lanReady = true) }
+        upsertParticipant(hostDeviceId) { ParticipantState(deviceId = hostDeviceId, deviceName = hostDeviceName, lanReady = true) }
         _syncMode.value = SyncMode.LAN_ONLY
 
         subscribeToChannel(sessionCode)
@@ -124,6 +126,7 @@ class LobbyRepository(
     suspend fun joinLobby(
         sessionCode: String,
         deviceId: String,
+        deviceName: String?,
         localIp: String?
     ): LobbySession = withContext(Dispatchers.IO) {
         val lobbyRecord = supabaseClient.postgrest["lobbies"].select {
@@ -146,10 +149,10 @@ class LobbyRepository(
             onConflict = "lobby_id,device_id"
         }
 
-        upsertParticipant(deviceId) { ParticipantState(deviceId = deviceId, lanReady = false) }
+        upsertParticipant(deviceId) { ParticipantState(deviceId = deviceId, deviceName = deviceName, lanReady = false) }
 
         subscribeToChannel(sessionCode)
-        realtimeChannel?.broadcast("client_join", ClientJoinPayload(deviceId = deviceId, localIp = localIp))
+        realtimeChannel?.broadcast("client_join", ClientJoinPayload(deviceId = deviceId, localIp = localIp, nickname = deviceName))
         _statusMessages.emit(StatusMessage("Requested to join lobby $sessionCode"))
 
         LobbySession(
@@ -185,10 +188,13 @@ class LobbyRepository(
         _statusMessages.emit(StatusMessage(message))
     }
 
-    suspend fun assignRole(deviceId: String, role: DeviceRole?) {
+    suspend fun assignRole(deviceId: String, role: DeviceRole?, distanceMeters: Float? = null) {
         if (!isHostSession || deviceId.isBlank()) return
         upsertParticipant(deviceId) { current ->
-            (current ?: ParticipantState(deviceId = deviceId)).copy(role = role)
+            (current ?: ParticipantState(deviceId = deviceId)).copy(
+                role = role,
+                distanceMeters = if (role != null && (role.isSplitRole() || role == DeviceRole.FINISH)) distanceMeters else null
+            )
         }
         currentLobbyId?.let { lobbyId ->
             supabaseClient.postgrest["participants"].update(buildJsonObject {
@@ -204,7 +210,7 @@ class LobbyRepository(
                 }
             }
         }
-        realtimeChannel?.broadcast("role_assignment", RoleAssignmentPayload(deviceId, role))
+        realtimeChannel?.broadcast("role_assignment", RoleAssignmentPayload(deviceId, role, distanceMeters))
     }
 
     fun roleForDevice(deviceId: String): DeviceRole? = participantCache[deviceId]?.role
@@ -224,13 +230,43 @@ class LobbyRepository(
     ): TimingEventPayload {
         val role = roleForDevice(deviceId)
         val resolvedMarker = markerLabel ?: role?.markerLabel
+        val currentTime = System.currentTimeMillis()
+        
+        // Track start time for speed calculation (host only)
+        if (isHostSession && eventType == TimingEventType.START) {
+            sessionStartTime = currentTime
+        }
+        
+        // Calculate speed for splits and finish (host only) - supports both START→SPLIT→FINISH and START→FINISH
+        var speed: Float? = null
+        val distance = distanceForRole(role)
+
+        android.util.Log.d("LobbyRepository", "Speed calc - isHostSession: $isHostSession, distance: $distance, sessionStartTime: $sessionStartTime, eventType: $eventType")
+        android.util.Log.d("LobbyRepository", "Speed calculation supports: START→SPLIT→FINISH and START→FINISH sequences")
+
+        if (isHostSession && distance != null && sessionStartTime != null &&
+            (eventType == TimingEventType.SPLIT || eventType == TimingEventType.FINISH)) {
+            val elapsedSeconds = (currentTime - sessionStartTime!!) / 1000f
+            android.util.Log.d("LobbyRepository", "Speed calc - elapsedSeconds: $elapsedSeconds")
+            if (elapsedSeconds > 0) {
+                speed = distance / elapsedSeconds
+                android.util.Log.d("LobbyRepository", "Speed calculated: $speed m/s (distance: $distance, time: $elapsedSeconds)")
+            } else {
+                android.util.Log.w("LobbyRepository", "Speed calc failed - elapsed time <= 0")
+            }
+        } else {
+            android.util.Log.w("LobbyRepository", "Speed calc skipped - conditions not met")
+        }
+        
         val payload = TimingEventPayload(
             deviceId = deviceId,
             role = role,
             eventType = eventType,
-            timestamp = System.currentTimeMillis(),
+            timestamp = currentTime,
             transport = transport,
-            markerLabel = resolvedMarker
+            markerLabel = resolvedMarker,
+            distanceMeters = distance,
+            speedMetersPerSecond = speed
         )
         recordTimingEvent(payload, persist = true)
         if (transport == TimingTransport.SUPABASE) {
@@ -249,8 +285,15 @@ class LobbyRepository(
 
     suspend fun consumeRoleAssignment(payload: RoleAssignmentPayload) {
         upsertParticipant(payload.deviceId) { current ->
-            (current ?: ParticipantState(deviceId = payload.deviceId)).copy(role = payload.role)
+            (current ?: ParticipantState(deviceId = payload.deviceId)).copy(
+                role = payload.role,
+                distanceMeters = payload.distanceMeters
+            )
         }
+    }
+    
+    fun distanceForRole(role: DeviceRole?): Float? {
+        return participantCache.values.firstOrNull { it.role == role }?.distanceMeters
     }
 
     suspend fun emitTimingRequest(payload: TimingEventRequestPayload) {
@@ -281,26 +324,26 @@ class LobbyRepository(
 
     fun selfId(): String? = selfDeviceId
 
-    fun registerLanParticipant(deviceId: String, lanReady: Boolean = true) {
+    fun registerLanParticipant(deviceId: String, deviceName: String? = null, lanReady: Boolean = true) {
         upsertParticipant(deviceId) { current ->
-            (current ?: ParticipantState(deviceId = deviceId)).copy(lanReady = lanReady)
+            (current ?: ParticipantState(deviceId = deviceId, deviceName = deviceName)).copy(lanReady = lanReady, deviceName = deviceName ?: current?.deviceName)
         }
     }
 
-    fun beginOfflineHostSession(hostDeviceId: String) {
+    fun beginOfflineHostSession(hostDeviceId: String, hostDeviceName: String? = null) {
         close()
         selfDeviceId = hostDeviceId
         isHostSession = true
-        upsertParticipant(hostDeviceId) { ParticipantState(deviceId = hostDeviceId, lanReady = true) }
+        upsertParticipant(hostDeviceId) { ParticipantState(deviceId = hostDeviceId, deviceName = hostDeviceName, lanReady = true) }
         _syncMode.value = SyncMode.LAN_ONLY
         scope.launch { _statusMessages.emit(StatusMessage("Hosting LAN-only lobby (offline).")) }
     }
 
-    fun beginOfflineClientSession(deviceId: String) {
+    fun beginOfflineClientSession(deviceId: String, deviceName: String? = null) {
         close()
         selfDeviceId = deviceId
         isHostSession = false
-        upsertParticipant(deviceId) { ParticipantState(deviceId = deviceId, lanReady = false) }
+        upsertParticipant(deviceId) { ParticipantState(deviceId = deviceId, deviceName = deviceName, lanReady = false) }
         _syncMode.value = SyncMode.LAN_ONLY
         scope.launch { _statusMessages.emit(StatusMessage("Joined LAN-only lobby (offline).")) }
     }
@@ -337,7 +380,7 @@ class LobbyRepository(
             channel.broadcastFlow<ClientJoinPayload>("client_join").collect {
                 _clientJoins.emit(it)
                 upsertParticipant(it.deviceId) { current ->
-                    (current ?: ParticipantState(deviceId = it.deviceId)).copy(lanReady = false)
+                    (current ?: ParticipantState(deviceId = it.deviceId, deviceName = it.nickname)).copy(lanReady = false, deviceName = it.nickname ?: current?.deviceName)
                 }
                 if (isHostSession) {
                     realtimeChannel?.broadcast("sync_mode", SyncModePayload(_syncMode.value))
@@ -365,7 +408,10 @@ class LobbyRepository(
         channelCollectors += scope.launch {
             channel.broadcastFlow<RoleAssignmentPayload>("role_assignment").collect {
                 upsertParticipant(it.deviceId) { current ->
-                    (current ?: ParticipantState(deviceId = it.deviceId)).copy(role = it.role)
+                    (current ?: ParticipantState(deviceId = it.deviceId)).copy(
+                        role = it.role,
+                        distanceMeters = it.distanceMeters
+                    )
                 }
             }
         }

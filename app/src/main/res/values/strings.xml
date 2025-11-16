@@ -16,7 +16,6 @@
     <string name="lan_discovery_failed">No LAN host found</string>
     <string name="lan_discovery_found">Discovered host %1$s</string>
     <string name="sync_option_lan_only">Local LAN only</string>
-    <string name="sync_option_lan_supabase">LAN + Supabase</string>
     <string name="sync_option_supabase_only">Supabase only</string>
     <string name="lan_discovery_disabled">LAN discovery is unavailable in Supabase-only mode.</string>
     <string name="lan_join_requires_discovery">Use LAN discovery to join this lobby.</string>

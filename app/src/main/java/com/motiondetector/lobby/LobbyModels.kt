@@ -74,23 +74,25 @@ enum class TimingTransport {
 @Serializable
 enum class SyncMode {
     LAN_ONLY,
-    LAN_SUPABASE,
     SUPABASE_ONLY;
 
-    fun usesLan(): Boolean = this != SUPABASE_ONLY
-    fun usesSupabase(): Boolean = this != LAN_ONLY
+    fun usesLan(): Boolean = this == LAN_ONLY
+    fun usesSupabase(): Boolean = this == SUPABASE_ONLY
 }
 
 data class ParticipantState(
     val deviceId: String,
+    val deviceName: String? = null,
     val role: DeviceRole? = null,
+    val distanceMeters: Float? = null,
     val lanReady: Boolean = false
 )
 
 @Serializable
 data class RoleAssignmentPayload(
     val deviceId: String,
-    val role: DeviceRole? = null
+    val role: DeviceRole? = null,
+    val distanceMeters: Float? = null
 )
 
 @Serializable
@@ -100,7 +102,9 @@ data class TimingEventPayload(
     val eventType: TimingEventType,
     val timestamp: Long,
     val transport: TimingTransport,
-    val markerLabel: String? = null
+    val markerLabel: String? = null,
+    val distanceMeters: Float? = null,
+    val speedMetersPerSecond: Float? = null
 )
 
 @Serializable

@@ -54,6 +54,7 @@ class LobbyActivity : AppCompatActivity() {
     private var offlineLobby = false
     private var pendingLanDiscovery: LanDiscoveryPayload? = null
     private val deviceId by lazy { DeviceIdProvider.getDeviceId(this) }
+    private val deviceName by lazy { DeviceIdProvider.getDeviceName(this) }
     private lateinit var participantAdapter: ParticipantRoleAdapter
     private var currentSyncMode = SyncMode.LAN_ONLY
     private val timingController = object : LobbySessionManager.TimingController {
@@ -91,7 +92,6 @@ class LobbyActivity : AppCompatActivity() {
         binding.syncModeGroup.isEnabled = true
         setupParticipantList()
         setupSyncModeToggle()
-        setupTimingButtons()
         setupLanDiscoveryButton()
         applySyncModeUi(currentSyncMode)
         LobbySessionManager.timingController = timingController
@@ -140,6 +140,7 @@ class LobbyActivity : AppCompatActivity() {
         val session = try {
             val created = lobbyRepository.createLobby(
                 hostDeviceId = deviceId,
+                hostDeviceName = deviceName,
                 hostIp = hostIp,
                 lanPort = LAN_PORT
             )
@@ -204,6 +205,7 @@ class LobbyActivity : AppCompatActivity() {
             val joined = lobbyRepository.joinLobby(
                 sessionCode = code,
                 deviceId = deviceId,
+                deviceName = deviceName,
                 localIp = lanInfoProvider.getLocalIpAddress()
             )
             offlineLobby = false
@@ -273,7 +275,7 @@ class LobbyActivity : AppCompatActivity() {
 
     private fun startOfflineHostLobby(hostIp: String) {
         offlineLobby = true
-        lobbyRepository.beginOfflineHostSession(deviceId)
+        lobbyRepository.beginOfflineHostSession(deviceId, deviceName)
         val session = LobbySession(
             sessionCode = generateOfflineSessionCode(),
             isHost = true,
@@ -295,7 +297,7 @@ class LobbyActivity : AppCompatActivity() {
     private fun startOfflineJoinSession(payload: LanDiscoveryPayload) {
         offlineLobby = true
         pendingLanDiscovery = null
-        lobbyRepository.beginOfflineClientSession(deviceId)
+        lobbyRepository.beginOfflineClientSession(deviceId, deviceName)
         currentSyncMode = SyncMode.LAN_ONLY
         applySyncModeUi(currentSyncMode)
         binding.syncModeGroup.isEnabled = false
@@ -383,7 +385,6 @@ class LobbyActivity : AppCompatActivity() {
                 val myRole = participants.firstOrNull { it.deviceId == deviceId }?.role
                 val roleLabel = myRole?.name ?: "Unassigned"
                 binding.assignedRoleText.text = "This device role: $roleLabel"
-                updateTimingButtonsState(myRole)
             }
         }
 
@@ -399,7 +400,12 @@ class LobbyActivity : AppCompatActivity() {
             lobbyRepository.timingRequests.collect { payload ->
                 if (lobbyRepository.isHost()) {
                     appendLog("Processing timing request ${payload.eventType.name.lowercase()} from ${payload.deviceId}")
-                    triggerTimingEvent(payload.eventType, bypassRoleCheck = true)
+                    triggerTimingEvent(
+                        eventType = payload.eventType,
+                        bypassRoleCheck = true,
+                        markerOverride = payload.markerLabel,
+                        sourceDeviceId = payload.deviceId
+                    )
                 }
             }
         }
@@ -451,11 +457,11 @@ class LobbyActivity : AppCompatActivity() {
         participantAdapter = ParticipantRoleAdapter(
             context = this,
             isHostProvider = { lobbyRepository.isHost() }
-        ) { deviceId, role ->
+        ) { deviceId, role, distance ->
             lifecycleScope.launch {
-                lobbyRepository.assignRole(deviceId, role)
+                lobbyRepository.assignRole(deviceId, role, distance)
                 if (currentSyncMode.usesLan() && lobbyRepository.isHost()) {
-                    sendLanRoleAssignment(RoleAssignmentPayload(deviceId, role))
+                    sendLanRoleAssignment(RoleAssignmentPayload(deviceId, role, distance))
                 }
             }
         }
@@ -467,7 +473,6 @@ class LobbyActivity : AppCompatActivity() {
         binding.syncModeGroup.setOnCheckedChangeListener { _, checkedId ->
             val mode = when (checkedId) {
                 binding.syncLanOnlyButton.id -> SyncMode.LAN_ONLY
-                binding.syncLanSupabaseButton.id -> SyncMode.LAN_SUPABASE
                 else -> SyncMode.SUPABASE_ONLY
             }
             if (offlineLobby && mode.usesSupabase()) {
@@ -483,15 +488,9 @@ class LobbyActivity : AppCompatActivity() {
         applySyncModeUi(currentSyncMode)
     }
 
-    private fun updateTimingButtonsState(role: DeviceRole?) {
-        binding.triggerStartButton.isEnabled = role == DeviceRole.START
-        binding.triggerSplitButton.isEnabled = role?.isSplitRole() == true
-        binding.triggerFinishButton.isEnabled = role == DeviceRole.FINISH
-    }
-
+    
     private fun applySyncModeUi(mode: SyncMode, propagateToRepository: Boolean = false) {
         binding.syncLanOnlyButton.isChecked = mode == SyncMode.LAN_ONLY
-        binding.syncLanSupabaseButton.isChecked = mode == SyncMode.LAN_SUPABASE
         binding.syncSupabaseOnlyButton.isChecked = mode == SyncMode.SUPABASE_ONLY
 
         binding.lanDiscoverButton.isEnabled = mode.usesLan()
@@ -541,7 +540,8 @@ class LobbyActivity : AppCompatActivity() {
                             triggerTimingEvent(
                                 eventType = payload.eventType,
                                 bypassRoleCheck = true,
-                                markerOverride = payload.markerLabel
+                                markerOverride = payload.markerLabel,
+                                sourceDeviceId = payload.deviceId
                             )
                         }
                     }
@@ -555,7 +555,7 @@ class LobbyActivity : AppCompatActivity() {
             LanMessageType.SESSION_HELLO -> {
                 envelope.hello?.let { hello ->
                     appendLog("Device ${hello.deviceId} connected over LAN (hello).")
-                    lobbyRepository.registerLanParticipant(hello.deviceId)
+                    lobbyRepository.registerLanParticipant(hello.deviceId, hello.nickname)
                     // Send all existing role assignments to the newly connected device
                     if (lobbyRepository.isHost() && currentSyncMode.usesLan()) {
                         lifecycleScope.launch {
@@ -578,12 +578,7 @@ class LobbyActivity : AppCompatActivity() {
         }
     }
 
-    private fun setupTimingButtons() {
-        binding.triggerStartButton.setOnClickListener { triggerTimingEvent(TimingEventType.START) }
-        binding.triggerSplitButton.setOnClickListener { triggerTimingEvent(TimingEventType.SPLIT) }
-        binding.triggerFinishButton.setOnClickListener { triggerTimingEvent(TimingEventType.FINISH) }
-    }
-
+    
     private fun setupLanDiscoveryButton() {
         binding.lanDiscoverButton.setOnClickListener {
             if (lobbyRepository.isHost()) {
@@ -615,14 +610,16 @@ class LobbyActivity : AppCompatActivity() {
     private fun triggerTimingEvent(
         eventType: TimingEventType,
         bypassRoleCheck: Boolean = false,
-        markerOverride: String? = null
+        markerOverride: String? = null,
+        sourceDeviceId: String = this.deviceId
     ) {
-        val assignedRole = lobbyRepository.roleForDevice(deviceId)
+        val assignedRole = lobbyRepository.roleForDevice(sourceDeviceId)
         if (!bypassRoleCheck) {
+            val localAssignedRole = lobbyRepository.roleForDevice(this.deviceId)
             val roleMatches = when (eventType) {
-                TimingEventType.START -> assignedRole == DeviceRole.START
-                TimingEventType.SPLIT -> assignedRole?.isSplitRole() == true
-                TimingEventType.FINISH -> assignedRole == DeviceRole.FINISH
+                TimingEventType.START -> localAssignedRole == DeviceRole.START
+                TimingEventType.SPLIT -> localAssignedRole?.isSplitRole() == true
+                TimingEventType.FINISH -> localAssignedRole == DeviceRole.FINISH
             }
             if (!roleMatches) {
                 toast("Assign the ${eventType.name.lowercase()} role to this device first.")
@@ -635,7 +632,7 @@ class LobbyActivity : AppCompatActivity() {
             val transport = if (usesSupabase) TimingTransport.SUPABASE else TimingTransport.LAN
             val payload = lobbyRepository.submitTimingEvent(
                 eventType = eventType,
-                deviceId = deviceId,
+                deviceId = sourceDeviceId,
                 transport = transport,
                 markerLabel = marker
             )
@@ -659,7 +656,8 @@ class LobbyActivity : AppCompatActivity() {
         if (lobbyRepository.isHost() || !currentSyncMode.usesLan()) return
         val serialized = LanMessageCodec.encodeHello(
             LanHelloPayload(
-                deviceId = deviceId
+                deviceId = deviceId,
+                nickname = deviceName
             )
         )
         lanSocketClient?.send(serialized)
@@ -766,4 +764,3 @@ class LobbyActivity : AppCompatActivity() {
         private const val LAN_PORT = 9898
     }
 }
-

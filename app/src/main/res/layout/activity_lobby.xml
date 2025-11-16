@@ -78,28 +78,24 @@
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginTop="8dp"
-            android:orientation="vertical"
+            android:orientation="horizontal"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/syncModeLabel">
 
             <RadioButton
                 android:id="@+id/syncLanOnlyButton"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/sync_option_lan_only" />
-
-            <RadioButton
-                android:id="@+id/syncLanSupabaseButton"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:text="@string/sync_option_lan_supabase" />
+                android:layout_weight="1"
+                android:text="Local LAN" />
 
             <RadioButton
                 android:id="@+id/syncSupabaseOnlyButton"
-                android:layout_width="match_parent"
+                android:layout_width="0dp"
                 android:layout_height="wrap_content"
-                android:text="@string/sync_option_supabase_only" />
+                android:layout_weight="1"
+                android:text="Supabase" />
         </RadioGroup>
 
         <TextView
@@ -144,43 +140,6 @@
             app:layout_constraintStart_toStartOf="parent"
             app:layout_constraintTop_toBottomOf="@id/participantList" />
 
-        <LinearLayout
-            android:id="@+id/timingButtonGroup"
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="8dp"
-            android:orientation="horizontal"
-            app:layout_constraintEnd_toEndOf="parent"
-            app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/assignedRoleText">
-
-            <Button
-                android:id="@+id/triggerStartButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="4dp"
-                android:layout_weight="1"
-                android:enabled="false"
-                android:text="Trigger Start" />
-
-            <Button
-                android:id="@+id/triggerSplitButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_marginEnd="4dp"
-                android:layout_weight="1"
-                android:enabled="false"
-                android:text="Trigger Split" />
-
-            <Button
-                android:id="@+id/triggerFinishButton"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:enabled="false"
-                android:text="Trigger Finish" />
-        </LinearLayout>
-
         <com.google.android.material.textfield.TextInputLayout
             android:id="@+id/joinCodeInputLayout"
             style="@style/Widget.MaterialComponents.TextInputLayout.OutlinedBox"
@@ -189,7 +148,7 @@
             android:layout_marginTop="16dp"
             app:layout_constraintEnd_toEndOf="parent"
             app:layout_constraintStart_toStartOf="parent"
-            app:layout_constraintTop_toBottomOf="@id/timingButtonGroup">
+            app:layout_constraintTop_toBottomOf="@id/assignedRoleText">
 
             <com.google.android.material.textfield.TextInputEditText
                 android:id="@+id/joinCodeInput"

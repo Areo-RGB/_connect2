@@ -330,41 +330,61 @@ class MainActivity : AppCompatActivity() {
         when (event.eventType) {
             TimingEventType.START -> {
                 // Store the start time for this session
-                currentSessionStartTime = System.currentTimeMillis()
+                currentSessionStartTime = event.timestamp
             }
-            TimingEventType.FINISH -> {
-                // Only record history entry when FINISH is received
+            TimingEventType.FINISH, TimingEventType.SPLIT -> {
+                // Record history entry for FINISH and SPLIT events
                 val startTime = currentSessionStartTime ?: return
-                val finishTime = System.currentTimeMillis()
-                val elapsedMillis = finishTime - startTime
+                val eventTime = event.timestamp
+                val elapsedMillis = eventTime - startTime
                 
+                android.util.Log.d("MainActivity", "Creating history entry - event speed: ${event.speedMetersPerSecond}, distance: ${event.distanceMeters}, elapsed: ${elapsedMillis}ms")
                 val entry = HistoryEntry(
-                    timestamp = finishTime,
+                    timestamp = eventTime,
                     elapsedMillis = elapsedMillis,
-                    deviceId = event.deviceId
+                    deviceId = event.deviceId,
+                    eventType = event.eventType,
+                    distanceMeters = event.distanceMeters,
+                    speedMetersPerSecond = event.speedMetersPerSecond
                 )
+                android.util.Log.d("MainActivity", "History entry created - speed: ${entry.speedMetersPerSecond}")
                 historyEntries.add(0, entry)
                 if (historyEntries.size > 20) {
                     historyEntries.removeAt(historyEntries.lastIndex)
                 }
-                currentSessionStartTime = null // Reset for next session
+                if (event.eventType == TimingEventType.FINISH) {
+                    currentSessionStartTime = null // Reset for next session
+                }
                 runOnUiThread { renderHistoryEntries() }
-            }
-            TimingEventType.SPLIT -> {
-                // Don't record split events in history
             }
         }
     }
 
     private fun formatHistoryTitle(entry: HistoryEntry): String {
         val elapsedSeconds = entry.elapsedMillis / 1000f
-        return String.format(Locale.getDefault(), "%.3f s", elapsedSeconds)
+        val timeStr = String.format(Locale.getDefault(), "%.3f s", elapsedSeconds)
+
+        // Add speed if available
+        android.util.Log.d("MainActivity", "Formatting history - speed: ${entry.speedMetersPerSecond}")
+        val speedStr = entry.speedMetersPerSecond?.let { speed ->
+            String.format(Locale.getDefault(), " • %.2f m/s", speed)
+        } ?: ""
+
+        val result = timeStr + speedStr
+        android.util.Log.d("MainActivity", "Formatted history title: '$result'")
+        return result
     }
 
     private fun formatHistoryDetail(entry: HistoryEntry): String {
         val timestamp = historyTimeFormatter.format(Date(entry.timestamp))
         val deviceTail = entry.deviceId.takeLast(4)
-        return "$timestamp • Device $deviceTail"
+        val eventTypeStr = when (entry.eventType) {
+            TimingEventType.SPLIT -> "Split"
+            TimingEventType.FINISH -> "Finish"
+            else -> ""
+        }
+        val distanceStr = entry.distanceMeters?.let { " • ${it}m" } ?: ""
+        return "$timestamp • $eventTypeStr • Device $deviceTail$distanceStr"
     }
 
     private fun isHostDevice(): Boolean = LobbySessionManager.timingController?.isHost() == true
@@ -578,15 +598,22 @@ class MainActivity : AppCompatActivity() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         resolutionSelectorSpinner.adapter = adapter
 
-        // Set default selection to highest resolution that supports 60fps, or highest available
-        selectedResolutionIndex = if (filteredResolutions.isNotEmpty()) 0 else 0
+        // Set default selection to resolution with width closest to 1280, or highest available if none found
+        val targetWidth = 1280
+        selectedResolutionIndex = if (filteredResolutions.isNotEmpty()) {
+            // Find resolution with width closest to 1280
+            val closestResolution = filteredResolutions.minByOrNull {
+                kotlin.math.abs(it.width - targetWidth)
+            } ?: filteredResolutions[0]
+            filteredResolutions.indexOf(closestResolution)
+        } else 0
         resolutionSelectorSpinner.setSelection(selectedResolutionIndex)
 
         // Set default resolution in camera manager
         if (filteredResolutions.isNotEmpty()) {
-            val defaultResolution = filteredResolutions[0]
+            val defaultResolution = filteredResolutions[selectedResolutionIndex]
             camera2Manager.setTargetResolution(defaultResolution)
-            android.util.Log.d("MainActivity", "Setting default resolution to: ${defaultResolution.width}x${defaultResolution.height}")
+            android.util.Log.d("MainActivity", "Setting default resolution to: ${defaultResolution.width}x${defaultResolution.height} (closest to 1280 width)")
         }
 
         // Set up selection listener
@@ -906,7 +933,7 @@ class MainActivity : AppCompatActivity() {
             TimingEventType.SPLIT -> {
                 splitEventSent = true
                 event.markerLabel?.let { triggeredSplitMarkers.add(it) }
-                // Don't record split events in history
+                recordHistoryEntry(event)
             }
             TimingEventType.FINISH -> {
                 if (timerStarted) {
@@ -924,10 +951,13 @@ class MainActivity : AppCompatActivity() {
 
     private fun showGlobalTimingStatus(event: TimingEventPayload) {
         val markerSuffix = event.markerLabel?.let { " [${it.uppercase()}]" } ?: ""
+        val speedSuffix = event.speedMetersPerSecond?.let { 
+            String.format(Locale.getDefault(), " • %.2f m/s", it)
+        } ?: ""
         val (text, color) = when (event.eventType) {
             TimingEventType.START -> "Start signal$markerSuffix (${event.deviceId.take(6)})" to android.R.color.holo_green_light
-            TimingEventType.SPLIT -> "Split signal$markerSuffix (${event.deviceId.take(6)})" to android.R.color.holo_orange_light
-            TimingEventType.FINISH -> "Finish signal$markerSuffix (${event.deviceId.take(6)})" to android.R.color.holo_red_light
+            TimingEventType.SPLIT -> "Split signal$markerSuffix (${event.deviceId.take(6)})$speedSuffix" to android.R.color.holo_orange_light
+            TimingEventType.FINISH -> "Finish signal$markerSuffix (${event.deviceId.take(6)})$speedSuffix" to android.R.color.holo_red_light
         }
         runOnUiThread {
             motionStatus.text = text
@@ -937,7 +967,10 @@ class MainActivity : AppCompatActivity() {
     private data class HistoryEntry(
         val timestamp: Long,
         val elapsedMillis: Long,
-        val deviceId: String
+        val deviceId: String,
+        val eventType: TimingEventType,
+        val distanceMeters: Float? = null,
+        val speedMetersPerSecond: Float? = null
     )
 
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
