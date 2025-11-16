@@ -4,8 +4,9 @@
     android:layout_width="match_parent"
     android:layout_height="wrap_content"
     android:layout_marginTop="4dp"
-    android:background="@android:color/transparent"
-    android:padding="8dp">
+    android:layout_marginBottom="8dp"
+    android:background="@drawable/bg_participant_role"
+    android:padding="12dp">
 
     <TextView
         android:id="@+id/deviceIdText"
