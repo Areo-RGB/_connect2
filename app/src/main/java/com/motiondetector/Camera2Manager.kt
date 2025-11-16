@@ -46,9 +46,9 @@ class Camera2Manager(
     // UI and configuration
     private var textureView: TextureView? = null
     private var targetFps = 15
-    private var targetResolution: Size? = null
+    private var targetResolution: Size? = Size(640, 480) // Default to 480p for optimal latency/quality balance
     private var maxHardwareFps = 30
-    private var currentResolution = Size(320, 240)
+    private var currentResolution = Size(640, 480)
     private val characteristicsHelper = CameraCharacteristicsHelper(context)
 
     // Callbacks

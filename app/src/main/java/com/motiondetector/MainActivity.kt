@@ -112,7 +112,7 @@ class MainActivity : AppCompatActivity() {
 
     // Tripwire state
     private var tripwirePosition: Float = 0.5f // 50%
-    private var tripwireWidth: Float = 0.1f // 10%
+    private var tripwireWidth: Float = 0.03f // 3%
 
     companion object {
         private const val REQUEST_CODE_PERMISSIONS = 10
