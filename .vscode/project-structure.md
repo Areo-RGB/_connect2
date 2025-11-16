@@ -4,6 +4,42 @@ This file maintains an up-to-date list of project files and structure.
 
 ## File Structure
 
+- 📁 `.claude/`
+  - 📁 `.claude\skills/`
+    - 📁 `.claude\skills\android-device-tester/`
+      - 📄 `.claude\skills\android-device-tester\device_tester.py` (Python)
+        - *Imports:* `subprocess`, `json`, `time`, `threading`, `signal`, `sys`, `os`, `re`, `datetime`, `typing`, `dataclasses`, `logging`
+        - *Exports:* `DeviceInfo`, `TestSession`, `AndroidDeviceTester`, `signal_handler`
+      - 📄 `.claude\skills\android-device-tester\SKILL.md` (Markdown)
+    - 📁 `.claude\skills\android-kotlin-debugger/`
+      - 📁 `.claude\skills\android-kotlin-debugger\assets/`
+      - 📁 `.claude\skills\android-kotlin-debugger\references/`
+        - 📄 `.claude\skills\android-kotlin-debugger\references\common-crashes.md` (Markdown)
+        - 📄 `.claude\skills\android-kotlin-debugger\references\dependency-debugging.md` (Markdown)
+      - 📁 `.claude\skills\android-kotlin-debugger\scripts/`
+    - 📁 `.claude\skills\android-motion-specialist/`
+      - 📁 `.claude\skills\android-motion-specialist\assets/`
+      - 📁 `.claude\skills\android-motion-specialist\references/`
+        - 📄 `.claude\skills\android-motion-specialist\references\camera2-architecture.md` (Markdown)
+        - 📄 `.claude\skills\android-motion-specialist\references\debugging-guide.md` (Markdown)
+        - 📄 `.claude\skills\android-motion-specialist\references\motion-detection-algorithm.md` (Markdown)
+        - 📄 `.claude\skills\android-motion-specialist\references\networking-architecture.md` (Markdown)
+        - 📄 `.claude\skills\android-motion-specialist\references\project-structure.md` (Markdown)
+      - 📁 `.claude\skills\android-motion-specialist\scripts/`
+      - 📄 `.claude\skills\android-motion-specialist\SKILL.md` (Markdown)
+    - 📁 `.claude\skills\skill-creator/`
+      - 📁 `.claude\skills\skill-creator\scripts/`
+        - 📄 `.claude\skills\skill-creator\scripts\init_skill.py` (Python)
+          - *Imports:* `sys`, `pathlib`
+          - *Exports:* `main`, `title_case_skill_name`, `init_skill`, `main`
+        - 📄 `.claude\skills\skill-creator\scripts\package_skill.py` (Python)
+          - *Imports:* `sys`, `zipfile`, `pathlib`, `quick_validate`
+          - *Exports:* `package_skill`, `main`
+        - 📄 `.claude\skills\skill-creator\scripts\quick_validate.py` (Python)
+          - *Imports:* `sys`, `os`, `re`, `pathlib`
+          - *Exports:* `validate_skill`
+      - 📄 `.claude\skills\skill-creator\LICENSE.txt` (Unknown)
+      - 📄 `.claude\skills\skill-creator\SKILL.md` (Markdown)
 - 📁 `.gradle/`
   - 📁 `.gradle\8.1.1/`
     - 📁 `.gradle\8.1.1\checksums/`
@@ -142,6 +178,8 @@ This file maintains an up-to-date list of project files and structure.
   - 📄 `.idea\runConfigurations.xml` (Unknown)
   - 📄 `.idea\vcs.xml` (Unknown)
   - 📄 `.idea\workspace.xml` (Unknown)
+- 📁 `.kotlin/`
+  - 📁 `.kotlin\sessions/`
 - 📁 `.vscode/`
   - 📄 `.vscode\project-structure.md` (Markdown)
   - 📄 `.vscode\settings.json` (JSON)
@@ -151,117 +189,56 @@ This file maintains an up-to-date list of project files and structure.
     - 📁 `app\build\generated/`
       - 📁 `app\build\generated\ap_generated_sources/`
         - 📁 `app\build\generated\ap_generated_sources\debug/`
-        - 📁 `app\build\generated\ap_generated_sources\release/`
       - 📁 `app\build\generated\data_binding_base_class_source_out/`
         - 📁 `app\build\generated\data_binding_base_class_source_out\debug/`
-        - 📁 `app\build\generated\data_binding_base_class_source_out\release/`
       - 📁 `app\build\generated\res/`
         - 📁 `app\build\generated\res\pngs/`
           - 📁 `app\build\generated\res\pngs\debug/`
-          - 📁 `app\build\generated\res\pngs\release/`
         - 📁 `app\build\generated\res\resValues/`
           - 📁 `app\build\generated\res\resValues\debug/`
-          - 📁 `app\build\generated\res\resValues\release/`
       - 📁 `app\build\generated\source/`
         - 📁 `app\build\generated\source\buildConfig/`
           - 📁 `app\build\generated\source\buildConfig\debug/`
             - 📁 `app\build\generated\source\buildConfig\debug\com/`
               - 📁 `app\build\generated\source\buildConfig\debug\com\motiondetector/`
                 - 📄 `app\build\generated\source\buildConfig\debug\com\motiondetector\BuildConfig.java` (Java)
-      - 📁 `app\build\generated\updated_navigation_xml/`
-        - 📁 `app\build\generated\updated_navigation_xml\debug/`
     - 📁 `app\build\intermediates/`
       - 📁 `app\build\intermediates\aar_metadata_check/`
         - 📁 `app\build\intermediates\aar_metadata_check\debug/`
-        - 📁 `app\build\intermediates\aar_metadata_check\release/`
       - 📁 `app\build\intermediates\annotation_processor_list/`
         - 📁 `app\build\intermediates\annotation_processor_list\debug/`
-          - 📁 `app\build\intermediates\annotation_processor_list\debug\javaPreCompileDebug/`
-            - 📄 `app\build\intermediates\annotation_processor_list\debug\javaPreCompileDebug\annotationProcessors.json` (JSON)
           - 📄 `app\build\intermediates\annotation_processor_list\debug\annotationProcessors.json` (JSON)
-        - 📁 `app\build\intermediates\annotation_processor_list\debugUnitTest/`
-          - 📄 `app\build\intermediates\annotation_processor_list\debugUnitTest\annotationProcessors.json` (JSON)
-        - 📁 `app\build\intermediates\annotation_processor_list\release/`
-          - 📄 `app\build\intermediates\annotation_processor_list\release\annotationProcessors.json` (JSON)
-        - 📁 `app\build\intermediates\annotation_processor_list\releaseUnitTest/`
-          - 📄 `app\build\intermediates\annotation_processor_list\releaseUnitTest\annotationProcessors.json` (JSON)
-      - 📁 `app\build\intermediates\apk/`
-        - 📁 `app\build\intermediates\apk\debug/`
-          - 📄 `app\build\intermediates\apk\debug\app-debug.apk` (Unknown)
-          - 📄 `app\build\intermediates\apk\debug\output-metadata.json` (JSON)
       - 📁 `app\build\intermediates\apk_ide_redirect_file/`
         - 📁 `app\build\intermediates\apk_ide_redirect_file\debug/`
-          - 📁 `app\build\intermediates\apk_ide_redirect_file\debug\createDebugApkListingFileRedirect/`
-            - 📄 `app\build\intermediates\apk_ide_redirect_file\debug\createDebugApkListingFileRedirect\redirect.txt` (Unknown)
           - 📄 `app\build\intermediates\apk_ide_redirect_file\debug\redirect.txt` (Unknown)
-        - 📁 `app\build\intermediates\apk_ide_redirect_file\release/`
-          - 📄 `app\build\intermediates\apk_ide_redirect_file\release\redirect.txt` (Unknown)
       - 📁 `app\build\intermediates\app_metadata/`
         - 📁 `app\build\intermediates\app_metadata\debug/`
-          - 📁 `app\build\intermediates\app_metadata\debug\writeDebugAppMetadata/`
-            - 📄 `app\build\intermediates\app_metadata\debug\writeDebugAppMetadata\app-metadata.properties` (Unknown)
           - 📄 `app\build\intermediates\app_metadata\debug\app-metadata.properties` (Unknown)
-        - 📁 `app\build\intermediates\app_metadata\release/`
-          - 📄 `app\build\intermediates\app_metadata\release\app-metadata.properties` (Unknown)
       - 📁 `app\build\intermediates\assets/`
         - 📁 `app\build\intermediates\assets\debug/`
-        - 📁 `app\build\intermediates\assets\release/`
-      - 📁 `app\build\intermediates\binary_art_profile/`
-        - 📁 `app\build\intermediates\binary_art_profile\release/`
-          - 📄 `app\build\intermediates\binary_art_profile\release\baseline.prof` (Unknown)
-      - 📁 `app\build\intermediates\binary_art_profile_metadata/`
-        - 📁 `app\build\intermediates\binary_art_profile_metadata\release/`
-          - 📄 `app\build\intermediates\binary_art_profile_metadata\release\baseline.profm` (Unknown)
       - 📁 `app\build\intermediates\compatible_screen_manifest/`
         - 📁 `app\build\intermediates\compatible_screen_manifest\debug/`
           - 📄 `app\build\intermediates\compatible_screen_manifest\debug\output-metadata.json` (JSON)
-        - 📁 `app\build\intermediates\compatible_screen_manifest\release/`
-          - 📄 `app\build\intermediates\compatible_screen_manifest\release\output-metadata.json` (JSON)
       - 📁 `app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar/`
         - 📁 `app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\debug/`
-          - 📁 `app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\debug\processDebugResources/`
-            - 📄 `app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\debug\processDebugResources\R.jar` (Unknown)
           - 📄 `app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\debug\R.jar` (Unknown)
-        - 📁 `app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\release/`
-          - 📄 `app\build\intermediates\compile_and_runtime_not_namespaced_r_class_jar\release\R.jar` (Unknown)
-      - 📁 `app\build\intermediates\compile_app_classes_jar/`
-        - 📁 `app\build\intermediates\compile_app_classes_jar\debug/`
-          - 📄 `app\build\intermediates\compile_app_classes_jar\debug\classes.jar` (Unknown)
-        - 📁 `app\build\intermediates\compile_app_classes_jar\release/`
-          - 📄 `app\build\intermediates\compile_app_classes_jar\release\classes.jar` (Unknown)
-      - 📁 `app\build\intermediates\compiled_navigation_res/`
-        - 📁 `app\build\intermediates\compiled_navigation_res\debug/`
-          - 📁 `app\build\intermediates\compiled_navigation_res\debug\compileDebugNavigationResources/`
       - 📁 `app\build\intermediates\compressed_assets/`
         - 📁 `app\build\intermediates\compressed_assets\debug/`
-          - 📁 `app\build\intermediates\compressed_assets\debug\compressDebugAssets/`
-        - 📁 `app\build\intermediates\compressed_assets\release/`
       - 📁 `app\build\intermediates\data_binding_base_class_log_artifact/`
         - 📁 `app\build\intermediates\data_binding_base_class_log_artifact\debug/`
-          - 📁 `app\build\intermediates\data_binding_base_class_log_artifact\debug\dataBindingGenBaseClassesDebug/`
-        - 📁 `app\build\intermediates\data_binding_base_class_log_artifact\release/`
       - 📁 `app\build\intermediates\data_binding_dependency_artifacts/`
         - 📁 `app\build\intermediates\data_binding_dependency_artifacts\debug/`
-        - 📁 `app\build\intermediates\data_binding_dependency_artifacts\release/`
       - 📁 `app\build\intermediates\data_binding_layout_info_type_merge/`
         - 📁 `app\build\intermediates\data_binding_layout_info_type_merge\debug/`
-        - 📁 `app\build\intermediates\data_binding_layout_info_type_merge\release/`
       - 📁 `app\build\intermediates\data_binding_layout_info_type_package/`
         - 📁 `app\build\intermediates\data_binding_layout_info_type_package\debug/`
-        - 📁 `app\build\intermediates\data_binding_layout_info_type_package\release/`
-      - 📁 `app\build\intermediates\default_proguard_files/`
-        - 📁 `app\build\intermediates\default_proguard_files\global/`
-          - 📄 `app\build\intermediates\default_proguard_files\global\proguard-android-optimize.txt-8.2.2` (Unknown)
-          - 📄 `app\build\intermediates\default_proguard_files\global\proguard-android.txt-8.2.2` (Unknown)
-          - 📄 `app\build\intermediates\default_proguard_files\global\proguard-defaults.txt-8.2.2` (Unknown)
       - 📁 `app\build\intermediates\desugar_graph/`
         - 📁 `app\build\intermediates\desugar_graph\debug/`
-          - 📁 `app\build\intermediates\desugar_graph\debug\dexBuilderDebug/`
-        - 📁 `app\build\intermediates\desugar_graph\release/`
       - 📁 `app\build\intermediates\dex/`
         - 📁 `app\build\intermediates\dex\debug/`
           - 📁 `app\build\intermediates\dex\debug\mergeExtDexDebug/`
             - 📄 `app\build\intermediates\dex\debug\mergeExtDexDebug\classes.dex` (Unknown)
+            - 📄 `app\build\intermediates\dex\debug\mergeExtDexDebug\classes2.dex` (Unknown)
           - 📁 `app\build\intermediates\dex\debug\mergeLibDexDebug/`
             - 📁 `app\build\intermediates\dex\debug\mergeLibDexDebug\0/`
             - 📁 `app\build\intermediates\dex\debug\mergeLibDexDebug\1/`
@@ -293,166 +270,159 @@ This file maintains an up-to-date list of project files and structure.
             - 📁 `app\build\intermediates\dex\debug\mergeProjectDexDebug\3/`
               - 📄 `app\build\intermediates\dex\debug\mergeProjectDexDebug\3\classes.dex` (Unknown)
             - 📁 `app\build\intermediates\dex\debug\mergeProjectDexDebug\4/`
+              - 📄 `app\build\intermediates\dex\debug\mergeProjectDexDebug\4\classes.dex` (Unknown)
             - 📁 `app\build\intermediates\dex\debug\mergeProjectDexDebug\5/`
+              - 📄 `app\build\intermediates\dex\debug\mergeProjectDexDebug\5\classes.dex` (Unknown)
             - 📁 `app\build\intermediates\dex\debug\mergeProjectDexDebug\6/`
             - 📁 `app\build\intermediates\dex\debug\mergeProjectDexDebug\7/`
               - 📄 `app\build\intermediates\dex\debug\mergeProjectDexDebug\7\classes.dex` (Unknown)
             - 📁 `app\build\intermediates\dex\debug\mergeProjectDexDebug\8/`
             - 📁 `app\build\intermediates\dex\debug\mergeProjectDexDebug\9/`
-        - 📁 `app\build\intermediates\dex\release/`
-          - 📁 `app\build\intermediates\dex\release\mergeDexRelease/`
-            - 📄 `app\build\intermediates\dex\release\mergeDexRelease\classes.dex` (Unknown)
       - 📁 `app\build\intermediates\dex_archive_input_jar_hashes/`
         - 📁 `app\build\intermediates\dex_archive_input_jar_hashes\debug/`
-          - 📁 `app\build\intermediates\dex_archive_input_jar_hashes\debug\dexBuilderDebug/`
-            - 📄 `app\build\intermediates\dex_archive_input_jar_hashes\debug\dexBuilderDebug\out` (Unknown)
           - 📄 `app\build\intermediates\dex_archive_input_jar_hashes\debug\out` (Unknown)
-        - 📁 `app\build\intermediates\dex_archive_input_jar_hashes\release/`
-          - 📄 `app\build\intermediates\dex_archive_input_jar_hashes\release\out` (Unknown)
       - 📁 `app\build\intermediates\dex_number_of_buckets_file/`
         - 📁 `app\build\intermediates\dex_number_of_buckets_file\debug/`
-          - 📁 `app\build\intermediates\dex_number_of_buckets_file\debug\dexBuilderDebug/`
-            - 📄 `app\build\intermediates\dex_number_of_buckets_file\debug\dexBuilderDebug\out` (Unknown)
           - 📄 `app\build\intermediates\dex_number_of_buckets_file\debug\out` (Unknown)
-        - 📁 `app\build\intermediates\dex_number_of_buckets_file\release/`
-          - 📄 `app\build\intermediates\dex_number_of_buckets_file\release\out` (Unknown)
       - 📁 `app\build\intermediates\duplicate_classes_check/`
         - 📁 `app\build\intermediates\duplicate_classes_check\debug/`
-        - 📁 `app\build\intermediates\duplicate_classes_check\release/`
       - 📁 `app\build\intermediates\external_file_lib_dex_archives/`
         - 📁 `app\build\intermediates\external_file_lib_dex_archives\debug/`
-        - 📁 `app\build\intermediates\external_file_lib_dex_archives\release/`
-      - 📁 `app\build\intermediates\external_libs_dex/`
-        - 📁 `app\build\intermediates\external_libs_dex\release/`
-          - 📁 `app\build\intermediates\external_libs_dex\release\mergeExtDexRelease/`
-            - 📄 `app\build\intermediates\external_libs_dex\release\mergeExtDexRelease\classes.dex` (Unknown)
       - 📁 `app\build\intermediates\external_libs_dex_archive/`
         - 📁 `app\build\intermediates\external_libs_dex_archive\debug/`
-          - 📁 `app\build\intermediates\external_libs_dex_archive\debug\dexBuilderDebug/`
-        - 📁 `app\build\intermediates\external_libs_dex_archive\release/`
       - 📁 `app\build\intermediates\external_libs_dex_archive_with_artifact_transforms/`
         - 📁 `app\build\intermediates\external_libs_dex_archive_with_artifact_transforms\debug/`
-          - 📁 `app\build\intermediates\external_libs_dex_archive_with_artifact_transforms\debug\dexBuilderDebug/`
-        - 📁 `app\build\intermediates\external_libs_dex_archive_with_artifact_transforms\release/`
-      - 📁 `app\build\intermediates\global_synthetics_dex/`
-        - 📁 `app\build\intermediates\global_synthetics_dex\release/`
-      - 📁 `app\build\intermediates\global_synthetics_external_lib/`
-        - 📁 `app\build\intermediates\global_synthetics_external_lib\release/`
-      - 📁 `app\build\intermediates\global_synthetics_external_libs_artifact_transform/`
-        - 📁 `app\build\intermediates\global_synthetics_external_libs_artifact_transform\release/`
-      - 📁 `app\build\intermediates\global_synthetics_file_lib/`
-        - 📁 `app\build\intermediates\global_synthetics_file_lib\release/`
-      - 📁 `app\build\intermediates\global_synthetics_mixed_scope/`
-        - 📁 `app\build\intermediates\global_synthetics_mixed_scope\release/`
-      - 📁 `app\build\intermediates\global_synthetics_project/`
-        - 📁 `app\build\intermediates\global_synthetics_project\release/`
-      - 📁 `app\build\intermediates\global_synthetics_subproject/`
-        - 📁 `app\build\intermediates\global_synthetics_subproject\release/`
       - 📁 `app\build\intermediates\incremental/`
         - 📁 `app\build\intermediates\incremental\dataBindingGenBaseClassesDebug/`
           - 📄 `app\build\intermediates\incremental\dataBindingGenBaseClassesDebug\base_builder_log.json` (JSON)
-        - 📁 `app\build\intermediates\incremental\dataBindingGenBaseClassesRelease/`
-          - 📄 `app\build\intermediates\incremental\dataBindingGenBaseClassesRelease\base_builder_log.json` (JSON)
         - 📁 `app\build\intermediates\incremental\debug/`
           - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources/`
             - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir/`
+              - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir\values/`
+                - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\merged.dir\values\values.xml` (Unknown)
             - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir/`
               - 📁 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir\layout/`
-                - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir\layout\activity_main.xml` (Unknown)
+                - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\stripped.dir\layout\activity_lobby.xml` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\compile-file-map.properties` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\mergeDebugResources\merger.xml` (Unknown)
           - 📁 `app\build\intermediates\incremental\debug\packageDebugResources/`
             - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\merged.dir/`
+              - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\merged.dir\values/`
+                - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\merged.dir\values\values.xml` (Unknown)
             - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir/`
               - 📁 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir\layout/`
-                - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir\layout\activity_main.xml` (Unknown)
+                - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\stripped.dir\layout\activity_lobby.xml` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\compile-file-map.properties` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug\packageDebugResources\merger.xml` (Unknown)
         - 📁 `app\build\intermediates\incremental\debug-mergeJavaRes/`
           - 📁 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache/`
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\+_BaOO+FJiHsWyRUcDJ4mSwk1c0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\+gGABRNvXu74cTkoh_8s0E+SWwo=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\0IkyF9K58oxOm0uqhq1RAx+XoGA=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\2pyI006e0c03BiQCAf9CA5QxFpg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\42sYc+w4FdXmqhijYZ_V6IHlN1s=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\4Kp4yifuQP6Bw7rOLNgkTTGgsO0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\4Up06zB1O22UG+OTnZP9VzRFoKU=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\5wQ6Pusm3J4CBVGwXAH3CFa_XoI=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\5ysxJV4GttjvjftDe3pQHdYn1p0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\75xTodTgYhn_RZ_q_k2J9kXjkXk=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\7bOpaYZX4ctfQ1q5Lms1Z+vwuto=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\7mVSa09yXNSrrvkPVtebpglWk_A=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\8AH39NCK88PSmUNpSI2UOlVw0qI=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\_ftuLOoizxGIeqOl9w8Akwii8k0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\_h2KMMJi9MCKDo0lsfxKK6Y1xo4=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\_Uu5+sp17tXSZvCWdrnAGXHgUDM=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\02Fby8nFxZC01kH0NIpdT5ZebSU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\2HZjXkry60oCIAXTbv6K8Im1Un4=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\2Q59CAY2dpi33dDYMb6FQuVP1Jw=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\2qLl7mhteCpfFhlwB0nEqSOgi+Y=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\2VQua+3qn2+PVUF62GB+gXD7Sd8=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\3G+wNL9pfwgcmN7Gdt6RtlA8y1Y=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\3JTq3+MCXOPLeDNA+_Q6pLhYZuA=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\3m+kfhf5_Q3urT1s328srZF70SQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\3o3w5LBwYimCaoBBUIYb57OcnZk=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\4+_E2o8XtQYXfa0dkzH3o99M2gc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\4sfeurnIIPER_scpf7PISq52yKs=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\6oXUqmXcQl1yuvtN29Haa0Db2Qw=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\6tYd8nLYIJaXz13EODUxYSapIXY=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\7_eDI+fRcRTdhcfMor01o7kz2U4=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\944YySqJL5SmjM0o2JDCQGzOvyc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\A2j_VFHn4HU3BuoWuWCd8zyTslQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\aDH6LA4QsSuy5s1uJocRJZUwu3M=` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\afVOH1DrMAHp+1unooXajr+6nbA=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\BpePj2WSxRuzNKL+im92rSoDvYI=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\bz5rsyzBsvqycA6i7Kaz7XZZDa8=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\CLTfL1iKAjhJi4X_Mo3sWNnrrmg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\CRG8xrHnYdMneS59V8nhhBFbHFk=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\DyTRhYGcbWLUoh73AWfAJDLXQDY=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\F19ShIt7F8y3bCfHiQRdrAOpQ4M=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\fa0EK7aZ+iDfSBqU_sloyU1wt6M=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\gCUjtXg4F9B6De0BIgJm8xTkXp0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\gp6dnSRkX_clI8skUF2Hi7wLn5g=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\hqKvv6rjZvSzpYLvZZLRw00vfb4=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\hrNfl9RffKQEK_XrjP1Eksxbs10=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\jJskIQlmia1OtEqo+MRls3_tazc=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\jtGzUA4XG4iJC+PnPPod8O3CAtU=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\JtuiQ86lO6z72tMmDmnR0Ln6gEQ=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\k+D+Z5YzcmVvcUNlqBio2zWCtlg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\kUStGxtv+3+ihia1UXLbpEtdXFU=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\kV3ay_q__rj+Em7dHD6Omy22lFE=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\m4eAR7y5vc9HApuRRSaGmVUaYRY=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\azVlDg5qE1CslZa0ioCdlOZIyOc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\bnsqzhsODBCvIUULVRiHWpheUdM=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\boudEqYa3+20bsNUHyDCJ3ajPa0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\BwHCZh41FZ79a8IYdM8TA+YXA7w=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\c2RUVG_GTOStCytwDBsgIgqw4Rg=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\cqdRvNOU6o5vKarz17Boq16m8pc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\djz3VDBpPUc1kamt5PJFvcQUQVE=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\EpKikgJPmQwsQjdGWhid8_WufaQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\eS21Cd1TmADWow04Dw8npG531zQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\EU0EM02q9xcfhk9VRdZquoXr6gs=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\FAlQN89XnoMMMsYAIBipgklr7fs=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\FEUeUjUGVsLextNjX9zosc3NGKE=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\fjV6T2YT4FUWHljNfyl1I0Y5lho=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\Fxmr9Ey_1V7JqaXOvi1y8Thetmg=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\G6qKN4bX5MMI4F7CxpF1LeTgQ7I=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\HHsEWyloPePE5RDt1jLsajmahgM=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\HjJvubd5WtMdehGm0LD98XEBadc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\I1g0AxlN7wQCOBWn0oxzv1HplsE=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\I5UEDUB2jFHKEHUJYa3VGp5p8vU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\I9ueMNSPuDqL47FJPsj8XcjM8w4=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\j7Sa7DpkV61xKsxzMvXgxBK_KWM=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\jdzDe0b2F_W+TRRkWNlgZakn3fo=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\jkDgjPpubSYNOECkeEmZXklIwng=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\JlMAKg0LA0UWGOGi2u_SI+0NgiU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\JlrF+zaD+F+x_IWPoZpHsJBtlG0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\JX7RefdlEenER5fj_TAozLewamY=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\jzIEq5YJ7RvbWtLkLO2Y2CjkdKk=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\lNmyp8Ulri73EzmRvE2tOrSY58k=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\lssGeqytUGtrar849cSrxu5d408=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\m5IPUXRbks+wW1swLfpQInzSH9A=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\mN5bMiJjX7CdTIuO49ih80cHZEI=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\mNPrDbZJbfkzKWCLOu8mBAM0W9k=` (Unknown)
             - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\MqcGpzJaSjpgZhY8Nx5wKIJS118=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\NzBOKSndKHcJ+9sVOXEuf7lPQA8=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\o8p7Er5A9Gw2t_TDlCjul9O+bEw=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ofjXjT7SzOIa4935wMdTmvhLb1Q=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ofNTGi4dYfjn5LfmJ_gS8iuxPdk=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\oNGsGT3Bn7PNerVdwPvm8_eackw=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\oo6E+xcr7pCcTFybu+QYg8i+S2U=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\pffCIp1VUEuxGrvKDCBb5PqGzM4=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\PIasgemxMa7nr1plJwQu1pGB6bM=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ptZ2HK3Ned5oah4Jw+axLdg8rIg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\PxjyeNL9P+0queSjFJ_71KtcGrw=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\qNmKJJdFgDKhTKFVc4XgMe2eD_k=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\rS6cJ2DRz9Qv2nz5nEeBxQa8fXY=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\uKGIu5Tq4lZg5qFytSnwImGD980=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\v3EQU5vuTFKQNFfP8v+B058a67E=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\vkkdiKx08CQgRasBKpkeSqtJKak=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\VtA0kfxafzfVBb3p6j+88G25ci4=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\w097pL+z2C2eelc6+tqnEU6XgrM=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\WLES5WOLqfOLJD_UynaLBsOzfTs=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\wQ9BiCb5czcmMFW_PK5S1pPYt9g=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\WyPxjc2Cra+pKlVm2n5Ks4YrX_g=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\yHxXEIR28BtbWw+Xf7dsesfUIOc=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ykAgypHv6MnR_8v_WLL3Zsk3NBc=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\YR9QaAXcwyULneOTwpDkITnA6KY=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\Z6XPpqD3R9TRZJIIvoofAXxGaXA=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\Zhhet9zOZY+KMAQ4smlbLABoFvI=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\MQWTWNvHK3ARAtlGb6f7ZftkYLo=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\N1l7BZanv1lgPNV1Zbbc439umYk=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\Nbxq3KMrIS8iyQstcp7AmZ5SoZU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\nI3mRYtmi5Te1pOvg+ZfW6Z_2bw=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\nKqVBB48uMDq39SdLFwp7cnrdXo=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\NmD+B7qhV6xVTCjPU60SBkt1T0Q=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\nytu4DCnplQ9B4dWf7_PPyJVuqU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\oNBftUxTjoyydUyDvlbLvDt6K5E=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\oR7E6eIgpDmK0mZkHpN0d9WGc00=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\PcBjbCYvMjtWqipKsUbKAfSm+c0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\PMp_5TYWVj_Qy6_83IiAhv9Qj1s=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\QGzKhXOg1waAoQ8srPjGThLGGpQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\QHxu3LWpZnRrR_LgeU6wzlG0ks4=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\rFpvxIBZURYrR+QHIRoxSx6RV7I=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\rJQ8+v3O9paRhT0wKUtj5xdtWe0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\rOspoJvuRcWVC18AoenwMbzJslU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\s1Cwu+Ab9Rkm23WRgN1wMAD1Sd0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\sw85bkR6564ldPgvrn9Ue52SkIA=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\SwFd9QsEqN3fGKrz0nKdcjzC1SQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\tE+0WD4QvJ8ZNvpmLhLd8zrb31Y=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\tgVGkPMBYPJzOJ4+IhG6lXKEOqg=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\TJq3jgZ6YciDrmEP48EHY36fTcg=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\Uozmj_Op9sDTA10km80TCy1w1uU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\UPhgTU_cDAyCrrKlJaCG2zEwnVE=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\UzBZ5mXIWmA7Y8JFZ6Y2EOJepF8=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\vm073RTzPu+HJeDtkna488viGZ0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\vZKQzc1_1AYEes5BSGtk+0ha1IU=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\WaCTTG8mDiI1dV+nac7Tt7Zzp2Y=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\wf8UTJVnURyX2hIr09A+CS5iT4I=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\WW3zGZKP91zo4lvrvQbsBS4zChE=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\xhEeuWd5sR3d8b4V7eLTJdg3SyY=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\XNMiaDOLaOXHcOD7PGcbH5NRVgc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\XonprAxyLzhPAUvFKxuxLtHC2XM=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\xSyDn6ghGdPFSHsH31MvlWeBLKQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\xVgLwEDPpib_ui473ahnmPBv5bo=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\xyyTXXAIScCLy3xLYIboZF3MOW8=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\y+M37N4OfZrJJBtKKpzGn0exVGQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ya4cCSDW0p9_p1Ma3cKpJOzH9O8=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\YgD5Vrm+jYArF_UOzxfBMroK_oY=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\yVWpZy+jLtK8Di9FrW9jlmQjFFE=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\Z4JwEX71Bxe7Gt420DgC0OAZQGc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\zhU5OZA5ARAMLd2SAlZaic0DxM0=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ZuvZrF1onwhb4rX33EMmEIWQEWk=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ZwjZ5sbBGLu5MmXQwwhyDJk48Hc=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\zxF3wU9ns6PhKaaCuJqtJFNO5rQ=` (Unknown)
+            - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\zip-cache\ZZtg2kSNjVGO1mqEd4_qB7VyZ6k=` (Unknown)
           - 📄 `app\build\intermediates\incremental\debug-mergeJavaRes\merge-state` (Unknown)
-        - 📁 `app\build\intermediates\incremental\lintAnalyzeDebug/`
-          - 📄 `app\build\intermediates\incremental\lintAnalyzeDebug\debug-artifact-dependencies.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintAnalyzeDebug\debug-artifact-libraries.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintAnalyzeDebug\debug-testArtifact-dependencies.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintAnalyzeDebug\debug-testArtifact-libraries.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintAnalyzeDebug\debug.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintAnalyzeDebug\module.xml` (Unknown)
-        - 📁 `app\build\intermediates\incremental\lintVitalAnalyzeRelease/`
-          - 📄 `app\build\intermediates\incremental\lintVitalAnalyzeRelease\module.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintVitalAnalyzeRelease\release-artifact-dependencies.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintVitalAnalyzeRelease\release-artifact-libraries.xml` (Unknown)
-          - 📄 `app\build\intermediates\incremental\lintVitalAnalyzeRelease\release.xml` (Unknown)
         - 📁 `app\build\intermediates\incremental\mergeDebugAssets/`
           - 📄 `app\build\intermediates\incremental\mergeDebugAssets\merger.xml` (Unknown)
         - 📁 `app\build\intermediates\incremental\mergeDebugJniLibFolders/`
           - 📄 `app\build\intermediates\incremental\mergeDebugJniLibFolders\merger.xml` (Unknown)
         - 📁 `app\build\intermediates\incremental\mergeDebugShaders/`
           - 📄 `app\build\intermediates\incremental\mergeDebugShaders\merger.xml` (Unknown)
-        - 📁 `app\build\intermediates\incremental\mergeReleaseAssets/`
-          - 📄 `app\build\intermediates\incremental\mergeReleaseAssets\merger.xml` (Unknown)
-        - 📁 `app\build\intermediates\incremental\mergeReleaseJniLibFolders/`
-          - 📄 `app\build\intermediates\incremental\mergeReleaseJniLibFolders\merger.xml` (Unknown)
-        - 📁 `app\build\intermediates\incremental\mergeReleaseShaders/`
-          - 📄 `app\build\intermediates\incremental\mergeReleaseShaders\merger.xml` (Unknown)
         - 📁 `app\build\intermediates\incremental\packageDebug/`
           - 📁 `app\build\intermediates\incremental\packageDebug\tmp/`
             - 📁 `app\build\intermediates\incremental\packageDebug\tmp\debug/`
@@ -460,475 +430,41 @@ This file maintains an up-to-date list of project files and structure.
                 - 📄 `app\build\intermediates\incremental\packageDebug\tmp\debug\zip-cache\androidResources` (Unknown)
                 - 📄 `app\build\intermediates\incremental\packageDebug\tmp\debug\zip-cache\javaResources0` (Unknown)
               - 📄 `app\build\intermediates\incremental\packageDebug\tmp\debug\dex-renamer-state.txt` (Unknown)
-        - 📁 `app\build\intermediates\incremental\packageRelease/`
-          - 📁 `app\build\intermediates\incremental\packageRelease\tmp/`
-            - 📁 `app\build\intermediates\incremental\packageRelease\tmp\release/`
-              - 📁 `app\build\intermediates\incremental\packageRelease\tmp\release\zip-cache/`
-                - 📄 `app\build\intermediates\incremental\packageRelease\tmp\release\zip-cache\androidResources` (Unknown)
-                - 📄 `app\build\intermediates\incremental\packageRelease\tmp\release\zip-cache\javaResources0` (Unknown)
-              - 📄 `app\build\intermediates\incremental\packageRelease\tmp\release\dex-renamer-state.txt` (Unknown)
-        - 📁 `app\build\intermediates\incremental\release/`
-          - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources/`
-            - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir/`
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values\values.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-af/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-af\values-af.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-am/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-am\values-am.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ar/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ar\values-ar.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-as/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-as\values-as.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-az/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-az\values-az.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-b+es+419/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-b+es+419\values-b+es+419.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-b+sr+Latn/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-b+sr+Latn\values-b+sr+Latn.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-be/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-be\values-be.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-bg/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-bg\values-bg.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-bn/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-bn\values-bn.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-bs/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-bs\values-bs.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ca/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ca\values-ca.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-cs/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-cs\values-cs.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-da/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-da\values-da.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-de/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-de\values-de.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-el/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-el\values-el.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rAU/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rAU\values-en-rAU.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rCA/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rCA\values-en-rCA.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rGB/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rGB\values-en-rGB.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rIN/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rIN\values-en-rIN.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rXC/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-en-rXC\values-en-rXC.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-es/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-es\values-es.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-es-rUS/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-es-rUS\values-es-rUS.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-et/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-et\values-et.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-eu/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-eu\values-eu.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fa/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fa\values-fa.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fi/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fi\values-fi.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fr/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fr\values-fr.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fr-rCA/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-fr-rCA\values-fr-rCA.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-gl/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-gl\values-gl.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-gu/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-gu\values-gu.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h320dp-port-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h320dp-port-v13\values-h320dp-port-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h360dp-land-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h360dp-land-v13\values-h360dp-land-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h480dp-land-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h480dp-land-v13\values-h480dp-land-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h550dp-port-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h550dp-port-v13\values-h550dp-port-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h720dp-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-h720dp-v13\values-h720dp-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hdpi-v4/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hdpi-v4\values-hdpi-v4.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hi/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hi\values-hi.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hr/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hr\values-hr.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hu/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hu\values-hu.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hy/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-hy\values-hy.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-in/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-in\values-in.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-is/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-is\values-is.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-it/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-it\values-it.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-iw/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-iw\values-iw.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ja/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ja\values-ja.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ka/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ka\values-ka.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-kk/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-kk\values-kk.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-km/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-km\values-km.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-kn/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-kn\values-kn.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ko/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ko\values-ko.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ky/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ky\values-ky.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-land/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-land\values-land.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-large-v4/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-large-v4\values-large-v4.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ldltr-v21/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ldltr-v21\values-ldltr-v21.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ldrtl-v17/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ldrtl-v17\values-ldrtl-v17.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-lo/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-lo\values-lo.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-lt/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-lt\values-lt.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-lv/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-lv\values-lv.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-mk/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-mk\values-mk.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ml/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ml\values-ml.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-mn/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-mn\values-mn.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-mr/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-mr\values-mr.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ms/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ms\values-ms.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-my/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-my\values-my.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-nb/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-nb\values-nb.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ne/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ne\values-ne.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-night-v8/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-night-v8\values-night-v8.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-nl/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-nl\values-nl.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-or/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-or\values-or.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pa/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pa\values-pa.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pl/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pl\values-pl.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-port/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-port\values-port.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt\values-pt.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt-rBR/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt-rBR\values-pt-rBR.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt-rPT/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-pt-rPT\values-pt-rPT.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ro/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ro\values-ro.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ru/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ru\values-ru.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-si/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-si\values-si.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sk/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sk\values-sk.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sl/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sl\values-sl.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-small-v4/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-small-v4\values-small-v4.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sq/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sq\values-sq.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sr/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sr\values-sr.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sv/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sv\values-sv.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sw/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sw\values-sw.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sw600dp-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-sw600dp-v13\values-sw600dp-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ta/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ta\values-ta.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-te/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-te\values-te.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-th/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-th\values-th.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-tl/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-tl\values-tl.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-tr/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-tr\values-tr.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-uk/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-uk\values-uk.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ur/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-ur\values-ur.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-uz/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-uz\values-uz.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v16/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v16\values-v16.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v17/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v17\values-v17.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v18/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v18\values-v18.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v21/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v21\values-v21.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v22/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v22\values-v22.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v23/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v23\values-v23.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v24/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v24\values-v24.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v25/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v25\values-v25.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v26/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v26\values-v26.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v28/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v28\values-v28.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v31/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-v31\values-v31.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-vi/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-vi\values-vi.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w320dp-land-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w320dp-land-v13\values-w320dp-land-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w360dp-port-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w360dp-port-v13\values-w360dp-port-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w400dp-port-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w400dp-port-v13\values-w400dp-port-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w600dp-land-v13/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-w600dp-land-v13\values-w600dp-land-v13.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-watch-v20/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-watch-v20\values-watch-v20.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-watch-v21/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-watch-v21\values-watch-v21.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-xlarge-v4/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-xlarge-v4\values-xlarge-v4.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zh-rCN/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zh-rCN\values-zh-rCN.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zh-rHK/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zh-rHK\values-zh-rHK.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zh-rTW/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zh-rTW\values-zh-rTW.xml` (Unknown)
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zu/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merged.dir\values-zu\values-zu.xml` (Unknown)
-            - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir/`
-              - 📁 `app\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir\layout/`
-                - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\stripped.dir\layout\activity_main.xml` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\compile-file-map.properties` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release\mergeReleaseResources\merger.xml` (Unknown)
-          - 📁 `app\build\intermediates\incremental\release\packageReleaseResources/`
-            - 📁 `app\build\intermediates\incremental\release\packageReleaseResources\merged.dir/`
-            - 📁 `app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir/`
-              - 📁 `app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir\layout/`
-                - 📄 `app\build\intermediates\incremental\release\packageReleaseResources\stripped.dir\layout\activity_main.xml` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release\packageReleaseResources\compile-file-map.properties` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release\packageReleaseResources\merger.xml` (Unknown)
-        - 📁 `app\build\intermediates\incremental\release-mergeJavaRes/`
-          - 📁 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache/`
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\+_BaOO+FJiHsWyRUcDJ4mSwk1c0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\+gGABRNvXu74cTkoh_8s0E+SWwo=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\0IkyF9K58oxOm0uqhq1RAx+XoGA=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\2pyI006e0c03BiQCAf9CA5QxFpg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\42sYc+w4FdXmqhijYZ_V6IHlN1s=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\4Kp4yifuQP6Bw7rOLNgkTTGgsO0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\4Up06zB1O22UG+OTnZP9VzRFoKU=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\5wQ6Pusm3J4CBVGwXAH3CFa_XoI=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\5ysxJV4GttjvjftDe3pQHdYn1p0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\75xTodTgYhn_RZ_q_k2J9kXjkXk=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\7bOpaYZX4ctfQ1q5Lms1Z+vwuto=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\7mVSa09yXNSrrvkPVtebpglWk_A=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\8AH39NCK88PSmUNpSI2UOlVw0qI=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\afVOH1DrMAHp+1unooXajr+6nbA=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\BpePj2WSxRuzNKL+im92rSoDvYI=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\bz5rsyzBsvqycA6i7Kaz7XZZDa8=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\CLTfL1iKAjhJi4X_Mo3sWNnrrmg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\CRG8xrHnYdMneS59V8nhhBFbHFk=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\DyTRhYGcbWLUoh73AWfAJDLXQDY=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\F19ShIt7F8y3bCfHiQRdrAOpQ4M=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\fa0EK7aZ+iDfSBqU_sloyU1wt6M=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\gCUjtXg4F9B6De0BIgJm8xTkXp0=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\gp6dnSRkX_clI8skUF2Hi7wLn5g=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\hqKvv6rjZvSzpYLvZZLRw00vfb4=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\hrNfl9RffKQEK_XrjP1Eksxbs10=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\jJskIQlmia1OtEqo+MRls3_tazc=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\jtGzUA4XG4iJC+PnPPod8O3CAtU=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\JtuiQ86lO6z72tMmDmnR0Ln6gEQ=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\k+D+Z5YzcmVvcUNlqBio2zWCtlg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\kUStGxtv+3+ihia1UXLbpEtdXFU=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\kV3ay_q__rj+Em7dHD6Omy22lFE=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\m4eAR7y5vc9HApuRRSaGmVUaYRY=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\MqcGpzJaSjpgZhY8Nx5wKIJS118=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\NzBOKSndKHcJ+9sVOXEuf7lPQA8=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\o8p7Er5A9Gw2t_TDlCjul9O+bEw=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\ofjXjT7SzOIa4935wMdTmvhLb1Q=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\ofNTGi4dYfjn5LfmJ_gS8iuxPdk=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\oNGsGT3Bn7PNerVdwPvm8_eackw=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\oo6E+xcr7pCcTFybu+QYg8i+S2U=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\pffCIp1VUEuxGrvKDCBb5PqGzM4=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\PIasgemxMa7nr1plJwQu1pGB6bM=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\ptZ2HK3Ned5oah4Jw+axLdg8rIg=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\PxjyeNL9P+0queSjFJ_71KtcGrw=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\qNmKJJdFgDKhTKFVc4XgMe2eD_k=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\rS6cJ2DRz9Qv2nz5nEeBxQa8fXY=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\uKGIu5Tq4lZg5qFytSnwImGD980=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\v3EQU5vuTFKQNFfP8v+B058a67E=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\vkkdiKx08CQgRasBKpkeSqtJKak=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\VtA0kfxafzfVBb3p6j+88G25ci4=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\w097pL+z2C2eelc6+tqnEU6XgrM=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\WLES5WOLqfOLJD_UynaLBsOzfTs=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\wQ9BiCb5czcmMFW_PK5S1pPYt9g=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\WyPxjc2Cra+pKlVm2n5Ks4YrX_g=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\yHxXEIR28BtbWw+Xf7dsesfUIOc=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\ykAgypHv6MnR_8v_WLL3Zsk3NBc=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\YR9QaAXcwyULneOTwpDkITnA6KY=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\Z6XPpqD3R9TRZJIIvoofAXxGaXA=` (Unknown)
-            - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\zip-cache\Zhhet9zOZY+KMAQ4smlbLABoFvI=` (Unknown)
-          - 📄 `app\build\intermediates\incremental\release-mergeJavaRes\merge-state` (Unknown)
       - 📁 `app\build\intermediates\java_res/`
         - 📁 `app\build\intermediates\java_res\debug/`
-          - 📁 `app\build\intermediates\java_res\debug\processDebugJavaRes/`
-        - 📁 `app\build\intermediates\java_res\release/`
       - 📁 `app\build\intermediates\javac/`
         - 📁 `app\build\intermediates\javac\debug/`
           - 📁 `app\build\intermediates\javac\debug\classes/`
             - 📁 `app\build\intermediates\javac\debug\classes\com/`
               - 📁 `app\build\intermediates\javac\debug\classes\com\motiondetector/`
                 - 📁 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding/`
+                  - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ActivityLobbyBinding.class` (Unknown)
                   - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ActivityMainBinding.class` (Unknown)
+                  - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\databinding\ItemParticipantRoleBinding.class` (Unknown)
                 - 📄 `app\build\intermediates\javac\debug\classes\com\motiondetector\BuildConfig.class` (Unknown)
-          - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac/`
-            - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac\classes/`
-              - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac\classes\com/`
-                - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac\classes\com\motiondetector/`
-                  - 📁 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac\classes\com\motiondetector\databinding/`
-                    - 📄 `app\build\intermediates\javac\debug\compileDebugJavaWithJavac\classes\com\motiondetector\databinding\ActivityMainBinding.class` (Unknown)
-        - 📁 `app\build\intermediates\javac\release/`
-          - 📁 `app\build\intermediates\javac\release\classes/`
-            - 📁 `app\build\intermediates\javac\release\classes\com/`
-              - 📁 `app\build\intermediates\javac\release\classes\com\motiondetector/`
-                - 📁 `app\build\intermediates\javac\release\classes\com\motiondetector\databinding/`
-                  - 📄 `app\build\intermediates\javac\release\classes\com\motiondetector\databinding\ActivityMainBinding.class` (Unknown)
-      - 📁 `app\build\intermediates\linked_resources_binary_format/`
-        - 📁 `app\build\intermediates\linked_resources_binary_format\debug/`
-          - 📁 `app\build\intermediates\linked_resources_binary_format\debug\processDebugResources/`
-            - 📄 `app\build\intermediates\linked_resources_binary_format\debug\processDebugResources\linked-resources-binary-format-debug.ap_` (Unknown)
-            - 📄 `app\build\intermediates\linked_resources_binary_format\debug\processDebugResources\output-metadata.json` (JSON)
-      - 📁 `app\build\intermediates\lint_intermediate_text_report/`
-        - 📁 `app\build\intermediates\lint_intermediate_text_report\debug/`
-          - 📄 `app\build\intermediates\lint_intermediate_text_report\debug\lint-results-debug.txt` (Unknown)
-      - 📁 `app\build\intermediates\lint_partial_results/`
-        - 📁 `app\build\intermediates\lint_partial_results\debug/`
-      - 📁 `app\build\intermediates\lint_report_lint_model/`
-        - 📁 `app\build\intermediates\lint_report_lint_model\debug/`
-          - 📁 `app\build\intermediates\lint_report_lint_model\debug\generateDebugLintReportModel/`
-            - 📄 `app\build\intermediates\lint_report_lint_model\debug\generateDebugLintReportModel\debug-artifact-dependencies.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_report_lint_model\debug\generateDebugLintReportModel\debug-artifact-libraries.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_report_lint_model\debug\generateDebugLintReportModel\debug-testArtifact-dependencies.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_report_lint_model\debug\generateDebugLintReportModel\debug-testArtifact-libraries.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_report_lint_model\debug\generateDebugLintReportModel\debug.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_report_lint_model\debug\generateDebugLintReportModel\module.xml` (Unknown)
-      - 📁 `app\build\intermediates\lint_return_value/`
-        - 📁 `app\build\intermediates\lint_return_value\debug/`
-          - 📄 `app\build\intermediates\lint_return_value\debug\return-value-debug.txt` (Unknown)
-      - 📁 `app\build\intermediates\lint_vital_partial_results/`
-        - 📁 `app\build\intermediates\lint_vital_partial_results\release/`
-      - 📁 `app\build\intermediates\lint_vital_report_lint_model/`
-        - 📁 `app\build\intermediates\lint_vital_report_lint_model\release/`
-          - 📁 `app\build\intermediates\lint_vital_report_lint_model\release\generateReleaseLintVitalReportModel/`
-            - 📄 `app\build\intermediates\lint_vital_report_lint_model\release\generateReleaseLintVitalReportModel\module.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_vital_report_lint_model\release\generateReleaseLintVitalReportModel\release-artifact-dependencies.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_vital_report_lint_model\release\generateReleaseLintVitalReportModel\release-artifact-libraries.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint_vital_report_lint_model\release\generateReleaseLintVitalReportModel\release.xml` (Unknown)
-      - 📁 `app\build\intermediates\lint-cache/`
-        - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug/`
-          - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google/`
-            - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx/`
-              - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\appcompat/`
-                - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\appcompat\group-index.xml` (Unknown)
-              - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\camera/`
-                - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\camera\group-index.xml` (Unknown)
-              - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\constraintlayout/`
-                - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\constraintlayout\group-index.xml` (Unknown)
-              - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\core/`
-                - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\androidx\core\group-index.xml` (Unknown)
-            - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\com/`
-              - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\com\google/`
-                - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\com\google\android/`
-                  - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\com\google\android\material/`
-                    - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\com\google\android\material\group-index.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\maven.google\master-index.xml` (Unknown)
-          - 📁 `app\build\intermediates\lint-cache\lintAnalyzeDebug\sdk_index/`
-            - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\sdk_index\snapshot.gz` (Unknown)
-          - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\api-versions-49-34rev3.bin` (Unknown)
-          - 📄 `app\build\intermediates\lint-cache\lintAnalyzeDebug\lint-cache-version.txt` (Unknown)
-        - 📁 `app\build\intermediates\lint-cache\lintReportDebug/`
-          - 📄 `app\build\intermediates\lint-cache\lintReportDebug\lint-cache-version.txt` (Unknown)
-        - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease/`
-          - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google/`
-            - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx/`
-              - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\appcompat/`
-                - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\appcompat\group-index.xml` (Unknown)
-              - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\camera/`
-                - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\camera\group-index.xml` (Unknown)
-              - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\constraintlayout/`
-                - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\constraintlayout\group-index.xml` (Unknown)
-              - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\core/`
-                - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\androidx\core\group-index.xml` (Unknown)
-            - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\com/`
-              - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\com\google/`
-                - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\com\google\android/`
-                  - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\com\google\android\material/`
-                    - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\com\google\android\material\group-index.xml` (Unknown)
-            - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\maven.google\master-index.xml` (Unknown)
-          - 📁 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\sdk_index/`
-            - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\sdk_index\snapshot.gz` (Unknown)
-          - 📄 `app\build\intermediates\lint-cache\lintVitalAnalyzeRelease\lint-cache-version.txt` (Unknown)
       - 📁 `app\build\intermediates\local_only_symbol_list/`
         - 📁 `app\build\intermediates\local_only_symbol_list\debug/`
-          - 📁 `app\build\intermediates\local_only_symbol_list\debug\parseDebugLocalResources/`
-            - 📄 `app\build\intermediates\local_only_symbol_list\debug\parseDebugLocalResources\R-def.txt` (Unknown)
           - 📄 `app\build\intermediates\local_only_symbol_list\debug\R-def.txt` (Unknown)
-        - 📁 `app\build\intermediates\local_only_symbol_list\release/`
-          - 📄 `app\build\intermediates\local_only_symbol_list\release\R-def.txt` (Unknown)
       - 📁 `app\build\intermediates\manifest_merge_blame_file/`
         - 📁 `app\build\intermediates\manifest_merge_blame_file\debug/`
-          - 📁 `app\build\intermediates\manifest_merge_blame_file\debug\processDebugMainManifest/`
-            - 📄 `app\build\intermediates\manifest_merge_blame_file\debug\processDebugMainManifest\manifest-merger-blame-debug-report.txt` (Unknown)
           - 📄 `app\build\intermediates\manifest_merge_blame_file\debug\manifest-merger-blame-debug-report.txt` (Unknown)
-        - 📁 `app\build\intermediates\manifest_merge_blame_file\release/`
-          - 📄 `app\build\intermediates\manifest_merge_blame_file\release\manifest-merger-blame-release-report.txt` (Unknown)
-      - 📁 `app\build\intermediates\merged_art_profile/`
-        - 📁 `app\build\intermediates\merged_art_profile\release/`
-          - 📄 `app\build\intermediates\merged_art_profile\release\baseline-prof.txt` (Unknown)
       - 📁 `app\build\intermediates\merged_java_res/`
         - 📁 `app\build\intermediates\merged_java_res\debug/`
-          - 📁 `app\build\intermediates\merged_java_res\debug\mergeDebugJavaResource/`
-            - 📄 `app\build\intermediates\merged_java_res\debug\mergeDebugJavaResource\base.jar` (Unknown)
           - 📄 `app\build\intermediates\merged_java_res\debug\base.jar` (Unknown)
-        - 📁 `app\build\intermediates\merged_java_res\release/`
-          - 📄 `app\build\intermediates\merged_java_res\release\base.jar` (Unknown)
       - 📁 `app\build\intermediates\merged_jni_libs/`
         - 📁 `app\build\intermediates\merged_jni_libs\debug/`
-          - 📁 `app\build\intermediates\merged_jni_libs\debug\mergeDebugJniLibFolders/`
-        - 📁 `app\build\intermediates\merged_jni_libs\release/`
       - 📁 `app\build\intermediates\merged_manifest/`
         - 📁 `app\build\intermediates\merged_manifest\debug/`
-          - 📁 `app\build\intermediates\merged_manifest\debug\processDebugMainManifest/`
-            - 📄 `app\build\intermediates\merged_manifest\debug\processDebugMainManifest\AndroidManifest.xml` (Unknown)
           - 📄 `app\build\intermediates\merged_manifest\debug\AndroidManifest.xml` (Unknown)
-        - 📁 `app\build\intermediates\merged_manifest\release/`
-          - 📄 `app\build\intermediates\merged_manifest\release\AndroidManifest.xml` (Unknown)
       - 📁 `app\build\intermediates\merged_manifests/`
         - 📁 `app\build\intermediates\merged_manifests\debug/`
           - 📄 `app\build\intermediates\merged_manifests\debug\AndroidManifest.xml` (Unknown)
           - 📄 `app\build\intermediates\merged_manifests\debug\output-metadata.json` (JSON)
-        - 📁 `app\build\intermediates\merged_manifests\release/`
-          - 📄 `app\build\intermediates\merged_manifests\release\AndroidManifest.xml` (Unknown)
-          - 📄 `app\build\intermediates\merged_manifests\release\output-metadata.json` (JSON)
-      - 📁 `app\build\intermediates\merged_native_libs/`
-        - 📁 `app\build\intermediates\merged_native_libs\debug/`
-          - 📁 `app\build\intermediates\merged_native_libs\debug\mergeDebugNativeLibs/`
-        - 📁 `app\build\intermediates\merged_native_libs\release/`
       - 📁 `app\build\intermediates\merged_res/`
         - 📁 `app\build\intermediates\merged_res\debug/`
+          - 📄 `app\build\intermediates\merged_res\debug\layout_activity_lobby.xml.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\layout_activity_main.xml.flat` (Unknown)
+          - 📄 `app\build\intermediates\merged_res\debug\layout_item_participant_role.xml.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values_values.arsc.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values-af_values-af.arsc.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values-am_values-am.arsc.flat` (Unknown)
@@ -1048,238 +584,50 @@ This file maintains an up-to-date list of project files and structure.
           - 📄 `app\build\intermediates\merged_res\debug\values-zh-rHK_values-zh-rHK.arsc.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values-zh-rTW_values-zh-rTW.arsc.flat` (Unknown)
           - 📄 `app\build\intermediates\merged_res\debug\values-zu_values-zu.arsc.flat` (Unknown)
-        - 📁 `app\build\intermediates\merged_res\release/`
-          - 📄 `app\build\intermediates\merged_res\release\layout_activity_main.xml.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values_values.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-af_values-af.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-am_values-am.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ar_values-ar.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-as_values-as.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-az_values-az.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-b+es+419_values-b+es+419.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-b+sr+Latn_values-b+sr+Latn.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-be_values-be.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-bg_values-bg.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-bn_values-bn.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-bs_values-bs.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ca_values-ca.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-cs_values-cs.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-da_values-da.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-de_values-de.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-el_values-el.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-en-rAU_values-en-rAU.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-en-rCA_values-en-rCA.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-en-rGB_values-en-rGB.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-en-rIN_values-en-rIN.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-en-rXC_values-en-rXC.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-es_values-es.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-es-rUS_values-es-rUS.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-et_values-et.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-eu_values-eu.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-fa_values-fa.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-fi_values-fi.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-fr_values-fr.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-fr-rCA_values-fr-rCA.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-gl_values-gl.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-gu_values-gu.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-h320dp-port-v13_values-h320dp-port-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-h360dp-land-v13_values-h360dp-land-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-h480dp-land-v13_values-h480dp-land-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-h550dp-port-v13_values-h550dp-port-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-h720dp-v13_values-h720dp-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-hdpi-v4_values-hdpi-v4.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-hi_values-hi.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-hr_values-hr.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-hu_values-hu.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-hy_values-hy.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-in_values-in.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-is_values-is.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-it_values-it.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-iw_values-iw.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ja_values-ja.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ka_values-ka.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-kk_values-kk.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-km_values-km.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-kn_values-kn.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ko_values-ko.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ky_values-ky.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-land_values-land.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-large-v4_values-large-v4.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ldltr-v21_values-ldltr-v21.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ldrtl-v17_values-ldrtl-v17.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-lo_values-lo.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-lt_values-lt.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-lv_values-lv.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-mk_values-mk.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ml_values-ml.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-mn_values-mn.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-mr_values-mr.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ms_values-ms.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-my_values-my.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-nb_values-nb.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ne_values-ne.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-night-v8_values-night-v8.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-nl_values-nl.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-or_values-or.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-pa_values-pa.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-pl_values-pl.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-port_values-port.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-pt_values-pt.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-pt-rBR_values-pt-rBR.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-pt-rPT_values-pt-rPT.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ro_values-ro.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ru_values-ru.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-si_values-si.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-sk_values-sk.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-sl_values-sl.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-small-v4_values-small-v4.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-sq_values-sq.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-sr_values-sr.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-sv_values-sv.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-sw_values-sw.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-sw600dp-v13_values-sw600dp-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ta_values-ta.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-te_values-te.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-th_values-th.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-tl_values-tl.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-tr_values-tr.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-uk_values-uk.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-ur_values-ur.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-uz_values-uz.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v16_values-v16.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v17_values-v17.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v18_values-v18.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v21_values-v21.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v22_values-v22.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v23_values-v23.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v24_values-v24.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v25_values-v25.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v26_values-v26.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v28_values-v28.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-v31_values-v31.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-vi_values-vi.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-w320dp-land-v13_values-w320dp-land-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-w360dp-port-v13_values-w360dp-port-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-w400dp-port-v13_values-w400dp-port-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-w600dp-land-v13_values-w600dp-land-v13.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-watch-v20_values-watch-v20.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-watch-v21_values-watch-v21.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-xlarge-v4_values-xlarge-v4.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-zh-rCN_values-zh-rCN.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-zh-rHK_values-zh-rHK.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-zh-rTW_values-zh-rTW.arsc.flat` (Unknown)
-          - 📄 `app\build\intermediates\merged_res\release\values-zu_values-zu.arsc.flat` (Unknown)
       - 📁 `app\build\intermediates\merged_res_blame_folder/`
         - 📁 `app\build\intermediates\merged_res_blame_folder\debug/`
-        - 📁 `app\build\intermediates\merged_res_blame_folder\release/`
       - 📁 `app\build\intermediates\merged_shaders/`
         - 📁 `app\build\intermediates\merged_shaders\debug/`
-          - 📁 `app\build\intermediates\merged_shaders\debug\mergeDebugShaders/`
-        - 📁 `app\build\intermediates\merged_shaders\release/`
-      - 📁 `app\build\intermediates\merged_test_only_native_libs/`
-        - 📁 `app\build\intermediates\merged_test_only_native_libs\debug/`
-          - 📁 `app\build\intermediates\merged_test_only_native_libs\debug\mergeDebugNativeLibs/`
-      - 📁 `app\build\intermediates\metadata_library_dependencies_report/`
-        - 📁 `app\build\intermediates\metadata_library_dependencies_report\release/`
-          - 📄 `app\build\intermediates\metadata_library_dependencies_report\release\dependencies.pb` (Unknown)
       - 📁 `app\build\intermediates\mixed_scope_dex_archive/`
         - 📁 `app\build\intermediates\mixed_scope_dex_archive\debug/`
-          - 📁 `app\build\intermediates\mixed_scope_dex_archive\debug\dexBuilderDebug/`
-        - 📁 `app\build\intermediates\mixed_scope_dex_archive\release/`
-      - 📁 `app\build\intermediates\native_symbol_tables/`
-        - 📁 `app\build\intermediates\native_symbol_tables\release/`
       - 📁 `app\build\intermediates\navigation_json/`
         - 📁 `app\build\intermediates\navigation_json\debug/`
-          - 📁 `app\build\intermediates\navigation_json\debug\extractDeepLinksDebug/`
-            - 📄 `app\build\intermediates\navigation_json\debug\extractDeepLinksDebug\navigation.json` (JSON)
           - 📄 `app\build\intermediates\navigation_json\debug\navigation.json` (JSON)
-        - 📁 `app\build\intermediates\navigation_json\release/`
-          - 📄 `app\build\intermediates\navigation_json\release\navigation.json` (JSON)
-      - 📁 `app\build\intermediates\nested_resources_validation_report/`
-        - 📁 `app\build\intermediates\nested_resources_validation_report\debug/`
-          - 📁 `app\build\intermediates\nested_resources_validation_report\debug\generateDebugResources/`
-            - 📄 `app\build\intermediates\nested_resources_validation_report\debug\generateDebugResources\nestedResourcesValidationReport.txt` (Unknown)
-      - 📁 `app\build\intermediates\optimized_processed_res/`
-        - 📁 `app\build\intermediates\optimized_processed_res\release/`
-          - 📄 `app\build\intermediates\optimized_processed_res\release\output-metadata.json` (JSON)
-          - 📄 `app\build\intermediates\optimized_processed_res\release\resources-release-optimize.ap_` (Unknown)
       - 📁 `app\build\intermediates\packaged_manifests/`
         - 📁 `app\build\intermediates\packaged_manifests\debug/`
           - 📄 `app\build\intermediates\packaged_manifests\debug\AndroidManifest.xml` (Unknown)
           - 📄 `app\build\intermediates\packaged_manifests\debug\output-metadata.json` (JSON)
-        - 📁 `app\build\intermediates\packaged_manifests\release/`
-          - 📄 `app\build\intermediates\packaged_manifests\release\AndroidManifest.xml` (Unknown)
-          - 📄 `app\build\intermediates\packaged_manifests\release\output-metadata.json` (JSON)
       - 📁 `app\build\intermediates\packaged_res/`
         - 📁 `app\build\intermediates\packaged_res\debug/`
           - 📁 `app\build\intermediates\packaged_res\debug\layout/`
+            - 📄 `app\build\intermediates\packaged_res\debug\layout\activity_lobby.xml` (Unknown)
             - 📄 `app\build\intermediates\packaged_res\debug\layout\activity_main.xml` (Unknown)
-        - 📁 `app\build\intermediates\packaged_res\release/`
-          - 📁 `app\build\intermediates\packaged_res\release\layout/`
-            - 📄 `app\build\intermediates\packaged_res\release\layout\activity_main.xml` (Unknown)
+            - 📄 `app\build\intermediates\packaged_res\debug\layout\item_participant_role.xml` (Unknown)
+          - 📁 `app\build\intermediates\packaged_res\debug\values/`
+            - 📄 `app\build\intermediates\packaged_res\debug\values\values.xml` (Unknown)
       - 📁 `app\build\intermediates\processed_res/`
         - 📁 `app\build\intermediates\processed_res\debug/`
-        - 📁 `app\build\intermediates\processed_res\release/`
       - 📁 `app\build\intermediates\project_dex_archive/`
         - 📁 `app\build\intermediates\project_dex_archive\debug/`
-          - 📁 `app\build\intermediates\project_dex_archive\debug\dexBuilderDebug/`
-        - 📁 `app\build\intermediates\project_dex_archive\release/`
-      - 📁 `app\build\intermediates\runtime_app_classes_jar/`
-        - 📁 `app\build\intermediates\runtime_app_classes_jar\debug/`
-          - 📄 `app\build\intermediates\runtime_app_classes_jar\debug\classes.jar` (Unknown)
-        - 📁 `app\build\intermediates\runtime_app_classes_jar\release/`
-          - 📄 `app\build\intermediates\runtime_app_classes_jar\release\classes.jar` (Unknown)
       - 📁 `app\build\intermediates\runtime_symbol_list/`
         - 📁 `app\build\intermediates\runtime_symbol_list\debug/`
-          - 📁 `app\build\intermediates\runtime_symbol_list\debug\processDebugResources/`
-            - 📄 `app\build\intermediates\runtime_symbol_list\debug\processDebugResources\R.txt` (Unknown)
           - 📄 `app\build\intermediates\runtime_symbol_list\debug\R.txt` (Unknown)
-        - 📁 `app\build\intermediates\runtime_symbol_list\release/`
-          - 📄 `app\build\intermediates\runtime_symbol_list\release\R.txt` (Unknown)
-      - 📁 `app\build\intermediates\sdk_dependency_data/`
-        - 📁 `app\build\intermediates\sdk_dependency_data\release/`
-          - 📄 `app\build\intermediates\sdk_dependency_data\release\sdkDependencyData.pb` (Unknown)
       - 📁 `app\build\intermediates\signing_config_versions/`
         - 📁 `app\build\intermediates\signing_config_versions\debug/`
-          - 📁 `app\build\intermediates\signing_config_versions\debug\writeDebugSigningConfigVersions/`
-            - 📄 `app\build\intermediates\signing_config_versions\debug\writeDebugSigningConfigVersions\signing-config-versions.json` (JSON)
           - 📄 `app\build\intermediates\signing_config_versions\debug\signing-config-versions.json` (JSON)
-        - 📁 `app\build\intermediates\signing_config_versions\release/`
-          - 📄 `app\build\intermediates\signing_config_versions\release\signing-config-versions.json` (JSON)
       - 📁 `app\build\intermediates\source_set_path_map/`
         - 📁 `app\build\intermediates\source_set_path_map\debug/`
-          - 📁 `app\build\intermediates\source_set_path_map\debug\mapDebugSourceSetPaths/`
-            - 📄 `app\build\intermediates\source_set_path_map\debug\mapDebugSourceSetPaths\file-map.txt` (Unknown)
           - 📄 `app\build\intermediates\source_set_path_map\debug\file-map.txt` (Unknown)
-        - 📁 `app\build\intermediates\source_set_path_map\release/`
-          - 📄 `app\build\intermediates\source_set_path_map\release\file-map.txt` (Unknown)
       - 📁 `app\build\intermediates\stable_resource_ids_file/`
         - 📁 `app\build\intermediates\stable_resource_ids_file\debug/`
-          - 📁 `app\build\intermediates\stable_resource_ids_file\debug\processDebugResources/`
-            - 📄 `app\build\intermediates\stable_resource_ids_file\debug\processDebugResources\stableIds.txt` (Unknown)
           - 📄 `app\build\intermediates\stable_resource_ids_file\debug\stableIds.txt` (Unknown)
-        - 📁 `app\build\intermediates\stable_resource_ids_file\release/`
-          - 📄 `app\build\intermediates\stable_resource_ids_file\release\stableIds.txt` (Unknown)
-      - 📁 `app\build\intermediates\stripped_native_libs/`
-        - 📁 `app\build\intermediates\stripped_native_libs\debug/`
-          - 📁 `app\build\intermediates\stripped_native_libs\debug\stripDebugDebugSymbols/`
-        - 📁 `app\build\intermediates\stripped_native_libs\release/`
       - 📁 `app\build\intermediates\sub_project_dex_archive/`
         - 📁 `app\build\intermediates\sub_project_dex_archive\debug/`
-          - 📁 `app\build\intermediates\sub_project_dex_archive\debug\dexBuilderDebug/`
-        - 📁 `app\build\intermediates\sub_project_dex_archive\release/`
       - 📁 `app\build\intermediates\symbol_list_with_package_name/`
         - 📁 `app\build\intermediates\symbol_list_with_package_name\debug/`
-          - 📁 `app\build\intermediates\symbol_list_with_package_name\debug\processDebugResources/`
-            - 📄 `app\build\intermediates\symbol_list_with_package_name\debug\processDebugResources\package-aware-r.txt` (Unknown)
           - 📄 `app\build\intermediates\symbol_list_with_package_name\debug\package-aware-r.txt` (Unknown)
-        - 📁 `app\build\intermediates\symbol_list_with_package_name\release/`
-          - 📄 `app\build\intermediates\symbol_list_with_package_name\release\package-aware-r.txt` (Unknown)
       - 📁 `app\build\intermediates\validate_signing_config/`
         - 📁 `app\build\intermediates\validate_signing_config\debug/`
-      - 📁 `app\build\intermediates\variant_model/`
-        - 📁 `app\build\intermediates\variant_model\debug/`
-          - 📄 `app\build\intermediates\variant_model\debug\variant_model.json` (JSON)
     - 📁 `app\build\kotlin/`
       - 📁 `app\build\kotlin\compileDebugKotlin/`
         - 📁 `app\build\kotlin\compileDebugKotlin\cacheable/`
@@ -1291,7 +639,9 @@ This file maintains an up-to-date list of project files and structure.
               - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.keystream` (Unknown)
               - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.keystream.len` (Unknown)
               - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.len` (Unknown)
+              - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.values` (Unknown)
               - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.values.at` (Unknown)
+              - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.values.s` (Unknown)
             - 📁 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm/`
               - 📁 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin/`
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab` (Unknown)
@@ -1307,7 +657,9 @@ This file maintains an up-to-date list of project files and structure.
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.keystream` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.keystream.len` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.len` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.values` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.values.at` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.values.s` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab_i` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab_i.len` (Unknown)
@@ -1321,28 +673,34 @@ This file maintains an up-to-date list of project files and structure.
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.keystream` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.keystream.len` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.len` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.values` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\java-sources-proto-map.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\java-sources-proto-map.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\java-sources-proto-map.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\java-sources-proto-map.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\java-sources-proto-map.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\java-sources-proto-map.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\java-sources-proto-map.tab.values.at` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.values.s` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab_i` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab_i.len` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab.keystream` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab.keystream.len` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab.len` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\package-parts.tab.values.at` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab_i` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab_i.len` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.keystream` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.keystream.len` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.len` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.values` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.values.at` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.values.s` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab_i` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab_i.len` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.keystream` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.keystream.len` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.len` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.values` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.values.at` (Unknown)
+                - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.values.s` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab_i` (Unknown)
                 - 📄 `app\build\kotlin\compileDebugKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab_i.len` (Unknown)
@@ -1387,138 +745,151 @@ This file maintains an up-to-date list of project files and structure.
           - 📄 `app\build\kotlin\compileDebugKotlin\classpath-snapshot\shrunk-classpath-snapshot.bin` (Unknown)
         - 📁 `app\build\kotlin\compileDebugKotlin\local-state/`
           - 📄 `app\build\kotlin\compileDebugKotlin\local-state\build-history.bin` (Unknown)
-      - 📁 `app\build\kotlin\compileReleaseKotlin/`
-        - 📁 `app\build\kotlin\compileReleaseKotlin\cacheable/`
-          - 📁 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm/`
-            - 📁 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs/`
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab_i` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab_i.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.keystream` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.keystream.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\inputs\source-to-output.tab.values.at` (Unknown)
-            - 📁 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm/`
-              - 📁 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin/`
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-attributes.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\class-fq-name-to-source.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\constants.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\internal-name-to-source.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\proto.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\source-to-classes.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\subtypes.tab.values.at` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\supertypes.tab` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\supertypes.tab_i` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\supertypes.tab_i.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\supertypes.tab.keystream` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\supertypes.tab.keystream.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\supertypes.tab.len` (Unknown)
-                - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\jvm\kotlin\supertypes.tab.values.at` (Unknown)
-            - 📁 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups/`
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\counters.tab` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\file-to-id.tab` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\file-to-id.tab_i` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\file-to-id.tab_i.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\file-to-id.tab.keystream` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\file-to-id.tab.keystream.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\file-to-id.tab.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\file-to-id.tab.values.at` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\id-to-file.tab` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\id-to-file.tab_i` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\id-to-file.tab_i.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\id-to-file.tab.keystream` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\id-to-file.tab.keystream.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\id-to-file.tab.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\id-to-file.tab.values.at` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab_i` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab_i.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab.keystream` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab.keystream.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab.len` (Unknown)
-              - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\caches-jvm\lookups\lookups.tab.values.at` (Unknown)
-          - 📄 `app\build\kotlin\compileReleaseKotlin\cacheable\last-build.bin` (Unknown)
-        - 📁 `app\build\kotlin\compileReleaseKotlin\classpath-snapshot/`
-          - 📄 `app\build\kotlin\compileReleaseKotlin\classpath-snapshot\shrunk-classpath-snapshot.bin` (Unknown)
-        - 📁 `app\build\kotlin\compileReleaseKotlin\local-state/`
-          - 📄 `app\build\kotlin\compileReleaseKotlin\local-state\build-history.bin` (Unknown)
-    - 📁 `app\build\kotlinToolingMetadata/`
-      - 📄 `app\build\kotlinToolingMetadata\kotlin-tooling-metadata.json` (JSON)
     - 📁 `app\build\outputs/`
       - 📁 `app\build\outputs\apk/`
         - 📁 `app\build\outputs\apk\debug/`
           - 📄 `app\build\outputs\apk\debug\app-debug.apk` (Unknown)
           - 📄 `app\build\outputs\apk\debug\output-metadata.json` (JSON)
-        - 📁 `app\build\outputs\apk\release/`
-          - 📄 `app\build\outputs\apk\release\app-release-unsigned.apk` (Unknown)
-          - 📄 `app\build\outputs\apk\release\output-metadata.json` (JSON)
       - 📁 `app\build\outputs\logs/`
         - 📄 `app\build\outputs\logs\manifest-merger-debug-report.txt` (Unknown)
-        - 📄 `app\build\outputs\logs\manifest-merger-release-report.txt` (Unknown)
-      - 📁 `app\build\outputs\sdk-dependencies/`
-        - 📁 `app\build\outputs\sdk-dependencies\release/`
-          - 📄 `app\build\outputs\sdk-dependencies\release\sdkDependencies.txt` (Unknown)
-    - 📁 `app\build\reports/`
-      - 📄 `app\build\reports\lint-results-debug.html` (HTML)
-      - 📄 `app\build\reports\lint-results-debug.txt` (Unknown)
-      - 📄 `app\build\reports\lint-results-debug.xml` (Unknown)
-    - 📁 `app\build\snapshot/`
-      - 📁 `app\build\snapshot\kotlin/`
     - 📁 `app\build\tmp/`
       - 📁 `app\build\tmp\compileDebugJavaWithJavac/`
         - 📁 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction/`
           - 📁 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\backup-dir/`
           - 📁 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir/`
+            - 📄 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir\ActivityLobbyBinding.class.uniqueId2` (Unknown)
             - 📄 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir\ActivityMainBinding.class.uniqueId0` (Unknown)
+            - 📄 `app\build\tmp\compileDebugJavaWithJavac\compileTransaction\stash-dir\ItemParticipantRoleBinding.class.uniqueId1` (Unknown)
         - 📄 `app\build\tmp\compileDebugJavaWithJavac\previous-compilation-data.bin` (Unknown)
-      - 📁 `app\build\tmp\compileReleaseJavaWithJavac/`
-        - 📄 `app\build\tmp\compileReleaseJavaWithJavac\previous-compilation-data.bin` (Unknown)
       - 📁 `app\build\tmp\kotlin-classes/`
         - 📁 `app\build\tmp\kotlin-classes\debug/`
           - 📁 `app\build\tmp\kotlin-classes\debug\com/`
             - 📁 `app\build\tmp\kotlin-classes\debug\com\motiondetector/`
+              - 📁 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby/`
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ClientJoinPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ClientJoinPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ClientJoinPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\DetectionControlPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\DetectionControlPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\DetectionControlPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\DeviceIdProvider.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\DeviceRole.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\DeviceRole$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\HostOfferPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\HostOfferPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\HostOfferPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LanHelloPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LanHelloPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LanHelloPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LanReadyPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LanReadyPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LanReadyPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LaunchDetectorPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LaunchDetectorPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LaunchDetectorPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyModelsKt.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRecord.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRecord$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRecord$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$assignRole$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$beginOfflineClientSession$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$beginOfflineHostSession$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$close$2$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$createLobby$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$joinLobby$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$notifyLanReady$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$persistTimingEvent$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$recordTimingEvent$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$setSyncMode$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$submitTimingEvent$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$10.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$10$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$11.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$11$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$12.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$12$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$3.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$3$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$3$1$emit$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$4.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$4$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$5.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$5$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$5$1$emit$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$6.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$6$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$7.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$7$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$8.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$8$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$9.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbyRepository$subscribeToChannel$9$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbySession.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbySessionManager.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbySessionManager$DetectionStateListener.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbySessionManager$TimingController.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbySessionManager$TimingController$DefaultImpls.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\LobbySessionManager$TimingEventListener.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$Companion$Diff$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$ParticipantViewHolder.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantRoleAdapter$ParticipantViewHolder$bind$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\ParticipantState.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\RoleAssignmentPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\RoleAssignmentPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\RoleAssignmentPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\StatusMessage.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\StatusMessage$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\StatusMessage$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\SupabaseClientProvider.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\SyncMode.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\SyncMode$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\SyncModePayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\SyncModePayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\SyncModePayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventRequestPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventRequestPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventRequestPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventType.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingEventType$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingTransport.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\lobby\TimingTransport$Companion.class` (Unknown)
+              - 📁 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network/`
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryBroadcaster.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryBroadcaster$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryBroadcaster$start$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryListener.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryListener$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryListener$listen$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryPayload.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryPayload$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanDiscoveryPayload$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanEnvelope.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanEnvelope$$serializer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanEnvelope$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanInfoProvider.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanMessageCodec.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanMessageType.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanMessageType$Companion.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketClient.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketClient$connect$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketClient$connect$2$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketClient$disconnect$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketClient$send$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketServer.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketServer$broadcast$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketServer$readSocket$2.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketServer$start$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketServer$start$1$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketServer$start$1$1$1.class` (Unknown)
+                - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\network\LanSocketServer$stop$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\Camera2Manager.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\Camera2Manager$Camera2ManagerCallback.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\Camera2Manager$Companion.class` (Unknown)
@@ -1537,74 +908,107 @@ This file maintains an up-to-date list of project files and structure.
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\CaptureSessionManager$CaptureSessionCallback.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\CaptureSessionManager$Companion.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\CaptureSessionManager$sessionStateCallback$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$applySyncModeUi$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$Companion.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$connectLanClient$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$connectLanClient$1$2$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleDetectionRequest$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleHostFlow$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleHostFlow$2.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleJoinFlow$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$1$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$2$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$3$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$handleLanMessage$4$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$notifyPeersDetectorLaunch$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$1$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$10.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$10$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$2.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$2$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$3.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$3$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$4.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$4$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$5.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$5$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$6.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$6$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$7.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$7$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$8.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$8$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$9.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$observeRepositoryFlows$9$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$onCreate$1$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$onCreate$2$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$onCreate$3$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$setupLanDiscoveryButton$1$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$setupParticipantList$2$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$startLanServer$2.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$startLanServer$2$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$timingController$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$timingController$1$requestDetectionState$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$timingController$1$requestTimingEvent$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$triggerTimingEvent$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\LobbyActivity$WhenMappings.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$Companion.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$onCreate$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$detectionStateListener$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$getAvailableResolutions$lambda$10$$inlined$sortedByDescending$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupCamera2Callbacks$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupCamera2Callbacks$1$onCameraOpened$1$1.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupCameraSelector$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupListeners$2.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupListeners$3.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupListeners$4.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupListeners$5.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupListeners$6.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupListeners$7.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupListeners$8.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupResolutionSelector$$inlined$sortedByDescending$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$setupResolutionSelector$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$timingEventListener$1.class` (Unknown)
+              - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MainActivity$WhenMappings.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\MotionDetector.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\TimerManager.class` (Unknown)
               - 📄 `app\build\tmp\kotlin-classes\debug\com\motiondetector\TimerManager$timerRunnable$1.class` (Unknown)
           - 📁 `app\build\tmp\kotlin-classes\debug\META-INF/`
             - 📄 `app\build\tmp\kotlin-classes\debug\META-INF\app_debug.kotlin_module` (Unknown)
-        - 📁 `app\build\tmp\kotlin-classes\release/`
-          - 📁 `app\build\tmp\kotlin-classes\release\com/`
-            - 📁 `app\build\tmp\kotlin-classes\release\com\motiondetector/`
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\Camera2Manager.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\Camera2Manager$Camera2ManagerCallback.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\Camera2Manager$Companion.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\Camera2Manager$startPreview$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraCharacteristicsHelper.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraCharacteristicsHelper$CameraCapabilities.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraCharacteristicsHelper$CameraInfo.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraCharacteristicsHelper$Companion.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraPreview.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraPreview$Companion.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraPreview$PreviewCallback.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraPreview$ScaleType.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CameraPreview$WhenMappings.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CaptureSessionManager.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CaptureSessionManager$captureCallback$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CaptureSessionManager$CaptureSessionCallback.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CaptureSessionManager$Companion.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\CaptureSessionManager$sessionStateCallback$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$Companion.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$onCreate$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupCamera2Callbacks$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupCamera2Callbacks$1$onCameraOpened$1$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupCameraSelector$1.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupListeners$2.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupListeners$3.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupListeners$4.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupListeners$5.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MainActivity$setupListeners$6.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\MotionDetector.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\TimerManager.class` (Unknown)
-              - 📄 `app\build\tmp\kotlin-classes\release\com\motiondetector\TimerManager$timerRunnable$1.class` (Unknown)
-          - 📁 `app\build\tmp\kotlin-classes\release\META-INF/`
-            - 📄 `app\build\tmp\kotlin-classes\release\META-INF\app_release.kotlin_module` (Unknown)
   - 📁 `app\src/`
     - 📁 `app\src\main/`
       - 📁 `app\src\main\java/`
         - 📁 `app\src\main\java\com/`
           - 📁 `app\src\main\java\com\motiondetector/`
+            - 📁 `app\src\main\java\com\motiondetector\lobby/`
+              - 📄 `app\src\main\java\com\motiondetector\lobby\DeviceIdProvider.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\lobby\LobbyModels.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\lobby\LobbyRepository.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\lobby\LobbySessionManager.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\lobby\ParticipantRoleAdapter.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\lobby\SupabaseClientProvider.kt` (Unknown)
+            - 📁 `app\src\main\java\com\motiondetector\network/`
+              - 📄 `app\src\main\java\com\motiondetector\network\LanDiscovery.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\network\LanInfoProvider.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\network\LanMessageCodec.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\network\LanSocketClient.kt` (Unknown)
+              - 📄 `app\src\main\java\com\motiondetector\network\LanSocketServer.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\Camera2Manager.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\CameraCharacteristicsHelper.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\CameraPreview.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\CaptureSessionManager.kt` (Unknown)
+            - 📄 `app\src\main\java\com\motiondetector\LobbyActivity.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\MainActivity.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\MotionDetector.kt` (Unknown)
             - 📄 `app\src\main\java\com\motiondetector\TimerManager.kt` (Unknown)
       - 📁 `app\src\main\res/`
         - 📁 `app\src\main\res\layout/`
+          - 📄 `app\src\main\res\layout\activity_lobby.xml` (Unknown)
           - 📄 `app\src\main\res\layout\activity_main.xml` (Unknown)
+          - 📄 `app\src\main\res\layout\item_participant_role.xml` (Unknown)
+        - 📁 `app\src\main\res\values/`
+          - 📄 `app\src\main\res\values\strings.xml` (Unknown)
       - 📄 `app\src\main\AndroidManifest.xml` (Unknown)
   - 📄 `app\build.gradle.kts` (Unknown)
   - 📄 `app\proguard-rules.pro` (Unknown)
@@ -1612,6 +1016,18 @@ This file maintains an up-to-date list of project files and structure.
   - 📁 `build\reports/`
     - 📁 `build\reports\problems/`
       - 📄 `build\reports\problems\problems-report.html` (HTML)
+  - 📁 `build\tmp/`
+    - 📁 `build\tmp\realtimeInspect/`
+      - 📁 `build\tmp\realtimeInspect\META-INF/`
+        - 📁 `build\tmp\realtimeInspect\META-INF\com/`
+          - 📁 `build\tmp\realtimeInspect\META-INF\com\android/`
+            - 📁 `build\tmp\realtimeInspect\META-INF\com\android\build/`
+              - 📁 `build\tmp\realtimeInspect\META-INF\com\android\build\gradle/`
+                - 📄 `build\tmp\realtimeInspect\META-INF\com\android\build\gradle\aar-metadata.properties` (Unknown)
+      - 📄 `build\tmp\realtimeInspect\AndroidManifest.xml` (Unknown)
+      - 📄 `build\tmp\realtimeInspect\classes.jar` (Unknown)
+      - 📄 `build\tmp\realtimeInspect\R.txt` (Unknown)
+- 📁 `docs/`
 - 📁 `gradle/`
   - 📁 `gradle\wrapper/`
     - 📄 `gradle\wrapper\gradle-wrapper.jar` (Unknown)
@@ -1622,23 +1038,39 @@ This file maintains an up-to-date list of project files and structure.
   - 📄 `scripts\android_runner.py` (Python)
     - *Imports:* `__future__`, `argparse`, `os`, `platform`, `shutil`, `subprocess`, `sys`, `xml.etree.ElementTree`, `pathlib`, `typing`, `glob`
     - *Exports:* `run`, `detect_gradlew`, `parse_local_properties`, `find_apk`, `adb_path_from_props`, `parse_package_and_launcher`, `open_android_studio`, `git_sync`, `gradle_build`, `adb_install`, `adb_run`, `main`
+- 📁 `temp/`
+  - 📄 `temp\host_xiaomi.xml` (Unknown)
+  - 📄 `temp\pixel_after.xml` (Unknown)
+  - 📄 `temp\pixel_joined.xml` (Unknown)
+  - 📄 `temp\pixel.xml` (Unknown)
 - 📄 `_addglm.ps1` (Unknown)
 - 📄 `_remove_glm.ps1` (Unknown)
 - 📄 `.gitignore` (Unknown)
 - 📄 `.mcp.json` (JSON)
 - 📄 `ANALYSIS_SUMMARY.txt` (Unknown)
+- 📄 `app_flow_analyzer.py` (Python)
+  - *Imports:* `json`, `xml.etree.ElementTree`, `typing`, `re`, `time`, `subprocess`, `dataclasses`
+  - *Exports:* `UIElement`, `Screen`, `AppFlowAnalyzer`, `main`
+- 📄 `APP_FLOW_DOCUMENTATION.md` (Markdown)
 - 📄 `build-and-run.bat` (Unknown)
 - 📄 `build-and-run.sh` (Unknown)
 - 📄 `build.gradle.kts` (Unknown)
+- 📄 `display_coordinates.py` (Python)
+  - *Imports:* `json`
+  - *Exports:* `display_button_coordinates`, `generate_click_commands`
 - 📄 `gradle.properties` (Unknown)
 - 📄 `gradlew` (Unknown)
 - 📄 `gradlew.bat` (Unknown)
-- 📄 `HOT_RELOAD_GUIDE.md` (Markdown)
+- 📄 `hostdump.xml` (Unknown)
+- 📄 `lobbydump.xml` (Unknown)
 - 📄 `local.properties` (Unknown)
 - 📄 `package.json` (JSON)
 - 📄 `pnpm-lock.yaml` (Unknown)
-- 📄 `README.md` (Markdown)
+- 📄 `sample_app_flow_map.json` (JSON)
 - 📄 `settings.gradle.kts` (Unknown)
+- 📄 `uiautomator_app_mapper.py` (Python)
+  - *Imports:* `subprocess`, `json`, `xml.etree.ElementTree`, `typing`, `re`, `os`, `time`
+  - *Exports:* `UIAutomatorMapper`, `main`
 
 ---
-Last updated: 2025-11-15T17:15:46.716Z
+Last updated: 2025-11-16T09:50:49.981Z

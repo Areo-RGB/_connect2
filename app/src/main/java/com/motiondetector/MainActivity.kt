@@ -743,7 +743,7 @@ class MainActivity : AppCompatActivity() {
         runOnUiThread {
             Toast.makeText(
                 this,
-                "Assign a role in the lobby before using distributed detection.",
+                getString(R.string.role_missing_warning),
                 Toast.LENGTH_LONG
             ).show()
         }

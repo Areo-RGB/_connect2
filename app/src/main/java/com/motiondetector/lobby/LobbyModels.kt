@@ -73,8 +73,12 @@ enum class TimingTransport {
 
 @Serializable
 enum class SyncMode {
-    LAN,
-    SUPABASE
+    LAN_ONLY,
+    LAN_SUPABASE,
+    SUPABASE_ONLY;
+
+    fun usesLan(): Boolean = this != SUPABASE_ONLY
+    fun usesSupabase(): Boolean = this != LAN_ONLY
 }
 
 data class ParticipantState(

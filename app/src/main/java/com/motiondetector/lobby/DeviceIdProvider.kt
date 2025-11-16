@@ -8,3 +8,5 @@ object DeviceIdProvider {
         Settings.Secure.getString(context.contentResolver, Settings.Secure.ANDROID_ID) ?: "unknown-device"
 }
 
+
+

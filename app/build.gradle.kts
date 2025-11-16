@@ -39,7 +39,6 @@ android {
             // Optimize for hot reload
             isMinifyEnabled = false
             isJniDebuggable = true
-            isRenderscriptDebuggable = true
         }
         release {
             isMinifyEnabled = false
@@ -61,12 +60,7 @@ android {
 
     buildFeatures {
         viewBinding = true
-        buildConfig = true
-    }
-
-    // Enable incremental dexing for faster builds
-    dexOptions {
-        preDexLibraries = true
+        buildConfig = true  // Required for buildConfigField usage
     }
 
     // Optimizations for development builds

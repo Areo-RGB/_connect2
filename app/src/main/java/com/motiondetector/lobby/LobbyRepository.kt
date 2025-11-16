@@ -48,7 +48,7 @@ class LobbyRepository(
     private val _participants = MutableStateFlow<List<ParticipantState>>(emptyList())
     val participants: StateFlow<List<ParticipantState>> = _participants.asStateFlow()
 
-    private val _syncMode = MutableStateFlow(SyncMode.LAN)
+    private val _syncMode = MutableStateFlow(SyncMode.LAN_ONLY)
     val syncMode: StateFlow<SyncMode> = _syncMode.asStateFlow()
 
     private val _timingEvents =
@@ -109,7 +109,7 @@ class LobbyRepository(
         }
 
         upsertParticipant(hostDeviceId) { ParticipantState(deviceId = hostDeviceId, lanReady = true) }
-        _syncMode.value = SyncMode.LAN
+        _syncMode.value = SyncMode.LAN_ONLY
 
         subscribeToChannel(sessionCode)
         _statusMessages.emit(StatusMessage("Lobby $sessionCode created. Waiting for clients..."))
@@ -286,7 +286,7 @@ class LobbyRepository(
         selfDeviceId = hostDeviceId
         isHostSession = true
         upsertParticipant(hostDeviceId) { ParticipantState(deviceId = hostDeviceId, lanReady = true) }
-        _syncMode.value = SyncMode.LAN
+        _syncMode.value = SyncMode.LAN_ONLY
         scope.launch { _statusMessages.emit(StatusMessage("Hosting LAN-only lobby (offline).")) }
     }
 
@@ -295,7 +295,7 @@ class LobbyRepository(
         selfDeviceId = deviceId
         isHostSession = false
         upsertParticipant(deviceId) { ParticipantState(deviceId = deviceId, lanReady = false) }
-        _syncMode.value = SyncMode.LAN
+        _syncMode.value = SyncMode.LAN_ONLY
         scope.launch { _statusMessages.emit(StatusMessage("Joined LAN-only lobby (offline).")) }
     }
 
@@ -310,7 +310,7 @@ class LobbyRepository(
         currentLobbyId = null
         participantCache.clear()
         _participants.value = emptyList()
-        _syncMode.value = SyncMode.LAN
+        _syncMode.value = SyncMode.LAN_ONLY
     }
 
     private suspend fun subscribeToChannel(sessionCode: String) {
