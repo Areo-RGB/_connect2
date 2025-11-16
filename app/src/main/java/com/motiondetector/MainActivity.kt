@@ -108,6 +108,7 @@ class MainActivity : AppCompatActivity() {
     private var isSettingsExpanded = false
     private val historyEntries = mutableListOf<HistoryEntry>()
     private val historyTimeFormatter = SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
+    private var currentSessionStartTime: Long? = null
 
     // Tripwire state
     private var tripwirePosition: Float = 0.5f // 50%
@@ -157,8 +158,8 @@ class MainActivity : AppCompatActivity() {
 
         // Check camera permissions
         if (allPermissionsGranted()) {
+            // setupResolutionSelector() is called inside setupCameraSelector()
             setupCameraSelector()
-            setupResolutionSelector()
             // Set initial tripwire view state
             previewView.post { updateTripwireView() }
         } else {
@@ -325,37 +326,45 @@ class MainActivity : AppCompatActivity() {
     private fun recordHistoryEntry(event: TimingEventPayload) {
         val controller = LobbySessionManager.timingController ?: return
         if (!controller.isHost()) return
-        val elapsed = if (event.eventType == TimingEventType.START) 0L else timerManager.getElapsedTime()
-        val entry = HistoryEntry(
-            timestamp = System.currentTimeMillis(),
-            eventType = event.eventType,
-            markerLabel = event.markerLabel,
-            deviceId = event.deviceId,
-            elapsedMillis = elapsed
-        )
-        historyEntries.add(0, entry)
-        if (historyEntries.size > 20) {
-            historyEntries.removeAt(historyEntries.lastIndex)
+        
+        when (event.eventType) {
+            TimingEventType.START -> {
+                // Store the start time for this session
+                currentSessionStartTime = System.currentTimeMillis()
+            }
+            TimingEventType.FINISH -> {
+                // Only record history entry when FINISH is received
+                val startTime = currentSessionStartTime ?: return
+                val finishTime = System.currentTimeMillis()
+                val elapsedMillis = finishTime - startTime
+                
+                val entry = HistoryEntry(
+                    timestamp = finishTime,
+                    elapsedMillis = elapsedMillis,
+                    deviceId = event.deviceId
+                )
+                historyEntries.add(0, entry)
+                if (historyEntries.size > 20) {
+                    historyEntries.removeAt(historyEntries.lastIndex)
+                }
+                currentSessionStartTime = null // Reset for next session
+                runOnUiThread { renderHistoryEntries() }
+            }
+            TimingEventType.SPLIT -> {
+                // Don't record split events in history
+            }
         }
-        runOnUiThread { renderHistoryEntries() }
     }
 
     private fun formatHistoryTitle(entry: HistoryEntry): String {
-        val eventLabel = when (entry.eventType) {
-            TimingEventType.START -> "Start"
-            TimingEventType.SPLIT -> "Split"
-            TimingEventType.FINISH -> "Finish"
-        }
-        val markerSuffix = entry.markerLabel?.let { " • ${it.uppercase()}" } ?: ""
-        val timestamp = historyTimeFormatter.format(Date(entry.timestamp))
-        return "$eventLabel$markerSuffix • $timestamp"
+        val elapsedSeconds = entry.elapsedMillis / 1000f
+        return String.format(Locale.getDefault(), "%.3f s", elapsedSeconds)
     }
 
     private fun formatHistoryDetail(entry: HistoryEntry): String {
-        val elapsedSeconds = entry.elapsedMillis / 1000f
-        val elapsedText = String.format(Locale.getDefault(), "Elapsed %.3f s", elapsedSeconds)
+        val timestamp = historyTimeFormatter.format(Date(entry.timestamp))
         val deviceTail = entry.deviceId.takeLast(4)
-        return "$elapsedText • Device $deviceTail"
+        return "$timestamp • Device $deviceTail"
     }
 
     private fun isHostDevice(): Boolean = LobbySessionManager.timingController?.isHost() == true
@@ -529,6 +538,14 @@ class MainActivity : AppCompatActivity() {
             override fun onNothingSelected(parent: AdapterView<*>?) {
                 android.util.Log.d("MainActivity", "Nothing selected in camera spinner")
             }
+        }
+        
+        // Start camera with default selection (this will trigger onItemSelected)
+        // But also explicitly start it to ensure it opens even if listener doesn't fire
+        if (availableCameras.isNotEmpty()) {
+            selectedCameraLensFacing = availableCameras[defaultIndex]
+            setupResolutionSelector()
+            startCamera()
         }
     }
 
@@ -883,10 +900,13 @@ class MainActivity : AppCompatActivity() {
                 splitEventSent = false
                 finishEventSent = false
                 triggeredSplitMarkers.clear()
+                // Record start time for history
+                recordHistoryEntry(event)
             }
             TimingEventType.SPLIT -> {
                 splitEventSent = true
                 event.markerLabel?.let { triggeredSplitMarkers.add(it) }
+                // Don't record split events in history
             }
             TimingEventType.FINISH -> {
                 if (timerStarted) {
@@ -894,10 +914,11 @@ class MainActivity : AppCompatActivity() {
                     timerStarted = false
                 }
                 finishEventSent = true
+                // Record finish time and create history entry
+                recordHistoryEntry(event)
             }
         }
         showGlobalTimingStatus(event)
-        recordHistoryEntry(event)
         LobbySessionManager.currentRole()?.let { updateDistributedStatus(it) }
     }
 
@@ -915,10 +936,8 @@ class MainActivity : AppCompatActivity() {
     }
     private data class HistoryEntry(
         val timestamp: Long,
-        val eventType: TimingEventType,
-        val markerLabel: String?,
-        val deviceId: String,
-        val elapsedMillis: Long
+        val elapsedMillis: Long,
+        val deviceId: String
     )
 
     private fun allPermissionsGranted() = REQUIRED_PERMISSIONS.all {
@@ -934,8 +953,8 @@ class MainActivity : AppCompatActivity() {
         if (requestCode == REQUEST_CODE_PERMISSIONS) {
             if (allPermissionsGranted()) {
                 // Set up camera selector after permissions are granted
+                // setupResolutionSelector() is called inside setupCameraSelector()
                 setupCameraSelector()
-                setupResolutionSelector()
                 // Set initial tripwire view state
                 previewView.post { updateTripwireView() }
             } else {

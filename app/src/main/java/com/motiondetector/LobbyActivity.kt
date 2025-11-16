@@ -26,6 +26,7 @@ import com.motiondetector.lobby.TimingTransport
 import com.motiondetector.lobby.TimingEventRequestPayload
 import com.motiondetector.lobby.DetectionControlPayload
 import com.motiondetector.lobby.LanHelloPayload
+import com.motiondetector.lobby.RoleAssignmentPayload
 import com.motiondetector.network.LanInfoProvider
 import com.motiondetector.network.LanSocketClient
 import com.motiondetector.network.LanSocketServer
@@ -451,7 +452,12 @@ class LobbyActivity : AppCompatActivity() {
             context = this,
             isHostProvider = { lobbyRepository.isHost() }
         ) { deviceId, role ->
-            lifecycleScope.launch { lobbyRepository.assignRole(deviceId, role) }
+            lifecycleScope.launch {
+                lobbyRepository.assignRole(deviceId, role)
+                if (currentSyncMode.usesLan() && lobbyRepository.isHost()) {
+                    sendLanRoleAssignment(RoleAssignmentPayload(deviceId, role))
+                }
+            }
         }
         binding.participantList.layoutManager = LinearLayoutManager(this)
         binding.participantList.adapter = participantAdapter
@@ -550,6 +556,23 @@ class LobbyActivity : AppCompatActivity() {
                 envelope.hello?.let { hello ->
                     appendLog("Device ${hello.deviceId} connected over LAN (hello).")
                     lobbyRepository.registerLanParticipant(hello.deviceId)
+                    // Send all existing role assignments to the newly connected device
+                    if (lobbyRepository.isHost() && currentSyncMode.usesLan()) {
+                        lifecycleScope.launch {
+                            lobbyRepository.participants.value.forEach { participant ->
+                                if (participant.role != null) {
+                                    sendLanRoleAssignment(RoleAssignmentPayload(participant.deviceId, participant.role))
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+            LanMessageType.ROLE_ASSIGNMENT -> {
+                envelope.roleAssignment?.let { payload ->
+                    lifecycleScope.launch {
+                        lobbyRepository.consumeRoleAssignment(payload)
+                    }
                 }
             }
         }
@@ -709,6 +732,12 @@ class LobbyActivity : AppCompatActivity() {
     private suspend fun sendLanDetectionControl(active: Boolean) {
         if (!currentSyncMode.usesLan()) return
         val serialized = LanMessageCodec.encodeDetectionControl(DetectionControlPayload(active))
+        lanSocketServer?.broadcast(serialized)
+    }
+
+    private suspend fun sendLanRoleAssignment(payload: RoleAssignmentPayload) {
+        if (!currentSyncMode.usesLan() || !lobbyRepository.isHost()) return
+        val serialized = LanMessageCodec.encodeRoleAssignment(payload)
         lanSocketServer?.broadcast(serialized)
     }
 

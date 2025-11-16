@@ -17,19 +17,21 @@
             android:id="@+id/historyEventTitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:text="Start • 12:03:04.123"
+            android:text="12.345 s"
             android:textColor="#FFFFFF"
-            android:textSize="14sp"
-            android:textStyle="bold" />
+            android:textSize="20sp"
+            android:textStyle="bold"
+            android:gravity="center" />
 
         <TextView
             android:id="@+id/historyEventSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="Elapsed 0.000 s • Device 9f8d"
+            android:layout_marginTop="4dp"
+            android:text="12:03:04.123 • Device 9f8d"
             android:textColor="#CCCCCC"
-            android:textSize="12sp" />
+            android:textSize="11sp"
+            android:gravity="center" />
 
     </LinearLayout>
 

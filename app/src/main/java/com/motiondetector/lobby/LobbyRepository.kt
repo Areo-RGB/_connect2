@@ -247,6 +247,12 @@ class LobbyRepository(
         recordTimingEvent(payload, persist = false)
     }
 
+    suspend fun consumeRoleAssignment(payload: RoleAssignmentPayload) {
+        upsertParticipant(payload.deviceId) { current ->
+            (current ?: ParticipantState(deviceId = payload.deviceId)).copy(role = payload.role)
+        }
+    }
+
     suspend fun emitTimingRequest(payload: TimingEventRequestPayload) {
         _timingRequests.emit(payload)
     }
