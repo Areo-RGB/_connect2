@@ -329,18 +329,16 @@ class MainActivity : AppCompatActivity() {
         
         when (event.eventType) {
             TimingEventType.START -> {
-                // Store the start time for this session
-                currentSessionStartTime = event.timestamp
+                // Start event doesn't need history entry, just reset for next run
+                currentSessionStartTime = System.currentTimeMillis()
             }
             TimingEventType.FINISH, TimingEventType.SPLIT -> {
-                // Record history entry for FINISH and SPLIT events
-                val startTime = currentSessionStartTime ?: return
-                val eventTime = event.timestamp
-                val elapsedMillis = eventTime - startTime
+                // Use the actual elapsed time from TimerManager to match what user sees on screen
+                val elapsedMillis = timerManager.getElapsedTime()
                 
                 android.util.Log.d("MainActivity", "Creating history entry - event speed: ${event.speedMetersPerSecond}, distance: ${event.distanceMeters}, elapsed: ${elapsedMillis}ms")
                 val entry = HistoryEntry(
-                    timestamp = eventTime,
+                    timestamp = System.currentTimeMillis(),
                     elapsedMillis = elapsedMillis,
                     deviceId = event.deviceId,
                     eventType = event.eventType,
