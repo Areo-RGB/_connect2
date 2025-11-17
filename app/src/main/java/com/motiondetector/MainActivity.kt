@@ -90,7 +90,7 @@ class MainActivity : AppCompatActivity() {
         }
     }
 
-    private var isDetectionActive = false
+    @Volatile private var isDetectionActive = false
     private var timerStarted = false
     private var firstMotionDetected = false
     private var selectedCameraLensFacing = CameraCharacteristics.LENS_FACING_BACK
@@ -340,7 +340,6 @@ class MainActivity : AppCompatActivity() {
 
     private fun initializeViews() {
         previewView = findViewById(R.id.previewView)
-        previewView.setScaleType(CameraPreview.ScaleType.FIT_CENTER)
         motionStatus = findViewById(R.id.motionStatus)
         timerText = findViewById(R.id.timerText)
         sensitivityValueText = findViewById(R.id.sensitivityValueText)
@@ -677,10 +676,10 @@ class MainActivity : AppCompatActivity() {
         adapter.setDropDownViewResource(android.R.layout.simple_spinner_dropdown_item)
         resolutionSelectorSpinner.adapter = adapter
 
-        // Set default selection to resolution with width closest to 1280, or highest available if none found
-        val targetWidth = 1280
+        // Set default selection to resolution with width closest to 640 (480p), or highest available if none found
+        val targetWidth = 640
         selectedResolutionIndex = if (filteredResolutions.isNotEmpty()) {
-            // Find resolution with width closest to 1280
+            // Find resolution with width closest to 640
             val closestResolution = filteredResolutions.minByOrNull {
                 kotlin.math.abs(it.width - targetWidth)
             } ?: filteredResolutions[0]
@@ -692,7 +691,7 @@ class MainActivity : AppCompatActivity() {
         if (filteredResolutions.isNotEmpty()) {
             val defaultResolution = filteredResolutions[selectedResolutionIndex]
             camera2Manager.setTargetResolution(defaultResolution)
-            android.util.Log.d("MainActivity", "Setting default resolution to: ${defaultResolution.width}x${defaultResolution.height} (closest to 1280 width)")
+            android.util.Log.d("MainActivity", "Setting default resolution to: ${defaultResolution.width}x${defaultResolution.height} (closest to 480p)")
         }
 
         // Set up selection listener
@@ -770,36 +769,39 @@ class MainActivity : AppCompatActivity() {
     }
 
     private fun setDetectionActive(active: Boolean, triggeredByRemote: Boolean) {
-        if (isDetectionActive == active && triggeredByRemote) return
-        if (isDetectionActive == active && !triggeredByRemote) return
+        if (isDetectionActive == active) return
 
-        isDetectionActive = active
+        if (active) {
+            // Reset all detection-related state synchronously before activating.
+            // This prevents the background processing thread from using stale state.
+            motionDetector.reset()
+            timerManager.reset()
+            timerStarted = false
+            firstMotionDetected = false
+            lastDetectionTimestamp = 0L
+            startEventSent = false
+            splitEventSent = false
+            finishEventSent = false
+            triggeredSplitMarkers.clear()
 
-        triggeredSplitMarkers.clear()
-        runOnUiThread {
-            if (isDetectionActive) {
+            isDetectionActive = true // Activate after state is clean
+
+            runOnUiThread {
                 startStopButton.text = "Stop Detection"
-                motionDetector.reset()
-                timerManager.reset()
-                timerStarted = false
-                firstMotionDetected = false
-                lastDetectionTimestamp = 0L
-                startEventSent = false
-                splitEventSent = false
-                finishEventSent = false
                 motionStatus.text = "Waiting for first motion..."
                 motionStatus.setTextColor(
                     ContextCompat.getColor(this, android.R.color.white)
                 )
-            } else {
+            }
+        } else {
+            isDetectionActive = false // Deactivate first
+
+            runOnUiThread {
                 startStopButton.text = "Start Detection"
+                timerManager.stop()
                 timerManager.reset()
                 timerStarted = false
                 firstMotionDetected = false
-                lastDetectionTimestamp = 0L
-                startEventSent = false
-                splitEventSent = false
-                finishEventSent = false
                 motionStatus.text = "Detection stopped"
                 motionStatus.setTextColor(
                     ContextCompat.getColor(this, android.R.color.darker_gray)
@@ -808,9 +810,10 @@ class MainActivity : AppCompatActivity() {
         }
 
         if (!triggeredByRemote) {
-            val controller = LobbySessionManager.timingController
-            if (controller?.isHost() == true) {
-                LobbySessionManager.requestDetectionState(active)
+            LobbySessionManager.timingController?.let { controller ->
+                if (controller.isHost()) {
+                    LobbySessionManager.requestDetectionState(active)
+                }
             }
         }
     }

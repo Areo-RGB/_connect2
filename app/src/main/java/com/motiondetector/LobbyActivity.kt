@@ -47,7 +47,7 @@ class LobbyActivity : AppCompatActivity() {
     private lateinit var lanInfoProvider: LanInfoProvider
     private var lanSocketServer: LanSocketServer? = null
     private var lanSocketClient: LanSocketClient? = null
-    private val lanDiscoveryBroadcaster = LanDiscoveryBroadcaster()
+    private lateinit var lanDiscoveryBroadcaster: LanDiscoveryBroadcaster
     private val lanDiscoveryListener = LanDiscoveryListener()
     private var currentSession: LobbySession? = null
     private var isHost = false
@@ -89,6 +89,7 @@ class LobbyActivity : AppCompatActivity() {
         setContentView(binding.root)
 
         lanInfoProvider = LanInfoProvider(this)
+        lanDiscoveryBroadcaster = LanDiscoveryBroadcaster(lanInfoProvider)
         binding.syncModeGroup.isEnabled = true
         setupParticipantList()
         setupSyncModeToggle()

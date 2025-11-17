@@ -299,7 +299,7 @@
                             android:layout_width="wrap_content"
                             android:layout_height="wrap_content"
                             android:layout_marginTop="8dp"
-                            android:text="Width: 10%"
+                            android:text="Width: 3%"
                             android:textColor="#AAAAAA"
                             android:textSize="14sp" />
 
@@ -310,7 +310,7 @@
                             android:layout_marginTop="8dp"
                             android:max="50"
                             android:min="1"
-                            android:progress="10" />
+                            android:progress="3" />
 
                         <!-- Sensitivity Control Section -->
                         <TextView
@@ -481,4 +481,3 @@
     </ScrollView>
 
 </androidx.constraintlayout.widget.ConstraintLayout>
-

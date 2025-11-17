@@ -25,6 +25,7 @@ data class LanDiscoveryPayload(
 )
 
 class LanDiscoveryBroadcaster(
+    private val lanInfoProvider: LanInfoProvider,
     private val discoveryPort: Int = DEFAULT_DISCOVERY_PORT,
     private val scope: CoroutineScope = CoroutineScope(SupervisorJob() + Dispatchers.IO)
 ) {
@@ -36,10 +37,12 @@ class LanDiscoveryBroadcaster(
         broadcastJob = scope.launch {
             val socket = DatagramSocket().apply { broadcast = true }
             val message = Json.encodeToString(payload).toByteArray()
+            val broadcastAddr = lanInfoProvider.getBroadcastAddress()
+            Log.d(TAG, "Broadcasting discovery packets to: ${broadcastAddr.hostAddress}")
             val packet = DatagramPacket(
                 message,
                 message.size,
-                InetAddress.getByName(BROADCAST_ADDRESS),
+                broadcastAddr,
                 discoveryPort
             )
             try {
@@ -62,7 +65,6 @@ class LanDiscoveryBroadcaster(
 
     companion object {
         private const val TAG = "LanDiscoveryBroadcaster"
-        private const val BROADCAST_ADDRESS = "255.255.255.255"
         private const val BROADCAST_INTERVAL_MS = 1000L
         const val DEFAULT_DISCOVERY_PORT = 9777
     }
@@ -107,4 +109,3 @@ class LanDiscoveryListener(
         private const val DEFAULT_TIMEOUT_MS = 7000L
     }
 }
-

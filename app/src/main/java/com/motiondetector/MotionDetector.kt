@@ -14,7 +14,7 @@ class MotionDetector(
     private var sensitivity: Int = 30,  // Difference threshold (0-255) for absdiff
     private var motionThreshold: Double = 0.05  // Percentage of pixels that need to change
 ) {
-    private var previousFrame: Mat? = null
+    private var previousFrame: Mat = Mat()
     private var frameWidth: Int = 0
     private var frameHeight: Int = 0
 
@@ -28,6 +28,10 @@ class MotionDetector(
     // Tripwire properties
     private var tripwirePosition: Float = 0.5f // Center of the frame (0.0 to 1.0)
     private var tripwireWidth: Float = 0.1f // 10% of frame width (0.0 to 1.0)
+
+    // Frame skipping for stabilization
+    private var framesToSkip = 0
+    private val STABILIZATION_FRAME_COUNT = 5 // Skip 5 frames to allow camera to stabilize
 
     /**
      * Detects motion by comparing current frame with previous frame using OpenCV.
@@ -53,7 +57,7 @@ class MotionDetector(
             frameHeight = height
             // Initialize Mats with the correct size and type
             yuvMat.create(height + height / 2, width, CvType.CV_8UC1)
-            previousFrame?.release()
+            previousFrame.release()
             previousFrame = Mat(height, width, CvType.CV_8UC1)
         }
 
@@ -64,17 +68,25 @@ class MotionDetector(
         // Apply Gaussian blur to reduce noise. This is a standard step in motion detection.
         Imgproc.GaussianBlur(currentGrayMat, blurredMat, Size(5.0, 5.0), 0.0)
 
-        if (previousFrame == null || previousFrame!!.empty()) {
-            // This is the first frame.
+        if (previousFrame.empty()) {
+            // This is the first frame after a reset.
             // Initialize previousFrame with the current blurred frame.
-            blurredMat.copyTo(previousFrame!!)
+            blurredMat.copyTo(previousFrame)
             return false
         }
 
-        val motionDetected = compareFrames(previousFrame!!, blurredMat)
+        // Skip a few frames to allow the camera's auto-exposure and focus to stabilize.
+        if (framesToSkip > 0) {
+            framesToSkip--
+            // Keep updating the previous frame so the first comparison is against a recent frame.
+            blurredMat.copyTo(previousFrame)
+            return false
+        }
+
+        val motionDetected = compareFrames(previousFrame, blurredMat)
 
         // Update the previous frame for the next comparison.
-        blurredMat.copyTo(previousFrame!!)
+        blurredMat.copyTo(previousFrame)
 
         return motionDetected
     }
@@ -121,8 +133,9 @@ class MotionDetector(
      * Reset the detector (clears previous frame)
      */
     fun reset() {
-        previousFrame?.release()
-        previousFrame = null
+        previousFrame.release()
+        previousFrame = Mat()
+        framesToSkip = STABILIZATION_FRAME_COUNT
     }
 
     /**
