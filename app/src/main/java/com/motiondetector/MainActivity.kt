@@ -99,6 +99,11 @@ class MainActivity : AppCompatActivity() {
     private var availableResolutions: List<Size> = emptyList()
     private var selectedResolutionIndex = 0
 
+    // Single Device Mode
+    private var isSingleDeviceMode = false
+    private var lapCount = 0
+    private val lapTimes = mutableListOf<Long>()
+
     // FPS limiting
     private var targetFps = 15
     private var lastFrameTime = 0L
@@ -143,10 +148,18 @@ class MainActivity : AppCompatActivity() {
         super.onCreate(savedInstanceState)
         setContentView(R.layout.activity_main)
 
+        // Check if launched in single device mode
+        isSingleDeviceMode = intent.getBooleanExtra("SINGLE_DEVICE_MODE", false)
+
         // Initialize views
         initializeViews()
         setupSettingsCard()
         renderHistoryEntries()
+
+        // Hide lobby button in single device mode
+        if (isSingleDeviceMode) {
+            openLobbyButton.visibility = View.GONE
+        }
 
         // Initialize Camera2 components and main handler
         characteristicsHelper = CameraCharacteristicsHelper(this)
@@ -388,8 +401,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun renderHistoryEntries() {
         val isHost = isHostDevice()
-        historySection.visibility = if (isHost) View.VISIBLE else View.GONE
-        if (!isHost) return
+        // Show history in single device mode or if user is host
+        historySection.visibility = if (isHost || isSingleDeviceMode) View.VISIBLE else View.GONE
+        if (!isHost && !isSingleDeviceMode) return
         historyEmptyText.visibility = if (historyEntries.isEmpty()) View.VISIBLE else View.GONE
         historyListContainer.visibility = if (historyEntries.isEmpty()) View.GONE else View.VISIBLE
         historyListContainer.removeAllViews()
@@ -875,30 +889,58 @@ class MainActivity : AppCompatActivity() {
 
     private fun handleStandaloneMotion(motionDetected: Boolean) {
         runOnUiThread {
-            if (motionDetected) {
-                if (!timerStarted) {
-                    timerManager.start()
-                    timerStarted = true
-                    firstMotionDetected = true
-                    motionStatus.text = "Timer Started - First Motion!"
-                    motionStatus.setTextColor(
-                        ContextCompat.getColor(this, android.R.color.holo_green_light)
-                    )
-                } else if (firstMotionDetected) {
-                    timerManager.stop()
-                    timerStarted = false
-                    firstMotionDetected = false
-                    motionStatus.text = "Timer Stopped - Second Motion!"
-                    motionStatus.setTextColor(
-                        ContextCompat.getColor(this, android.R.color.holo_red_light)
-                    )
-                }
-            } else {
-                if (!timerStarted) {
-                    if (firstMotionDetected) {
-                        motionStatus.text = "Waiting for second motion..."
+            if (isSingleDeviceMode) {
+                // Single device laps mode
+                if (motionDetected) {
+                    if (!timerStarted) {
+                        // First lap starts
+                        timerManager.start()
+                        timerStarted = true
+                        lapCount = 0
+                        lapTimes.clear()
+                        motionStatus.text = "Lap tracking started!"
+                        motionStatus.setTextColor(
+                            ContextCompat.getColor(this, android.R.color.holo_green_light)
+                        )
+                    } else {
+                        // New lap detected
+                        val lapTime = timerManager.getElapsedTime()
+                        lapCount++
+                        lapTimes.add(lapTime)
+
+                        // Add lap to history
+                        val entry = HistoryEntry(
+                            timestamp = System.currentTimeMillis(),
+                            elapsedMillis = lapTime,
+                            deviceId = "single-device",
+                            eventType = TimingEventType.SPLIT,
+                            distanceMeters = null,
+                            speedMetersPerSecond = null
+                        )
+                        historyEntries.add(0, entry)
+                        if (historyEntries.size > 20) {
+                            historyEntries.removeAt(historyEntries.lastIndex)
+                        }
+                        renderHistoryEntries()
+
+                        motionStatus.text = "Lap $lapCount: ${formatLapTime(lapTime)}"
                         motionStatus.setTextColor(
                             ContextCompat.getColor(this, android.R.color.holo_orange_light)
+                        )
+
+                        // Reset timer for next lap
+                        timerManager.reset()
+                        timerManager.start()
+                    }
+                } else {
+                    if (timerStarted) {
+                        motionStatus.text = if (lapCount == 0) {
+                            "Running... waiting for lap"
+                        } else {
+                            "Lap $lapCount complete - waiting for next"
+                        }
+                        motionStatus.setTextColor(
+                            ContextCompat.getColor(this, android.R.color.white)
                         )
                     } else {
                         motionStatus.text = "Waiting for first motion..."
@@ -906,14 +948,54 @@ class MainActivity : AppCompatActivity() {
                             ContextCompat.getColor(this, android.R.color.white)
                         )
                     }
+                }
+            } else {
+                // Original two-motion mode
+                if (motionDetected) {
+                    if (!timerStarted) {
+                        timerManager.start()
+                        timerStarted = true
+                        firstMotionDetected = true
+                        motionStatus.text = "Timer Started - First Motion!"
+                        motionStatus.setTextColor(
+                            ContextCompat.getColor(this, android.R.color.holo_green_light)
+                        )
+                    } else if (firstMotionDetected) {
+                        timerManager.stop()
+                        timerStarted = false
+                        firstMotionDetected = false
+                        motionStatus.text = "Timer Stopped - Second Motion!"
+                        motionStatus.setTextColor(
+                            ContextCompat.getColor(this, android.R.color.holo_red_light)
+                        )
+                    }
                 } else {
-                    motionStatus.text = "Timer running - waiting for second motion..."
-                    motionStatus.setTextColor(
-                        ContextCompat.getColor(this, android.R.color.holo_orange_light)
-                    )
+                    if (!timerStarted) {
+                        if (firstMotionDetected) {
+                            motionStatus.text = "Waiting for second motion..."
+                            motionStatus.setTextColor(
+                                ContextCompat.getColor(this, android.R.color.holo_orange_light)
+                            )
+                        } else {
+                            motionStatus.text = "Waiting for first motion..."
+                            motionStatus.setTextColor(
+                                ContextCompat.getColor(this, android.R.color.white)
+                            )
+                        }
+                    } else {
+                        motionStatus.text = "Timer running - waiting for second motion..."
+                        motionStatus.setTextColor(
+                            ContextCompat.getColor(this, android.R.color.holo_orange_light)
+                        )
+                    }
                 }
             }
         }
+    }
+
+    private fun formatLapTime(millis: Long): String {
+        val seconds = millis / 1000f
+        return String.format(Locale.getDefault(), "%.3f s", seconds)
     }
 
     private fun handleDistributedMotion(motionDetected: Boolean, role: DeviceRole) {
