@@ -12,6 +12,7 @@ import android.util.Size
 import android.view.Surface
 import java.nio.ByteBuffer
 import java.util.concurrent.atomic.AtomicBoolean
+import kotlin.math.abs
 
 class CaptureSessionManager(
     private val cameraDevice: CameraDevice,
@@ -34,8 +35,13 @@ class CaptureSessionManager(
     // Frame processing
     private val isProcessingFrame = AtomicBoolean(false)
     private var targetFps = 15
-    private var lastFrameTime = 0L
-    private var frameInterval = 1000L / 15
+    private var availableFpsRanges: List<Range<Int>> = emptyList()
+
+    // FPS tracking
+    private var cameraFpsCounter = 0
+    private var processedFpsCounter = 0
+    private var droppedFramesCounter = 0
+    private var lastFpsReportTime = 0L
 
     // Callback interface
     interface CaptureSessionCallback {
@@ -44,6 +50,8 @@ class CaptureSessionManager(
         fun onSessionClosed()
         fun onFrameAvailable(data: ByteArray, width: Int, height: Int, timestamp: Long)
         fun onError(error: String)
+
+        fun onFpsStats(cameraFps: Int, processedFps: Int, droppedFrames: Int)
     }
 
     private var callback: CaptureSessionCallback? = null
@@ -54,41 +62,31 @@ class CaptureSessionManager(
 
     fun setTargetFps(fps: Int) {
         targetFps = fps
-        frameInterval = 1000L / fps
-        updateCaptureRequestFps()
+        // The update logic will be handled within the specific session type's update method
+        (captureSession as? CameraConstrainedHighSpeedCaptureSession)?.let {
+            updateHighSpeedPreviewRequest()
+        } ?: run {
+            updateCaptureRequestFps()
+        }
     }
 
     fun createCaptureSession(
         previewSurface: Surface,
         resolution: Size,
-        fps: Int
+        fps: Int,
+        fpsRanges: List<Range<Int>>
     ) {
         this.previewSurface = previewSurface
         this.targetFps = fps
-        this.frameInterval = 1000L / fps
+        this.availableFpsRanges = fpsRanges
 
         try {
-            Log.d(TAG, "Creating ImageReader: ${resolution.width}x${resolution.height}, format: $YUV_FORMAT, maxImages: $MAX_IMAGES")
-
-            // Create ImageReader for frame analysis
-            imageReader = ImageReader.newInstance(
-                resolution.width,
-                resolution.height,
-                YUV_FORMAT,
-                MAX_IMAGES
-            ).apply {
-                setOnImageAvailableListener(imageAvailableListener, backgroundHandler)
-                Log.d(TAG, "ImageReader created and listener set")
-            }
-
-            // Store the analysis surface
-            analysisSurface = imageReader!!.surface
-            Log.d(TAG, "Analysis surface stored")
-
-            // Create capture session with preview and analysis surfaces
+            setupImageReader(resolution)
+            
+            // Create a standard capture session
             val surfaces = listOf(previewSurface, imageReader!!.surface)
-            Log.d(TAG, "Creating capture session with ${surfaces.size} surfaces: preview + analysis")
-
+            Log.d(TAG, "Creating STANDARD capture session with ${surfaces.size} surfaces.")
+            
             cameraDevice.createCaptureSession(
                 surfaces,
                 sessionStateCallback,
@@ -101,6 +99,49 @@ class CaptureSessionManager(
         }
     }
 
+    fun createHighSpeedCaptureSession(
+        previewSurface: Surface,
+        resolution: Size,
+        fps: Int,
+        fpsRanges: List<Range<Int>>
+    ) {
+        this.previewSurface = previewSurface
+        this.targetFps = fps
+        this.availableFpsRanges = fpsRanges
+
+        try {
+            setupImageReader(resolution)
+
+            // Create a high-speed capture session
+            val surfaces = listOf(previewSurface, imageReader!!.surface)
+            Log.d(TAG, "Creating HIGH-SPEED capture session with ${surfaces.size} surfaces.")
+
+            cameraDevice.createConstrainedHighSpeedCaptureSession(
+                surfaces,
+                highSpeedSessionStateCallback,
+                cameraHandler
+            )
+        } catch (e: CameraAccessException) {
+            Log.e(TAG, "Failed to create high-speed capture session", e)
+            callback?.onSessionConfigurationFailed("Failed to create high-speed capture session: ${e.message}")
+        }
+    }
+    
+    private fun setupImageReader(resolution: Size) {
+        Log.d(TAG, "Creating ImageReader: ${resolution.width}x${resolution.height}, format: $YUV_FORMAT, maxImages: $MAX_IMAGES")
+        imageReader = ImageReader.newInstance(
+            resolution.width,
+            resolution.height,
+            YUV_FORMAT,
+            MAX_IMAGES
+        ).apply {
+            setOnImageAvailableListener(imageAvailableListener, backgroundHandler)
+            Log.d(TAG, "ImageReader created and listener set")
+        }
+        analysisSurface = imageReader!!.surface
+        Log.d(TAG, "Analysis surface stored")
+    }
+
     fun updatePreviewRequest() {
         val session = captureSession
         val preview = previewSurface
@@ -111,30 +152,18 @@ class CaptureSessionManager(
         try {
             previewRequestBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_PREVIEW).apply {
                 addTarget(preview)
-
-                // Add analysis surface for frame processing
-                if (analysisSurface != null) {
-                    addTarget(analysisSurface!!)
-                    Log.d(TAG, "Added analysis surface to capture request")
-                } else {
-                    Log.w(TAG, "Analysis surface is null - frame processing will not work")
-                }
-
-                // Set auto focus mode - use most compatible option
-                set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_AUTO)
-
-                // Set auto exposure mode - use most compatible option
+                if (analysisSurface != null) addTarget(analysisSurface!!)
+                
+                // Configure standard preview settings
+                set(CaptureRequest.CONTROL_AF_MODE, CaptureRequest.CONTROL_AF_MODE_CONTINUOUS_PICTURE)
                 set(CaptureRequest.CONTROL_AE_MODE, CaptureRequest.CONTROL_AE_MODE_ON)
-
-                // Set FPS range
-                val fpsRange = Range(targetFps, targetFps)
-                set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fpsRange)
-
-                // Set white balance - use most compatible option
                 set(CaptureRequest.CONTROL_AWB_MODE, CaptureRequest.CONTROL_AWB_MODE_AUTO)
+                val fpsRange = findBestFpsRange(targetFps)
+                set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fpsRange)
+                Log.d(TAG, "Using flexible FPS range: $fpsRange")
             }
 
-            Log.d(TAG, "Starting repeating request with ${if (analysisSurface != null) "preview + analysis" else "preview only"} targets")
+            Log.d(TAG, "Starting repeating request for STANDARD session.")
             session.setRepeatingRequest(
                 previewRequestBuilder!!.build(),
                 captureCallback,
@@ -148,6 +177,39 @@ class CaptureSessionManager(
             callback?.onError("Failed to update preview request: ${e.message}")
         }
     }
+    
+    private fun updateHighSpeedPreviewRequest() {
+        val session = captureSession as? CameraConstrainedHighSpeedCaptureSession
+        val preview = previewSurface
+        if (session == null || preview == null) {
+            Log.w(TAG, "Cannot update high-speed preview request. Session or preview surface null.")
+            return
+        }
+        try {
+            // High-speed sessions use TEMPLATE_RECORD
+            previewRequestBuilder = cameraDevice.createCaptureRequest(CameraDevice.TEMPLATE_RECORD).apply {
+                addTarget(preview)
+                if (analysisSurface != null) addTarget(analysisSurface!!)
+
+                // Set the FPS range, which is crucial for high-speed
+                val fpsRange = findBestFpsRange(targetFps)
+                set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fpsRange)
+                Log.i(TAG, "Setting high-speed FPS range to: $fpsRange")
+            }
+
+            // High-speed sessions use a repeating burst of requests
+            val requestList = session.createHighSpeedRequestList(previewRequestBuilder!!.build())
+            Log.d(TAG, "Starting repeating burst for HIGH-SPEED session.")
+            session.setRepeatingBurst(requestList, captureCallback, cameraHandler)
+
+        } catch (e: IllegalStateException) {
+            Log.w(TAG, "High-speed session already closed when updating preview.", e)
+        } catch (e: CameraAccessException) {
+            Log.e(TAG, "Failed to update high-speed preview request", e)
+            callback?.onError("Failed to update high-speed preview request: ${e.message}")
+        }
+    }
+
 
     fun stopRepeatingRequest() {
         try {
@@ -169,12 +231,47 @@ class CaptureSessionManager(
         imageReader = null
     }
 
+    private fun findBestFpsRange(targetFps: Int): Range<Int> {
+        // If no available ranges, fallback to a fixed range
+        if (availableFpsRanges.isEmpty()) {
+            Log.w(TAG, "No available FPS ranges, falling back to fixed range for target $targetFps")
+            return Range(targetFps, targetFps)
+        }
+        
+        // High-speed ranges often have identical lower and upper bounds (e.g., [60, 60]).
+        // Find the range that is the best match for our target.
+        // 1. Prefer ranges where lower and upper bounds are equal to the target (perfect match for high-speed).
+        val perfectMatch = availableFpsRanges.find { it.lower == targetFps && it.upper == targetFps }
+        if (perfectMatch != null) {
+            Log.d(TAG, "Found perfect high-speed FPS range match: $perfectMatch")
+            return perfectMatch
+        }
+
+        // 2. Find all ranges that can contain our target FPS
+        val suitableRanges = availableFpsRanges.filter { it.contains(targetFps) }
+        
+        // 3. From suitable ranges, find the one with the smallest width. This is often better for stability.
+        val bestSuitableRange = suitableRanges.minByOrNull { it.upper - it.lower }
+        if (bestSuitableRange != null) {
+            Log.d(TAG, "Found best suitable FPS range: $bestSuitableRange")
+            return bestSuitableRange
+        }
+
+        // 4. If no range contains the target, find the range closest to the target.
+        return availableFpsRanges.minByOrNull {
+            Math.min(abs(it.lower - targetFps), abs(it.upper - targetFps))
+        } ?: Range(targetFps, targetFps)
+    }
+
+
     private fun updateCaptureRequestFps() {
         val session = captureSession ?: return
         val request = previewRequestBuilder ?: return
         try {
-            val fpsRange = Range(targetFps, targetFps)
+            val fpsRange = findBestFpsRange(targetFps)
             request.set(CaptureRequest.CONTROL_AE_TARGET_FPS_RANGE, fpsRange)
+            Log.d(TAG, "Updating FPS range to: $fpsRange")
+
 
             session.setRepeatingRequest(
                 request.build(),
@@ -192,13 +289,13 @@ class CaptureSessionManager(
     private val sessionStateCallback = object : CameraCaptureSession.StateCallback() {
         override fun onConfigured(session: CameraCaptureSession) {
             captureSession = session
-            Log.d(TAG, "Capture session configured successfully")
+            Log.d(TAG, "STANDARD capture session configured successfully")
             callback?.onSessionConfigured()
             updatePreviewRequest()
         }
 
         override fun onConfigureFailed(session: CameraCaptureSession) {
-            Log.e(TAG, "Capture session configuration failed")
+            Log.e(TAG, "STANDARD capture session configuration failed")
             callback?.onSessionConfigurationFailed("Capture session configuration failed")
         }
 
@@ -208,6 +305,27 @@ class CaptureSessionManager(
             callback?.onSessionClosed()
         }
     }
+    
+    private val highSpeedSessionStateCallback = object : CameraCaptureSession.StateCallback() {
+        override fun onConfigured(session: CameraCaptureSession) {
+            captureSession = session
+            Log.d(TAG, "HIGH-SPEED capture session configured successfully")
+            callback?.onSessionConfigured()
+            updateHighSpeedPreviewRequest()
+        }
+
+        override fun onConfigureFailed(session: CameraCaptureSession) {
+            Log.e(TAG, "HIGH-SPEED capture session configuration failed")
+            callback?.onSessionConfigurationFailed("High-speed capture session configuration failed")
+        }
+
+        override fun onClosed(session: CameraCaptureSession) {
+            super.onClosed(session)
+            Log.d(TAG, "Capture session closed")
+            callback?.onSessionClosed()
+        }
+    }
+
 
     private val captureCallback = object : CameraCaptureSession.CaptureCallback() {
         override fun onCaptureCompleted(
@@ -240,47 +358,52 @@ class CaptureSessionManager(
     }
 
     private val imageAvailableListener = ImageReader.OnImageAvailableListener { reader ->
-        Log.d(TAG, "Image available - processing frame")
-        if (!isProcessingFrame.compareAndSet(false, true)) {
-            // Skip frame if still processing previous one
-            Log.d(TAG, "Skipping frame - still processing previous one")
-            reader.acquireLatestImage()?.close()
-            return@OnImageAvailableListener
-        }
-
+        // Track camera FPS - count every frame offered by camera
+        cameraFpsCounter++
+        
+        // Report FPS stats every second
         val currentTime = System.currentTimeMillis()
-
-        // FPS limiting
-        if (currentTime - lastFrameTime < frameInterval) {
-            Log.d(TAG, "Skipping frame - FPS limiting")
-            reader.acquireLatestImage()?.close()
-            isProcessingFrame.set(false)
+        if (lastFpsReportTime == 0L) {
+            lastFpsReportTime = currentTime
+        }
+        
+        if (currentTime - lastFpsReportTime >= 1000) {
+            callback?.onFpsStats(cameraFpsCounter, processedFpsCounter, droppedFramesCounter)
+            cameraFpsCounter = 0
+            processedFpsCounter = 0
+            droppedFramesCounter = 0
+            lastFpsReportTime = currentTime
+        }
+        
+        val image = reader.acquireLatestImage()
+        if (image == null) {
+            // No image available, just return.
+            droppedFramesCounter++
             return@OnImageAvailableListener
         }
 
-        lastFrameTime = currentTime
+        // If we are already processing a frame, skip this one.
+        if (!isProcessingFrame.compareAndSet(false, true)) {
+            droppedFramesCounter++
+            image.close()
+            return@OnImageAvailableListener
+        }
 
         try {
-            val image = reader.acquireLatestImage()
-            if (image == null) {
-                Log.d(TAG, "No image available from reader")
-                isProcessingFrame.set(false)
-                return@OnImageAvailableListener
-            }
-
-            Log.d(TAG, "Processing image: ${image.width}x${image.height}, format: ${image.format}")
+            // Count processed frames
+            processedFpsCounter++
+            // Log.d(TAG, "Processing image: ${image.width}x${image.height}, format: ${image.format}")
 
             if (image.format == YUV_FORMAT) {
                 processYuvImage(image)
             } else {
                 Log.w(TAG, "Unexpected image format: ${image.format}, expected: $YUV_FORMAT")
             }
-
-            image.close()
-
         } catch (e: Exception) {
             Log.e(TAG, "Error processing image", e)
         } finally {
+            // VERY IMPORTANT: Always close the image and release the processing lock.
+            image.close()
             isProcessingFrame.set(false)
         }
     }
@@ -356,7 +479,7 @@ class CaptureSessionManager(
                 }
             }
 
-            Log.d(TAG, "YUV image processed successfully, sending callback with ${nv21.size} bytes")
+            // Log.d(TAG, "YUV image processed successfully, sending callback with ${nv21.size} bytes")
             // Send processed frame to callback
             callback?.onFrameAvailable(
                 nv21,

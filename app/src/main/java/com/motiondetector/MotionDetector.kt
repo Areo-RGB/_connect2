@@ -1,106 +1,119 @@
 package com.motiondetector
 
-import kotlin.math.abs
+import org.opencv.core.Core
+import org.opencv.core.CvType
+import org.opencv.core.Mat
+import org.opencv.core.Rect
+import org.opencv.core.Size
+import org.opencv.imgproc.Imgproc
 
 /**
- * Motion detector using simple frame difference algorithm
+ * Motion detector using OpenCV frame difference algorithm (Core.absdiff)
  */
 class MotionDetector(
-    private var sensitivity: Int = 30,  // Difference threshold (0-255)
+    private var sensitivity: Int = 30,  // Difference threshold (0-255) for absdiff
     private var motionThreshold: Double = 0.05  // Percentage of pixels that need to change
 ) {
-    private var previousFrame: ByteArray? = null
+    private var previousFrame: Mat? = null
     private var frameWidth: Int = 0
     private var frameHeight: Int = 0
+
+    // Reusable Mat objects to avoid memory allocation on every frame
+    private val blurredMat = Mat()
+    private val diffFrame = Mat()
+    private val thresholdFrame = Mat()
+    private val yuvMat = Mat()
+    private val currentGrayMat = Mat()
 
     // Tripwire properties
     private var tripwirePosition: Float = 0.5f // Center of the frame (0.0 to 1.0)
     private var tripwireWidth: Float = 0.1f // 10% of frame width (0.0 to 1.0)
 
     /**
-     * Detects motion by comparing current frame with previous frame
+     * Detects motion by comparing current frame with previous frame using OpenCV.
+     * This method is kept for backward compatibility but is not used in the Camera2 implementation.
      * @param imageProxy Current camera frame
      * @return true if motion detected, false otherwise
      */
     fun detectMotion(imageProxy: Any): Boolean {
-        // This method is kept for backward compatibility but not used in Camera2
+        // This method is not used in the Camera2 implementation.
         return false
     }
 
     /**
-     * Detects motion by comparing current byte array frame with previous frame
+     * Detects motion by comparing current byte array frame with previous frame using OpenCV.
      * @param data Current camera frame as byte array (NV21 format)
      * @param width Frame width
      * @param height Frame height
      * @return true if motion detected, false otherwise
      */
     fun detectMotionFromByteArray(data: ByteArray, width: Int, height: Int): Boolean {
-        val currentFrame = nv21ToGrayscale(data, width, height)
-
-        if (previousFrame == null ||
-            frameWidth != width ||
-            frameHeight != height) {
-            // First frame or dimension change - initialize
-            previousFrame = currentFrame
+        if (frameWidth != width || frameHeight != height) {
             frameWidth = width
             frameHeight = height
+            // Initialize Mats with the correct size and type
+            yuvMat.create(height + height / 2, width, CvType.CV_8UC1)
+            previousFrame?.release()
+            previousFrame = Mat(height, width, CvType.CV_8UC1)
+        }
+
+        // Wrap the NV21 byte array into a Mat without copying.
+        yuvMat.put(0, 0, data)
+        val currentGrayMat = yuvMat.submat(0, height, 0, width)
+
+        // Apply Gaussian blur to reduce noise. This is a standard step in motion detection.
+        Imgproc.GaussianBlur(currentGrayMat, blurredMat, Size(5.0, 5.0), 0.0)
+
+        if (previousFrame == null || previousFrame!!.empty()) {
+            // This is the first frame.
+            // Initialize previousFrame with the current blurred frame.
+            blurredMat.copyTo(previousFrame!!)
             return false
         }
 
-        val motionDetected = compareFrames(previousFrame!!, currentFrame)
-        previousFrame = currentFrame
+        val motionDetected = compareFrames(previousFrame!!, blurredMat)
+
+        // Update the previous frame for the next comparison.
+        blurredMat.copyTo(previousFrame!!)
 
         return motionDetected
     }
 
     /**
-     * Converts NV21 byte array to grayscale byte array
+     * Compares two frames within the tripwire region using OpenCV and determines if motion occurred.
      */
-    private fun nv21ToGrayscale(data: ByteArray, width: Int, height: Int): ByteArray {
-        // NV21 format: Y plane followed by interleaved VU plane
-        // We only need the Y plane for grayscale
-        val ySize = width * height
-        val grayscale = ByteArray(ySize)
-
-        // Copy Y plane (first part of NV21 data)
-        System.arraycopy(data, 0, grayscale, 0, ySize)
-
-        return grayscale
-    }
-
-    
-    /**
-     * Compares two frames within the tripwire region and determines if motion occurred
-     */
-    private fun compareFrames(previous: ByteArray, current: ByteArray): Boolean {
-        var changedPixels = 0
-        var totalPixelsInTripwire = 0
-
-        // Calculate the pixel coordinates for the tripwire
+    private fun compareFrames(previous: Mat, current: Mat): Boolean {
+        // Calculate the pixel coordinates for the tripwire Region of Interest (ROI)
         val startX = (frameWidth * (tripwirePosition - tripwireWidth / 2)).toInt().coerceIn(0, frameWidth - 1)
         val endX = (frameWidth * (tripwirePosition + tripwireWidth / 2)).toInt().coerceIn(0, frameWidth - 1)
 
-        // Ensure startX is less than endX to have a valid region
-        if (startX >= endX) return false
+        val roiWidth = endX - startX
+        if (roiWidth <= 0) return false
 
-        // Iterate only over the pixels within the tripwire zone
-        // Process every pixel for maximum detection accuracy with native resolution
-        for (y in 0 until frameHeight step 1) {
-            for (x in startX until endX step 1) {
-                val i = y * frameWidth + x
-                if (i >= previous.size || i >= current.size) continue
+        val tripwireRect = Rect(startX, 0, roiWidth, frameHeight)
+        val tripwirePixelCount = tripwireRect.area()
+        if (tripwirePixelCount <= 0.0) return false
 
-                totalPixelsInTripwire++
-                val diff = abs((previous[i].toInt() and 0xFF) - (current[i].toInt() and 0xFF))
-                if (diff > sensitivity) {
-                    changedPixels++
-                }
-            }
-        }
+        // Get submatrices for the region of interest (tripwire). This does not copy data.
+        val prevRoi = previous.submat(tripwireRect)
+        val currentRoi = current.submat(tripwireRect)
 
-        if (totalPixelsInTripwire == 0) return false
+        // Calculate absolute difference between the two frames' ROIs.
+        // This is the core of the motion detection.
+        Core.absdiff(prevRoi, currentRoi, diffFrame)
 
-        val changePercentage = changedPixels.toDouble() / totalPixelsInTripwire
+        // Apply a binary threshold to the difference image.
+        // Pixels with a difference greater than 'sensitivity' will be set to 255 (white).
+        Imgproc.threshold(diffFrame, thresholdFrame, sensitivity.toDouble(), 255.0, Imgproc.THRESH_BINARY)
+
+        // Count the number of white pixels (changed pixels).
+        val changedPixels = Core.countNonZero(thresholdFrame)
+
+        // Release the ROI submatrices to free up their headers.
+        prevRoi.release()
+        currentRoi.release()
+
+        val changePercentage = changedPixels.toDouble() / tripwirePixelCount
         return changePercentage > motionThreshold
     }
 
@@ -108,11 +121,12 @@ class MotionDetector(
      * Reset the detector (clears previous frame)
      */
     fun reset() {
+        previousFrame?.release()
         previousFrame = null
     }
 
     /**
-     * Update sensitivity threshold
+     * Update sensitivity threshold for Core.absdiff
      * @param newSensitivity New sensitivity value (0-255)
      */
     fun updateSensitivity(newSensitivity: Int) {

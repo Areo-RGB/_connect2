@@ -7,6 +7,7 @@ import android.graphics.SurfaceTexture
 import android.os.Bundle
 import android.os.Handler
 import android.os.Looper
+import android.util.Log
 import android.view.Surface
 import android.view.View
 import android.widget.AdapterView
@@ -31,6 +32,11 @@ import com.motiondetector.lobby.TimingEventType
 import java.text.SimpleDateFormat
 import java.util.Date
 import java.util.Locale
+import kotlinx.coroutines.CoroutineScope
+import kotlinx.coroutines.Dispatchers
+import kotlinx.coroutines.launch
+import kotlinx.coroutines.withContext
+import org.opencv.android.OpenCVLoader
 
 class MainActivity : AppCompatActivity() {
 
@@ -41,6 +47,7 @@ class MainActivity : AppCompatActivity() {
     private lateinit var sensitivityValueText: TextView
     private lateinit var fpsValueText: TextView
     private lateinit var fpsOverlayText: TextView
+    private lateinit var cpuOverlayText: TextView
     private lateinit var resolutionOverlayText: TextView
     private lateinit var thresholdValueText: TextView
     private lateinit var delayValueText: TextView
@@ -110,6 +117,11 @@ class MainActivity : AppCompatActivity() {
     private val historyTimeFormatter = SimpleDateFormat("HH:mm:ss.SSS", Locale.getDefault())
     private var currentSessionStartTime: Long? = null
 
+    // CPU usage
+    private var cpuUsageUpdaterJob: kotlinx.coroutines.Job? = null
+    private var lastCpuTime: Long = 0
+    private var lastIdleTime: Long = 0
+
     // Tripwire state
     private var tripwirePosition: Float = 0.5f // 50%
     private var tripwireWidth: Float = 0.03f // 3%
@@ -117,6 +129,14 @@ class MainActivity : AppCompatActivity() {
     companion object {
         private const val REQUEST_CODE_PERMISSIONS = 10
         private val REQUIRED_PERMISSIONS = arrayOf(Manifest.permission.CAMERA)
+
+        init {
+            if (OpenCVLoader.initDebug()) {
+                Log.d("OpenCV", "OpenCV library found inside package. Using it!")
+            } else {
+                Log.e("OpenCV", "Internal OpenCV library not found.")
+            }
+        }
     }
 
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -160,6 +180,7 @@ class MainActivity : AppCompatActivity() {
         if (allPermissionsGranted()) {
             // setupResolutionSelector() is called inside setupCameraSelector()
             setupCameraSelector()
+            startCpuUsageUpdater()
             // Set initial tripwire view state
             previewView.post { updateTripwireView() }
         } else {
@@ -168,6 +189,61 @@ class MainActivity : AppCompatActivity() {
                 REQUIRED_PERMISSIONS,
                 REQUEST_CODE_PERMISSIONS
             )
+        }
+    }
+
+    private suspend fun readCpuUsage(): Float? = withContext(Dispatchers.IO) {
+        try {
+            val content = java.io.File("/proc/stat").readText()
+            val lines = content.lines()
+            val cpuLine = lines.firstOrNull { it.startsWith("cpu ") } ?: return@withContext null
+            val stats = cpuLine.split("\\s+".toRegex())
+            
+            android.util.Log.d("CpuUsage", "Stats: ${stats.joinToString()}")
+
+            if (stats.size < 8) {
+                android.util.Log.e("CpuUsage", "Unexpected /proc/stat format")
+                return@withContext null
+            }
+
+            val user = stats[1].toLong()
+            val nice = stats[2].toLong()
+            val system = stats[3].toLong()
+            val idle = stats[4].toLong()
+            val iowait = stats[5].toLong()
+            val irq = stats[6].toLong()
+            val softirq = stats[7].toLong()
+
+            val cpuTime = user + nice + system + idle + iowait + irq + softirq
+            val currentIdleTime = idle
+
+            val deltaCpuTime = cpuTime - lastCpuTime
+            val deltaIdleTime = currentIdleTime - lastIdleTime
+
+            lastCpuTime = cpuTime
+            lastIdleTime = currentIdleTime
+
+            if (deltaCpuTime > 0) {
+                100.0f * (deltaCpuTime - deltaIdleTime) / deltaCpuTime
+            } else {
+                null
+            }
+        } catch (e: Exception) {
+            android.util.Log.e("CpuUsage", "Error reading CPU usage", e)
+            null
+        }
+    }
+
+    private fun startCpuUsageUpdater() {
+        cpuUsageUpdaterJob?.cancel()
+        cpuUsageUpdaterJob = CoroutineScope(Dispatchers.Main).launch {
+            while (true) {
+                val cpuUsage = readCpuUsage()
+                cpuUsage?.let {
+                    cpuOverlayText.text = "CPU: ${"%.1f".format(it)}%"
+                }
+                kotlinx.coroutines.delay(3000)
+            }
         }
     }
 
@@ -255,6 +331,10 @@ class MainActivity : AppCompatActivity() {
                     updateFpsSliderMax()
                 }
             }
+
+            override fun onFpsStats(cameraFps: Int, processedFps: Int, droppedFrames: Int) {
+                // Not used in this implementation, FPS is calculated differently
+            }
         })
     }
 
@@ -266,6 +346,7 @@ class MainActivity : AppCompatActivity() {
         sensitivityValueText = findViewById(R.id.sensitivityValueText)
         fpsValueText = findViewById(R.id.fpsValueText)
         fpsOverlayText = findViewById(R.id.fpsOverlayText)
+        cpuOverlayText = findViewById(R.id.cpuOverlayText)
         resolutionOverlayText = findViewById(R.id.resolutionOverlayText)
         thresholdValueText = findViewById(R.id.thresholdValueText)
         delayValueText = findViewById(R.id.delayValueText)
@@ -655,6 +736,9 @@ class MainActivity : AppCompatActivity() {
 
     private fun updateFpsSliderMax() {
         fpsSlider.max = maxHardwareFps
+        if (fpsSlider.progress > maxHardwareFps) {
+            fpsSlider.progress = maxHardwareFps
+        }
 
         // Update the FPS range labels
         val fpsText = fpsValueText.text.toString().split(": ")[0]
@@ -1001,6 +1085,7 @@ class MainActivity : AppCompatActivity() {
 
     override fun onDestroy() {
         super.onDestroy()
+        cpuUsageUpdaterJob?.cancel()
         camera2Manager.cleanup()
         timerManager.cleanup()
     }

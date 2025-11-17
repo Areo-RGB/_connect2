@@ -234,6 +234,65 @@ class CameraCharacteristicsHelper(private val context: Context) {
         return resolutions.maxByOrNull { it.width * it.height }
     }
 
+    // --- HIGH-SPEED VIDEO SUPPORT ---
+
+    /**
+     * Checks if a camera supports constrained high-speed video recording.
+     */
+    fun supportsHighSpeedVideo(cameraId: String): Boolean {
+        return try {
+            val characteristics = cameraManager.getCameraCharacteristics(cameraId)
+            val capabilities = characteristics.get(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES)
+            capabilities?.contains(CameraCharacteristics.REQUEST_AVAILABLE_CAPABILITIES_CONSTRAINED_HIGH_SPEED_VIDEO) == true
+        } catch (e: CameraAccessException) {
+            Log.e(TAG, "Failed to check high-speed video support for $cameraId", e)
+            false
+        }
+    }
+
+    /**
+     * Gets supported resolutions specifically for high-speed video.
+     */
+    fun getHighSpeedVideoResolutions(cameraId: String): Array<Size> {
+        return try {
+            val characteristics = cameraManager.getCameraCharacteristics(cameraId)
+            val streamConfigurationMap = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+            streamConfigurationMap?.highSpeedVideoSizes ?: emptyArray()
+        } catch (e: CameraAccessException) {
+            Log.e(TAG, "Failed to get high-speed video resolutions for $cameraId", e)
+            emptyArray()
+        }
+    }
+    
+    /**
+     * Gets supported FPS ranges for a specific high-speed video resolution.
+     */
+    fun getHighSpeedVideoFpsRangesForResolution(cameraId: String, resolution: Size): List<Range<Int>> {
+        return try {
+            val characteristics = cameraManager.getCameraCharacteristics(cameraId)
+            val streamConfigurationMap = characteristics.get(CameraCharacteristics.SCALER_STREAM_CONFIGURATION_MAP)
+            streamConfigurationMap?.getHighSpeedVideoFpsRangesFor(resolution)?.toList() ?: emptyList()
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to get high-speed FPS ranges for $cameraId", e)
+            emptyList()
+        }
+    }
+
+    /**
+     * Gets the maximum supported FPS for a given high-speed resolution.
+     */
+    fun getMaxHighSpeedFpsForResolution(cameraId: String, resolution: Size): Int {
+        return try {
+            val ranges = getHighSpeedVideoFpsRangesForResolution(cameraId, resolution)
+            ranges.maxOfOrNull { it.upper } ?: 30 // Fallback to 30 if no ranges found
+        } catch (e: Exception) {
+            Log.e(TAG, "Failed to get max high-speed FPS for $resolution on $cameraId", e)
+            30
+        }
+    }
+
+    // --- END HIGH-SPEED VIDEO SUPPORT ---
+
     /**
      * Checks if a camera supports manual focus
      */

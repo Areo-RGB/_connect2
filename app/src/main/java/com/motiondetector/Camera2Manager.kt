@@ -48,7 +48,9 @@ class Camera2Manager(
     private var targetFps = 15
     private var targetResolution: Size? = Size(1280, 720) // Default to 720p for optimal quality with low latency
     private var maxHardwareFps = 30
+    private var useHighSpeedSession = false
     private var currentResolution = Size(1280, 720)
+    private var fpsRanges: List<android.util.Range<Int>> = emptyList()
     private val characteristicsHelper = CameraCharacteristicsHelper(context)
 
     // Callbacks
@@ -59,6 +61,7 @@ class Camera2Manager(
         fun onFrameAvailable(data: ByteArray, width: Int, height: Int, timestamp: Long)
         fun onResolutionChanged(resolution: String)
         fun onFpsCapabilitiesChanged(maxFps: Int)
+        fun onFpsStats(cameraFps: Int, processedFps: Int, droppedFrames: Int)
     }
 
     private var callback: Camera2ManagerCallback? = null
@@ -215,14 +218,30 @@ class Camera2Manager(
                     Log.e(TAG, "Capture session error: $error")
                     callback?.onCameraError(error)
                 }
+
+                override fun onFpsStats(cameraFps: Int, processedFps: Int, droppedFrames: Int) {
+                    callback?.onFpsStats(cameraFps, processedFps, droppedFrames)
+                }
             })
 
-            // Create capture session
-            captureSessionManager?.createCaptureSession(
-                previewSurface,
-                currentResolution,
-                targetFps
-            )
+            // Create capture session, choosing high-speed if available and requested
+            if (useHighSpeedSession && targetFps >= 60) {
+                Log.i(TAG, "Creating HIGH-SPEED capture session for target FPS $targetFps.")
+                captureSessionManager?.createHighSpeedCaptureSession(
+                    previewSurface,
+                    currentResolution,
+                    targetFps,
+                    fpsRanges
+                )
+            } else {
+                Log.i(TAG, "Creating STANDARD capture session for target FPS $targetFps.")
+                captureSessionManager?.createCaptureSession(
+                    previewSurface,
+                    currentResolution,
+                    targetFps,
+                    fpsRanges
+                )
+            }
 
         } catch (e: CameraAccessException) {
             Log.e(TAG, "Failed to start preview", e)
@@ -308,10 +327,23 @@ class Camera2Manager(
 
                 callback?.onResolutionChanged("${currentResolution.width}x${currentResolution.height}")
 
-                // Get max FPS for the selected resolution (resolution-specific)
-                maxHardwareFps = characteristicsHelper.getMaxFpsForResolution(currentCameraId!!, currentResolution)
+                // Get max FPS, preferring high-speed capabilities if available and suitable
+                val highSpeedRanges = characteristicsHelper.getHighSpeedVideoFpsRangesForResolution(currentCameraId!!, currentResolution)
+                val maxHighSpeedFps = highSpeedRanges.maxOfOrNull { it.upper } ?: 0
+                val supportsHighSpeedCapability = characteristicsHelper.supportsHighSpeedVideo(currentCameraId!!)
+
+                if (supportsHighSpeedCapability && maxHighSpeedFps >= 60) {
+                    maxHardwareFps = maxHighSpeedFps
+                    fpsRanges = highSpeedRanges
+                    useHighSpeedSession = true
+                    Log.d(TAG, "High-speed mode is available. Max FPS for resolution ${currentResolution.width}x${currentResolution.height}: $maxHardwareFps")
+                } else {
+                    maxHardwareFps = characteristicsHelper.getMaxFpsForResolution(currentCameraId!!, currentResolution)
+                    fpsRanges = characteristics.get(CameraCharacteristics.CONTROL_AE_AVAILABLE_TARGET_FPS_RANGES)?.toList() ?: emptyList()
+                    useHighSpeedSession = false
+                    Log.d(TAG, "Using standard mode. Max FPS for resolution ${currentResolution.width}x${currentResolution.height}: $maxHardwareFps")
+                }
                 callback?.onFpsCapabilitiesChanged(maxHardwareFps)
-                Log.d(TAG, "Max FPS for resolution ${currentResolution.width}x${currentResolution.height}: $maxHardwareFps")
             }
 
         } catch (e: CameraAccessException) {

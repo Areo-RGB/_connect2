@@ -24,7 +24,10 @@ import kotlinx.coroutines.withContext
 import kotlinx.serialization.json.JsonNull
 import kotlinx.serialization.json.buildJsonObject
 import kotlinx.serialization.json.put
-import java.time.Instant
+import java.text.SimpleDateFormat
+import java.util.Date
+import java.util.Locale
+import java.util.TimeZone
 import kotlin.random.Random
 
 class LobbyRepository(
@@ -457,13 +460,18 @@ class LobbyRepository(
     private suspend fun persistTimingEvent(payload: TimingEventPayload) {
         val lobbyId = currentLobbyId ?: return
         runCatching {
+            // Format timestamp in a way compatible with minSdk 24
+            val sdf = SimpleDateFormat("yyyy-MM-dd'T'HH:mm:ss.SSS'Z'", Locale.US)
+            sdf.timeZone = TimeZone.getTimeZone("UTC")
+            val isoTimestamp = sdf.format(Date(payload.timestamp))
+
             supabaseClient.postgrest["timing_events"].insert(
                 buildJsonObject {
                     put("lobby_id", lobbyId)
                     put("device_id", payload.deviceId)
                     payload.role?.let { put("role", it.name) } ?: put("role", JsonNull)
                     put("event_type", payload.eventType.name)
-                    put("event_timestamp", Instant.ofEpochMilli(payload.timestamp).toString())
+                    put("event_timestamp", isoTimestamp)
                     put("source", payload.transport.name)
                 }
             )

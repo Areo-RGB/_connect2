@@ -120,21 +120,29 @@ class AppFlowAnalyzer:
             yield from self._walk_xml_tree(child)
 
     def _is_interactive_element(self, node) -> bool:
-        """Check if node represents an interactive element"""
-        clickable = node.get('clickable', 'false') == 'true'
-        text = node.get('text', '').strip()
-        resource_id = node.get('resource-id', '').strip()
-        content_desc = node.get('content-desc', '').strip()
-        class_name = node.get('class', '').lower()
+        """Check if node represents an interactive element more reliably."""
+        is_clickable = node.get('clickable', 'false') == 'true'
+        class_name = node.get('class', '')
 
-        # Check for various interactive patterns
-        interactive_patterns = [
-            'button', 'seekbar', 'spinner', 'edittext',
-            'checkbox', 'switch', 'imagebutton', 'floatingactionbutton'
-        ]
+        # List of inherently interactive class types
+        interactive_classes = {
+            'android.widget.Button',
+            'android.widget.ImageButton',
+            'android.widget.CheckBox',
+            'android.widget.Switch',
+            'android.widget.ToggleButton',
+            'android.widget.Spinner',
+            'android.widget.SeekBar',
+            'android.widget.EditText',
+            'android.support.design.widget.FloatingActionButton',
+            'android.widget.RadioButton'
+        }
 
-        return (clickable or text or resource_id or content_desc or
-                any(pattern in class_name for pattern in interactive_patterns))
+        # An element is interactive if it is explicitly clickable or belongs to an interactive class type.
+        # We also ensure it has bounds, as an element without a location on screen cannot be interacted with.
+        has_bounds = node.get('bounds', '[]') != '[]'
+
+        return (is_clickable or class_name in interactive_classes) and has_bounds
 
     def _parse_element(self, node, element_id: int) -> Optional[UIElement]:
         """Parse individual UI element"""
@@ -187,31 +195,42 @@ class AppFlowAnalyzer:
         return {}
 
     def _determine_element_type(self, class_name: str, text: str, resource_id: str) -> str:
-        """Determine element type based on class and properties"""
-        class_lower = class_name.lower()
-        text_lower = text.lower()
-        resource_lower = resource_id.lower()
+        """Determine element type based on class and properties with higher accuracy."""
+        
+        # Prioritize full class name for accuracy
+        class_map = {
+            'android.widget.Button': 'button',
+            'android.widget.ImageButton': 'button',
+            'android.widget.CheckBox': 'checkbox',
+            'android.widget.Switch': 'switch',
+            'android.widget.ToggleButton': 'switch',
+            'android.widget.Spinner': 'dropdown',
+            'android.widget.SeekBar': 'slider',
+            'android.widget.EditText': 'text_input',
+            'android.widget.TextView': 'text',
+            'android.widget.ImageView': 'image',
+            'android.support.design.widget.FloatingActionButton': 'button',
+        }
 
-        if 'button' in class_lower or 'button' in resource_lower:
+        if class_name in class_map:
+            return class_map[class_name]
+
+        # Fallback for custom views or less common widgets
+        class_lower = class_name.lower()
+        if 'button' in class_lower:
             return 'button'
-        elif 'seekbar' in class_lower or 'slider' in resource_lower:
-            return 'slider'
-        elif 'spinner' in class_lower or 'dropdown' in resource_lower:
-            return 'dropdown'
-        elif 'edittext' in class_lower:
-            return 'text_input'
-        elif 'checkbox' in class_lower:
-            return 'checkbox'
-        elif 'switch' in class_lower:
+        if 'switch' in class_lower:
             return 'switch'
-        elif 'textview' in class_lower and text:
+        if 'edittext' in class_lower:
+            return 'text_input'
+        if 'textview' in class_lower:
             return 'text'
-        elif 'image' in class_lower or 'imagebutton' in class_lower:
+        if 'imageview' in class_lower:
             return 'image'
-        elif 'view' in class_lower:
+        if 'view' in class_lower: # Generic fallback
             return 'view'
-        else:
-            return 'unknown'
+            
+        return 'unknown'
 
     def analyze_current_screen(self, screen_name: str = "current_screen") -> Screen:
         """Analyze the current visible screen"""
