@@ -104,3 +104,5 @@ node_modules/.pnpm-workspace-state-v1.json
 node_modules/.pnpm-workspace-state-v1.json
 /.claude
 /.serena
+deploy.sh
+run_on_devices.py

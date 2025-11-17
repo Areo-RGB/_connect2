@@ -314,12 +314,7 @@ class CaptureSessionManager(
             val uvHeight = image.height / 2
             val uvWidth = image.width / 2
 
-            if (uvPixelStride == 2 && vPlane.pixelStride == 2) {
-                // UV planes are already interleaved - direct bulk copy
-                val uvSize = ySize / 2
-                vBuffer.position(0)
-                vBuffer.get(nv21, ySize, uvSize)
-            } else if (uvPixelStride == 1) {
+            if (uvPixelStride == 1) {
                 // Planes are separate - interleave row by row for better cache locality
                 var uvPos = ySize
                 val uArray = ByteArray(uvWidth)
@@ -341,17 +336,22 @@ class CaptureSessionManager(
                     }
                 }
             } else {
-                // Fallback for unusual pixel strides
+                // Fallback - use original main branch logic for pixelStride==2
+                val uSize = uBuffer.remaining()
+                val vSize = vBuffer.remaining()
+                val uvPixelStrideInt = uPlane.pixelStride
                 val uvRowStride = uPlane.rowStride
                 var uvPosition = ySize
 
                 for (row in 0 until uvHeight) {
                     for (col in 0 until uvWidth) {
-                        val uPos = row * uvRowStride + col * uvPixelStride
-                        val vPos = row * uvRowStride + col * uvPixelStride
+                        val uPos = row * uvRowStride + col * uvPixelStrideInt
+                        val vPos = row * uvRowStride + col * uvPixelStrideInt
 
-                        nv21[uvPosition++] = vBuffer.get(vPos)
-                        nv21[uvPosition++] = uBuffer.get(uPos)
+                        if (uPos < uSize && vPos < vSize) {
+                            nv21[uvPosition++] = vBuffer.get(vPos)
+                            nv21[uvPosition++] = uBuffer.get(uPos)
+                        }
                     }
                 }
             }
