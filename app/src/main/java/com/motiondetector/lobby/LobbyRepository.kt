@@ -117,6 +117,8 @@ class LobbyRepository(
         _syncMode.value = SyncMode.LAN_ONLY
 
         subscribeToChannel(sessionCode)
+        // Auto-assign START role to the host upon lobby creation.
+        assignRole(hostDeviceId, DeviceRole.START)
         _statusMessages.emit(StatusMessage("Lobby $sessionCode created. Waiting for clients..."))
         LobbySession(
             sessionCode = sessionCode,
@@ -178,10 +180,12 @@ class LobbyRepository(
     }
 
     suspend fun notifyLanReady(deviceId: String, ip: String?) {
-        realtimeChannel?.broadcast(
-            event = "lan_ready",
-            message = LanReadyPayload(deviceId = deviceId, localIp = ip)
-        )
+        if (realtimeChannel != null) {
+            realtimeChannel?.broadcast(
+                event = "lan_ready",
+                message = LanReadyPayload(deviceId = deviceId, localIp = ip)
+            )
+        }
         upsertParticipant(deviceId) { current ->
             (current ?: ParticipantState(deviceId = deviceId)).copy(lanReady = true)
         }
@@ -352,24 +356,26 @@ class LobbyRepository(
     }
 
     fun close() {
-        channelCollectors.forEach { it.cancel() }
-        channelCollectors.clear()
-        realtimeChannel?.let { channel ->
-            scope.launch { channel.unsubscribe() }
-        }
-        realtimeChannel = null
+        closeChannel()
         currentCode = null
         currentLobbyId = null
         participantCache.clear()
         _participants.value = emptyList()
         _syncMode.value = SyncMode.LAN_ONLY
     }
+    
+    private fun closeChannel() {
+        channelCollectors.forEach { it.cancel() }
+        channelCollectors.clear()
+        realtimeChannel?.let { channel ->
+            scope.launch { channel.unsubscribe() }
+        }
+        realtimeChannel = null
+    }
 
     private suspend fun subscribeToChannel(sessionCode: String) {
         if (currentCode == sessionCode && realtimeChannel != null) return
-        channelCollectors.forEach { it.cancel() }
-        channelCollectors.clear()
-        realtimeChannel?.unsubscribe()
+        closeChannel()
 
         val channel: RealtimeChannel = supabaseClient.realtime.channel("$CHANNEL_PREFIX$sessionCode") {
             broadcast { acknowledgeBroadcasts = true }
@@ -378,75 +384,81 @@ class LobbyRepository(
 
         realtimeChannel = channel
         currentCode = sessionCode
-
+        collectChannelEvents(channel)
+    }
+    
+    private fun collectChannelEvents(channel: RealtimeChannel) {
         channelCollectors += scope.launch {
-            channel.broadcastFlow<ClientJoinPayload>("client_join").collect {
-                _clientJoins.emit(it)
-                upsertParticipant(it.deviceId) { current ->
-                    (current ?: ParticipantState(deviceId = it.deviceId, deviceName = it.nickname)).copy(lanReady = false, deviceName = it.nickname ?: current?.deviceName)
-                }
-                if (isHostSession) {
-                    realtimeChannel?.broadcast("sync_mode", SyncModePayload(_syncMode.value))
-                }
-            }
+            channel.broadcastFlow<ClientJoinPayload>("client_join").collect(::handleClientJoin)
         }
-
         channelCollectors += scope.launch {
             channel.broadcastFlow<HostOfferPayload>("lan_offer").collect { _hostOffers.emit(it) }
         }
-
         channelCollectors += scope.launch {
-            channel.broadcastFlow<LanReadyPayload>("lan_ready").collect {
-                _lanReady.emit(it)
-                upsertParticipant(it.deviceId) { current ->
-                    (current ?: ParticipantState(deviceId = it.deviceId)).copy(lanReady = true)
-                }
-            }
+            channel.broadcastFlow<LanReadyPayload>("lan_ready").collect(::handleLanReady)
         }
-
         channelCollectors += scope.launch {
             channel.broadcastFlow<StatusMessage>("status").collect { _statusMessages.emit(it) }
         }
-
         channelCollectors += scope.launch {
-            channel.broadcastFlow<RoleAssignmentPayload>("role_assignment").collect {
-                upsertParticipant(it.deviceId) { current ->
-                    (current ?: ParticipantState(deviceId = it.deviceId)).copy(
-                        role = it.role,
-                        distanceMeters = it.distanceMeters
-                    )
+            channel.broadcastFlow<RoleAssignmentPayload>("role_assignment").collect(::handleRoleAssignment)
+        }
+        channelCollectors += scope.launch {
+            channel.broadcastFlow<SyncModePayload>("sync_mode").collect { _syncMode.emit(it.mode) }
+        }
+        channelCollectors += scope.launch {
+            channel.broadcastFlow<TimingEventPayload>("timing_event").collect(::consumeSupabaseTimingEvent)
+        }
+        channelCollectors += scope.launch {
+            channel.broadcastFlow<LaunchDetectorPayload>("launch_detector").collect { _launchRequests.emit(it) }
+        }
+        channelCollectors += scope.launch {
+            channel.broadcastFlow<DetectionControlPayload>("detection_control").collect { _detectionControls.emit(it) }
+        }
+        channelCollectors += scope.launch {
+            channel.broadcastFlow<TimingEventRequestPayload>("timing_request").collect { _timingRequests.emit(it) }
+        }
+    }
+
+    private suspend fun handleClientJoin(payload: ClientJoinPayload) {
+        _clientJoins.emit(payload)
+        upsertParticipant(payload.deviceId) { current ->
+            (current ?: ParticipantState(deviceId = payload.deviceId, deviceName = payload.nickname)).copy(
+                lanReady = false,
+                deviceName = payload.nickname ?: current?.deviceName
+            )
+        }
+        if (isHostSession) {
+            realtimeChannel?.broadcast("sync_mode", SyncModePayload(_syncMode.value))
+            // Re-broadcast all existing roles to sync the new client's state.
+            participantCache.values.forEach { p ->
+                if (p.role != null) {
+                    realtimeChannel?.broadcast("role_assignment", RoleAssignmentPayload(p.deviceId, p.role, p.distanceMeters))
+                }
+            }
+            // Auto-assign FINISH role to the first client to join.
+            if (participantCache.size == 2) {
+                val client = participantCache.values.firstOrNull { it.deviceId != selfDeviceId }
+                client?.let {
+                    if (it.role == null) assignRole(it.deviceId, DeviceRole.FINISH)
                 }
             }
         }
-
-        channelCollectors += scope.launch {
-            channel.broadcastFlow<SyncModePayload>("sync_mode").collect {
-                _syncMode.emit(it.mode)
-            }
+    }
+    
+    private suspend fun handleLanReady(payload: LanReadyPayload) {
+        _lanReady.emit(payload)
+        upsertParticipant(payload.deviceId) { current ->
+            (current ?: ParticipantState(deviceId = payload.deviceId)).copy(lanReady = true)
         }
-
-        channelCollectors += scope.launch {
-            channel.broadcastFlow<TimingEventPayload>("timing_event").collect {
-                consumeSupabaseTimingEvent(it)
-            }
-        }
-
-        channelCollectors += scope.launch {
-            channel.broadcastFlow<LaunchDetectorPayload>("launch_detector").collect {
-                _launchRequests.emit(it)
-            }
-        }
-
-        channelCollectors += scope.launch {
-            channel.broadcastFlow<DetectionControlPayload>("detection_control").collect {
-                _detectionControls.emit(it)
-            }
-        }
-
-        channelCollectors += scope.launch {
-            channel.broadcastFlow<TimingEventRequestPayload>("timing_request").collect {
-                _timingRequests.emit(it)
-            }
+    }
+    
+    private suspend fun handleRoleAssignment(payload: RoleAssignmentPayload) {
+        upsertParticipant(payload.deviceId) { current ->
+            (current ?: ParticipantState(deviceId = payload.deviceId)).copy(
+                role = payload.role,
+                distanceMeters = payload.distanceMeters
+            )
         }
     }
 
@@ -487,4 +499,3 @@ class LobbyRepository(
     private fun generateSessionCode(): String =
         (Random.nextInt(0, 10000)).toString().padStart(4, '0')
 }
-

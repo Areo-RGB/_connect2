@@ -24,18 +24,6 @@
             android:gravity="center" />
 
         <TextView
-            android:id="@+id/historyEventSpeed"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_marginTop="2dp"
-            android:text="2.50 m/s"
-            android:textColor="#4CAF50"
-            android:textSize="16sp"
-            android:textStyle="bold"
-            android:gravity="center"
-            android:visibility="gone" />
-
-        <TextView
             android:id="@+id/historyEventSubtitle"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
@@ -48,4 +36,3 @@
     </LinearLayout>
 
 </com.google.android.material.card.MaterialCardView>
-

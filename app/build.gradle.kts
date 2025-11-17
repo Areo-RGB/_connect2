@@ -1,4 +1,4 @@
-import com.android.build.gradle.internal.cxx.configure.gradleLocalProperties
+import java.util.Properties
 
 plugins {
     id("com.android.application")
@@ -6,9 +6,14 @@ plugins {
     id("org.jetbrains.kotlin.plugin.serialization")
 }
 
-val localProperties = gradleLocalProperties(rootDir)
-val supabaseUrl = (localProperties.getProperty("supabase.url") ?: "").ifBlank { "" }
-val supabaseAnonKey = (localProperties.getProperty("supabase.anon.key") ?: "").ifBlank { "" }
+val localProperties = Properties()
+val localPropertiesFile = rootProject.file("local.properties")
+if (localPropertiesFile.exists()) {
+    localProperties.load(localPropertiesFile.inputStream())
+}
+
+val supabaseUrl = localProperties.getProperty("supabase.url", "")
+val supabaseAnonKey = localProperties.getProperty("supabase.anon.key", "")
 val supabaseBomVersion = "3.0.2"
 val ktorVersion = "3.0.1"
 

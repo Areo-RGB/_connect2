@@ -21,21 +21,29 @@ class LanSocketClient(
         val target = Socket()
         target.connect(InetSocketAddress(hostIp, port), 5_000)
         socket = target
-        scope.launch {
+        scope.launch(Dispatchers.IO) {
             runCatching {
-                target.getInputStream().bufferedReader().useLines { lines ->
-                    lines.forEach { onMessage(it) }
+                val reader = target.getInputStream().bufferedReader()
+                while (!target.isClosed) {
+                    val line = reader.readLine() ?: break
+                    onMessage(line)
                 }
+            }.onFailure { e ->
+                android.util.Log.w("LanSocketClient", "Read loop error: ${e.message}")
             }
         }
     }
 
     suspend fun send(message: String) {
         withContext(Dispatchers.IO) {
-            val writer = socket?.getOutputStream()?.let { BufferedWriter(OutputStreamWriter(it)) } ?: return@withContext
-            writer.write(message)
-            writer.newLine()
-            writer.flush()
+            runCatching {
+                val writer = socket?.getOutputStream()?.let { BufferedWriter(OutputStreamWriter(it)) } ?: return@withContext
+                writer.write(message)
+                writer.newLine()
+                writer.flush()
+            }.onFailure { e ->
+                android.util.Log.w("LanSocketClient", "Failed to send message: ${e.message}")
+            }
         }
     }
 

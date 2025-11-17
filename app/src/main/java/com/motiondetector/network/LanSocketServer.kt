@@ -74,9 +74,13 @@ class LanSocketServer(
     private suspend fun readSocket(socket: Socket, onMessage: (String) -> Unit) {
         withContext(Dispatchers.IO) {
             runCatching {
-                socket.getInputStream().bufferedReader().useLines { lines ->
-                    lines.forEach { onMessage(it) }
+                val reader = socket.getInputStream().bufferedReader()
+                while (!socket.isClosed) {
+                    val line = reader.readLine() ?: break
+                    onMessage(line)
                 }
+            }.onFailure { e ->
+                android.util.Log.w("LanSocketServer", "Read loop error: ${e.message}")
             }
             sockets.remove(socket)
             _clientCount.value = sockets.size

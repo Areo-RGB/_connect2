@@ -58,24 +58,56 @@ class ParticipantRoleAdapter(
         private val lanStatusText: TextView = itemView.findViewById(R.id.lanStatusText)
         
         private var currentParticipant: ParticipantState? = null
-        private var isUpdatingDistance = false
-        private var suppressSpinnerSelection = true
-        private var suppressDistanceSpinnerSelection = true
+
+        private val roleSpinnerListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val participant = currentParticipant ?: return
+                val role = roleEntries[position].second
+                val distance = getCurrentDistance()
+                onRoleChanged(participant.deviceId, role, distance)
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
+
+        private val distanceSpinnerListener = object : AdapterView.OnItemSelectedListener {
+            override fun onItemSelected(parent: AdapterView<*>?, view: View?, position: Int, id: Long) {
+                val participant = currentParticipant ?: return
+                val isCustomSelected = distanceOptions[position].first == "Custom"
+                distanceInput.visibility = if (isCustomSelected) View.VISIBLE else View.GONE
+
+                if (!isCustomSelected) {
+                    val distance = distanceOptions[position].second
+                    val role = participant.role
+                    if (role != null && (role.isSplitRole() || role == DeviceRole.FINISH)) {
+                        onRoleChanged(participant.deviceId, role, distance)
+                    }
+                }
+            }
+            override fun onNothingSelected(parent: AdapterView<*>?) = Unit
+        }
+
+        private val distanceTextWatcher = object : TextWatcher {
+            override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
+            override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
+            override fun afterTextChanged(s: Editable?) {
+                val participant = currentParticipant ?: return
+                val distanceSpinnerPosition = distanceSpinner.selectedItemPosition
+                val isCustomSelected = distanceOptions.getOrNull(distanceSpinnerPosition)?.first == "Custom"
+
+                if (isCustomSelected) {
+                    val role = participant.role
+                    if (role != null && (role.isSplitRole() || role == DeviceRole.FINISH)) {
+                        val distance = s?.toString()?.toFloatOrNull()
+                        onRoleChanged(participant.deviceId, role, distance)
+                    }
+                }
+            }
+        }
 
         init {
-            val items = roleEntries.map { it.first }
-            roleSpinner.adapter = ArrayAdapter(
-                context,
-                android.R.layout.simple_spinner_dropdown_item,
-                items
-            )
-
-            val distanceItems = distanceOptions.map { it.first }
-            distanceSpinner.adapter = ArrayAdapter(
-                context,
-                android.R.layout.simple_spinner_dropdown_item,
-                distanceItems
-            )
+            roleSpinner.adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, roleEntries.map { it.first })
+            distanceSpinner.adapter = ArrayAdapter(context, android.R.layout.simple_spinner_dropdown_item, distanceOptions.map { it.first })
+            distanceInput.addTextChangedListener(distanceTextWatcher)
         }
 
         fun bind(participant: ParticipantState) {
@@ -91,124 +123,34 @@ class ParticipantRoleAdapter(
             roleSpinner.visibility = if (isHost) View.VISIBLE else View.GONE
             roleValueText.visibility = if (isHost) View.GONE else View.VISIBLE
 
-            val targetIndex = roleEntries.indexOfFirst { it.second == participant.role }
-                .takeIf { it >= 0 } ?: 0
-
-            // Show distance input only for splits and finish roles (host only)
-            val showDistance = isHost && participant.role != null && 
-                (participant.role!!.isSplitRole() || participant.role == DeviceRole.FINISH)
+            val targetRoleIndex = roleEntries.indexOfFirst { it.second == participant.role }.takeIf { it >= 0 } ?: 0
+            val showDistance = isHost && participant.role != null && (participant.role.isSplitRole() || participant.role == DeviceRole.FINISH)
             distanceContainer.visibility = if (showDistance) View.VISIBLE else View.GONE
 
-            // Set distance value and spinner selection
-            if (!isUpdatingDistance) {
-                // Find the distance option that matches or default to Custom
-                val distanceIndex = distanceOptions.indexOfFirst { it.second == participant.distanceMeters }
-                    .takeIf { it >= 0 } ?: distanceOptions.indexOfLast { it.first == "Custom" }
-
-                // Set spinner selection
-                suppressDistanceSpinnerSelection = true
-                distanceSpinner.setSelection(distanceIndex, false)
-                suppressDistanceSpinnerSelection = false
-
-                // Show/hide custom input based on selection
+            if (showDistance) {
+                val distanceIndex = distanceOptions.indexOfFirst { it.second == participant.distanceMeters }.takeIf { it >= 0 } ?: (distanceOptions.size - 1)
                 val isCustomSelected = distanceOptions[distanceIndex].first == "Custom"
-                distanceInput.visibility = if (isCustomSelected) View.VISIBLE else View.GONE
+                
+                distanceSpinner.onItemSelectedListener = null
+                distanceSpinner.setSelection(distanceIndex, false)
+                distanceSpinner.onItemSelectedListener = distanceSpinnerListener
 
-                // Set custom distance value if custom is selected
+                distanceInput.visibility = if (isCustomSelected) View.VISIBLE else View.GONE
                 if (isCustomSelected && participant.distanceMeters != null) {
-                    distanceInput.setText(participant.distanceMeters.toString())
+                    if (distanceInput.text.toString() != participant.distanceMeters.toString()) {
+                        distanceInput.setText(participant.distanceMeters.toString())
+                    }
                 } else if (!isCustomSelected) {
                     distanceInput.setText("")
                 }
             }
-
+            
             if (isHost) {
-                // Suppress spinner selection when rebinding to prevent unwanted role changes
-                suppressSpinnerSelection = true
-                roleSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                    override fun onItemSelected(
-                        parent: AdapterView<*>?,
-                        view: View?,
-                        position: Int,
-                        id: Long
-                    ) {
-                        if (suppressSpinnerSelection) {
-                            suppressSpinnerSelection = false
-                            return
-                        }
-                        val role = roleEntries[position].second
-                        val distance = getCurrentDistance()
-                        onRoleChanged(participant.deviceId, role, distance)
-                    }
-
-                    override fun onNothingSelected(parent: AdapterView<*>?) = Unit
-                }
-
-                // Set up distance spinner listener
-                distanceSpinner.onItemSelectedListener = object : AdapterView.OnItemSelectedListener {
-                    override fun onItemSelected(
-                        parent: AdapterView<*>?,
-                        view: View?,
-                        position: Int,
-                        id: Long
-                    ) {
-                        if (suppressDistanceSpinnerSelection) {
-                            return
-                        }
-
-                        val isCustomSelected = distanceOptions[position].first == "Custom"
-                        distanceInput.visibility = if (isCustomSelected) View.VISIBLE else View.GONE
-
-                        // Update distance immediately for preset values
-                        if (!isCustomSelected) {
-                            val distance = distanceOptions[position].second
-                            val current = currentParticipant ?: return
-                            val role = current.role
-                            if (role != null && (role.isSplitRole() || role == DeviceRole.FINISH)) {
-                                isUpdatingDistance = true
-                                suppressSpinnerSelection = true // Suppress role spinner updates
-                                onRoleChanged(current.deviceId, role, distance)
-                                isUpdatingDistance = false
-                                suppressSpinnerSelection = false
-                            }
-                        }
-                    }
-
-                    override fun onNothingSelected(parent: AdapterView<*>?) = Unit
-                }
-
-                // Update distance when text changes
-                distanceInput.removeTextChangedListener(null)
-                distanceInput.addTextChangedListener(object : TextWatcher {
-                    override fun beforeTextChanged(s: CharSequence?, start: Int, count: Int, after: Int) {}
-                    override fun onTextChanged(s: CharSequence?, start: Int, before: Int, count: Int) {}
-                    override fun afterTextChanged(s: Editable?) {
-                        // Only update for custom values (not preset ones)
-                        val distanceSpinnerPosition = distanceSpinner.selectedItemPosition
-                        val isCustomSelected = distanceOptions.getOrNull(distanceSpinnerPosition)?.first == "Custom"
-
-                        if (isCustomSelected) {
-                            // Use current participant to avoid stale references
-                            val current = currentParticipant ?: return
-                            val role = current.role
-                            if (role != null && (role.isSplitRole() || role == DeviceRole.FINISH)) {
-                                val distance = s?.toString()?.toFloatOrNull()
-                                // Only update distance, keep the same role
-                                isUpdatingDistance = true
-                                suppressSpinnerSelection = true // Suppress spinner updates during distance change
-                                onRoleChanged(current.deviceId, role, distance)
-                                isUpdatingDistance = false
-                                suppressSpinnerSelection = false
-                            }
-                        }
-                    }
-                })
-                
-                roleSpinner.setSelection(targetIndex, false)
-                suppressSpinnerSelection = false
+                roleSpinner.onItemSelectedListener = null
+                roleSpinner.setSelection(targetRoleIndex, false)
+                roleSpinner.onItemSelectedListener = roleSpinnerListener
             } else {
-                val label = participant.role?.let { context.getString(it.displayNameRes) }
-                    ?: context.getString(R.string.role_unassigned)
+                val label = participant.role?.let { context.getString(it.displayNameRes) } ?: context.getString(R.string.role_unassigned)
                 roleValueText.text = label
             }
         }
@@ -235,4 +177,3 @@ class ParticipantRoleAdapter(
         }
     }
 }
-

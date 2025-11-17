@@ -1030,25 +1030,9 @@ class MainActivity : AppCompatActivity() {
                 recordHistoryEntry(event)
             }
         }
-        showGlobalTimingStatus(event)
         LobbySessionManager.currentRole()?.let { updateDistributedStatus(it) }
     }
 
-    private fun showGlobalTimingStatus(event: TimingEventPayload) {
-        val markerSuffix = event.markerLabel?.let { " [${it.uppercase()}]" } ?: ""
-        val speedSuffix = event.speedMetersPerSecond?.let { 
-            String.format(Locale.getDefault(), " • %.2f m/s", it)
-        } ?: ""
-        val (text, color) = when (event.eventType) {
-            TimingEventType.START -> "Start signal$markerSuffix (${event.deviceId.take(6)})" to android.R.color.holo_green_light
-            TimingEventType.SPLIT -> "Split signal$markerSuffix (${event.deviceId.take(6)})$speedSuffix" to android.R.color.holo_orange_light
-            TimingEventType.FINISH -> "Finish signal$markerSuffix (${event.deviceId.take(6)})$speedSuffix" to android.R.color.holo_red_light
-        }
-        runOnUiThread {
-            motionStatus.text = text
-            motionStatus.setTextColor(ContextCompat.getColor(this, color))
-        }
-    }
     private data class HistoryEntry(
         val timestamp: Long,
         val elapsedMillis: Long,

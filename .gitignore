@@ -106,3 +106,10 @@ node_modules/.pnpm-workspace-state-v1.json
 /.serena
 deploy.sh
 run_on_devices.py
+logs_client_20251117_165514.txt
+.gitignore
+android-adb-specialist.zip
+logs_host_20251117_165514.txt
+monitor_logs.py
+monitor_test.py
+TEST_INSTRUCTIONS.md
